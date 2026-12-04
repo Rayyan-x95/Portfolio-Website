@@ -68,6 +68,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://rayyan.ninety5.in",
+    types: {
+      "application/rss+xml": "https://rayyan.ninety5.in/rss.xml",
+    },
   },
   manifest: "/manifest.json",
   category: "technology",

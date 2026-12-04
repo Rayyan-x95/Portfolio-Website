@@ -1,35 +1,5 @@
 import { MetadataRoute } from 'next';
-import { posts } from '@/lib/blog-data';
-
-/**
- * Safely converts date strings like "JUN 20, 2026" or standard ISO strings
- * into a valid W3C ISO date-time string for sitemap crawlers.
- */
-function parsePostDate(dateStr: string): string {
-  const months: Record<string, string> = {
-    JAN: '01', FEB: '02', MAR: '03', APR: '04', MAY: '05', JUN: '06',
-    JUL: '07', AUG: '08', SEP: '09', OCT: '10', NOV: '11', DEC: '12'
-  };
-
-  const match = dateStr.match(/([A-Za-z]+)\s+(\d+),\s+(\d{4})/);
-  if (match) {
-    const month = months[match[1].toUpperCase()] || '01';
-    const day = match[2].padStart(2, '0');
-    const year = match[3];
-    return `${year}-${month}-${day}T00:00:00.000Z`;
-  }
-
-  try {
-    const parsed = new Date(dateStr);
-    if (!isNaN(parsed.getTime())) {
-      return parsed.toISOString();
-    }
-  } catch {
-    // Fallback if parsing fails
-  }
-
-  return '2026-11-07T00:00:00.000Z';
-}
+import { posts, parsePostDate } from '@/lib/blog-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://rayyan.ninety5.in';

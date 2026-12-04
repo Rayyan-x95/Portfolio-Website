@@ -28,6 +28,7 @@ export function Footer() {
         { name: "Uses & Setup", href: "/uses" },
         { name: "Labs (Experiments)", href: "/labs" },
         { name: "Guestbook", href: "/guestbook" },
+        { name: "Links", href: "/links" },
       ],
     },
     {
