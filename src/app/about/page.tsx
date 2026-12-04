@@ -5,11 +5,11 @@ import { Metadata } from "next";
 import { JsonLd } from "@/components/SEO/JsonLd";
 
 export const metadata: Metadata = {
-  title: "About Mohammed Rayyan — Founder of Ninety5",
-  description: "Mohammed Rayyan — Founder of Ninety5 (ninety5.in), Creative Technologist, AOSP Kernel Developer & UI/UX Designer based in Chennai, India. Learn about his engineering philosophy, background, and approach to cinematic digital experiences.",
+  title: "About Mohammed Rayyan M — Founder of Ninety5",
+  description: "Mohammed Rayyan M — Founder of Ninety5, Creative Technologist, AOSP kernel developer & UI/UX designer in Chennai. Background, philosophy, and approach.",
   openGraph: {
-    title: "About Mohammed Rayyan | Founder of Ninety5 · Creative Technologist & Designer",
-    description: "Meet Mohammed Rayyan — Founder of Ninety5 (ninety5.in). AOSP systems architect and UI/UX designer bridging raw performance with cinematic design.",
+    title: "About Mohammed Rayyan M | Founder of Ninety5 · Creative Technologist & Designer",
+    description: "Meet Mohammed Rayyan M — Founder of Ninety5 (ninety5.in). AOSP systems architect and UI/UX designer bridging raw performance with cinematic design.",
     url: "https://rayyan.ninety5.in/about",
     type: "profile",
     images: [
@@ -17,13 +17,13 @@ export const metadata: Metadata = {
         url: "https://rayyan.ninety5.in/profile.webp",
         width: 1200,
         height: 1600,
-        alt: "Mohammed Rayyan — Founder of Ninety5, Creative Technologist & Designer",
+        alt: "Mohammed Rayyan M — Founder of Ninety5, Creative Technologist & Designer",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Mohammed Rayyan | Founder of Ninety5",
+    title: "About Mohammed Rayyan M | Founder of Ninety5",
     description: "AOSP systems architect, UI/UX designer, and Founder of Ninety5 (ninety5.in). Bridging raw performance with cinematic design.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/profile.webp"],
@@ -47,7 +47,7 @@ export default function AboutPage() {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "About Mohammed Rayyan",
+        "name": "About Mohammed Rayyan M",
         "item": "https://rayyan.ninety5.in/about"
       }
     ]
@@ -57,7 +57,7 @@ export default function AboutPage() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "@id": "https://rayyan.ninety5.in/about#aboutpage",
-    "name": "About Mohammed Rayyan",
+    "name": "About Mohammed Rayyan M",
     "url": "https://rayyan.ninety5.in/about",
     "mainEntity": {
       "@id": "https://rayyan.ninety5.in/#person"

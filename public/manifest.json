@@ -1,7 +1,7 @@
 {
-  "name": "Mohammed Rayyan — Founder of Ninety5",
+  "name": "Mohammed Rayyan M — Founder of Ninety5",
   "short_name": "Rayyan",
-  "description": "Portfolio of Mohammed Rayyan — Founder of Ninety5. Creative Technologist, AOSP Kernel Developer & UI/UX Designer based in Chennai, India.",
+  "description": "Portfolio of Mohammed Rayyan M — Founder of Ninety5. Creative Technologist, AOSP Kernel Developer & UI/UX Designer based in Chennai, India.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -28,7 +28,7 @@
       "src": "/og-image.png",
       "sizes": "1024x682",
       "type": "image/png",
-      "label": "Mohammed Rayyan Portfolio — Home"
+      "label": "Mohammed Rayyan M Portfolio — Home"
     }
   ],
   "related_applications": [],

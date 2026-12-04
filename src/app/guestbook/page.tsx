@@ -6,10 +6,10 @@ import { JsonLd } from "@/components/SEO/JsonLd";
 
 export const metadata: Metadata = {
   title: "Digital Guestbook",
-  description: "Leave a transmission, sign the wall, or connect directly with Mohammed Rayyan (Mohammed Rayyan M / @rayyan-x95) on his digital workspace guestbook.",
+  description: "Leave a transmission, sign the wall, or connect directly with Mohammed Rayyan M (@rayyan-x95) on his digital workspace guestbook.",
   openGraph: {
-    title: "Digital Guestbook | Mohammed Rayyan",
-    description: "Leave a transmission, sign the wall, or connect directly with Mohammed Rayyan.",
+    title: "Digital Guestbook | Mohammed Rayyan M",
+    description: "Leave a transmission, sign the wall, or connect directly with Mohammed Rayyan M.",
     url: "https://rayyan.ninety5.in/guestbook",
     type: "website",
     images: [
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
         url: "https://rayyan.ninety5.in/og-image.png",
         width: 1024,
         height: 682,
-        alt: "Digital Guestbook | Mohammed Rayyan",
+        alt: "Digital Guestbook | Mohammed Rayyan M",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Guestbook | Mohammed Rayyan",
-    description: "Leave a transmission, sign the wall, or connect directly with Mohammed Rayyan.",
+    title: "Digital Guestbook | Mohammed Rayyan M",
+    description: "Leave a transmission, sign the wall, or connect directly with Mohammed Rayyan M.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/og-image.png"],
   },

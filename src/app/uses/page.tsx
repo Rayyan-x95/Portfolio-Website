@@ -8,10 +8,10 @@ import { JsonLd } from "@/components/SEO/JsonLd";
 
 export const metadata: Metadata = {
   title: "Hardware, Software & Workflow (Uses)",
-  description: "Curated workspace manifest of workstation hardware, Linux/AOSP toolchains, developer tools, and creative design software used by Mohammed Rayyan (Mohammed Rayyan M / @rayyan-x95).",
+  description: "Workspace manifest of workstation hardware, Linux/AOSP toolchains, developer tools, and creative software used by Mohammed Rayyan M (@rayyan-x95).",
   openGraph: {
-    title: "Uses — Hardware & Software Stack | Mohammed Rayyan",
-    description: "Hardware, software, and development tools that Mohammed Rayyan uses daily.",
+    title: "Uses — Hardware & Software Stack | Mohammed Rayyan M",
+    description: "Hardware, software, and development tools that Mohammed Rayyan M uses daily.",
     url: "https://rayyan.ninety5.in/uses",
     type: "website",
     images: [
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
         url: "https://rayyan.ninety5.in/og-image.png",
         width: 1024,
         height: 682,
-        alt: "Hardware & Software Stack | Mohammed Rayyan",
+        alt: "Hardware & Software Stack | Mohammed Rayyan M",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Uses — Hardware & Software Stack | Mohammed Rayyan",
-    description: "Hardware, software, and development tools that Mohammed Rayyan uses daily.",
+    title: "Uses — Hardware & Software Stack | Mohammed Rayyan M",
+    description: "Hardware, software, and development tools that Mohammed Rayyan M uses daily.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/og-image.png"],
   },
@@ -59,7 +59,7 @@ export default function UsesPage() {
     "@context": "https://schema.org",
     "@type": "ItemPage",
     "@id": "https://rayyan.ninety5.in/uses#itempage",
-    "name": "Mohammed Rayyan's Workspace & Tech Stack",
+    "name": "Mohammed Rayyan M's Workspace & Tech Stack",
     "url": "https://rayyan.ninety5.in/uses",
     "mainEntity": {
       "@id": "https://rayyan.ninety5.in/#person"

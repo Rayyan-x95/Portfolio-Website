@@ -1,4 +1,4 @@
-# Pricing — Mohammed Rayyan / Ninety5 Studio (Chennai, India)
+# Pricing — Mohammed Rayyan M / Ninety5 Studio (Chennai, India)
 
 Last updated: 2026-11-07
 

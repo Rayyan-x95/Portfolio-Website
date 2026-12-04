@@ -95,7 +95,7 @@ export function Footer() {
                     href="https://www.ninety5.in"
                     target="_blank"
                     rel="me noopener noreferrer"
-                    aria-label="Visit Ninety5 — Mohammed Rayyan's studio"
+                    aria-label="Visit Ninety5 — Mohammed Rayyan M's studio"
                     className="inline-flex min-h-[44px] items-center gap-2 text-xs font-mono text-text-muted uppercase tracking-widest hover:text-accent-primary transition-colors duration-300 group/n95"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-accent-primary group-hover/n95:scale-150 transition-transform duration-300" />
@@ -169,7 +169,7 @@ export function Footer() {
                 </p>
                 <div className="hidden md:block w-1 h-1 bg-white/10 rounded-full" />
                 <p className="text-xs font-mono text-text-muted uppercase tracking-widest">
-                  Mohammed Rayyan • Chennai, India • hello@ninety5.in
+                  Mohammed Rayyan M • Chennai, India • hello@ninety5.in
                 </p>
                 <div className="hidden md:block w-1 h-1 bg-white/10 rounded-full" />
                 <div className="text-xs font-mono text-text-muted uppercase tracking-widest space-x-4">

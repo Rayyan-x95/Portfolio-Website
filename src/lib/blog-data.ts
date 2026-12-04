@@ -1079,7 +1079,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
         </a>
       </div>
 
-      <p>Looking to integrate deterministic AI agents into your product? <a href="/contact" class="text-accent-primary hover:underline">Schedule an architecture review</a> with Mohammed Rayyan.</p>
+      <p>Looking to integrate deterministic AI agents into your product? <a href="/contact" class="text-accent-primary hover:underline">Schedule an architecture review</a> with Mohammed Rayyan M.</p>
     `
   },
   {

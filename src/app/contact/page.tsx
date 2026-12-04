@@ -5,11 +5,11 @@ import { JsonLd } from "@/components/SEO/JsonLd";
 import { TerminalWrapper } from "@/components/sections/TerminalWrapper";
 
 export const metadata: Metadata = {
-  title: "Contact Mohammed Rayyan",
-  description: "Initiate transmission with Mohammed Rayyan (Mohammed Rayyan M / @rayyan-x95). Open for high-impact AOSP engineering, custom ROM optimizations, and cinematic product design collaborations.",
+  title: "Contact Mohammed Rayyan M",
+  description: "Initiate transmission with Mohammed Rayyan M (@rayyan-x95). Open for AOSP engineering, custom ROM work, and cinematic product design collaborations.",
   openGraph: {
-    title: "Contact Mohammed Rayyan | Direct Transmission",
-    description: "Get in touch with Mohammed Rayyan for new engineering projects, design systems, and digital product inquiries.",
+    title: "Contact Mohammed Rayyan M | Direct Transmission",
+    description: "Get in touch with Mohammed Rayyan M for new engineering projects, design systems, and digital product inquiries.",
     url: "https://rayyan.ninety5.in/contact",
     type: "website",
     images: [
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
         url: "https://rayyan.ninety5.in/og-image.png",
         width: 1024,
         height: 682,
-        alt: "Contact Mohammed Rayyan — Ninety5 Studio",
+        alt: "Contact Mohammed Rayyan M — Ninety5 Studio",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Mohammed Rayyan | Direct Transmission",
-    description: "Get in touch with Mohammed Rayyan for new engineering projects, design systems, and digital product inquiries.",
+    title: "Contact Mohammed Rayyan M | Direct Transmission",
+    description: "Get in touch with Mohammed Rayyan M for new engineering projects, design systems, and digital product inquiries.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/og-image.png"],
   },
@@ -57,7 +57,7 @@ export default function ContactPage() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "@id": "https://rayyan.ninety5.in/contact#contactpage",
-    "name": "Contact Mohammed Rayyan",
+    "name": "Contact Mohammed Rayyan M",
     "url": "https://rayyan.ninety5.in/contact",
     "mainEntity": {
       "@id": "https://rayyan.ninety5.in/#person"

@@ -117,7 +117,7 @@ export function Hero() {
               >
                 <Image
                   src="/profile.webp"
-                  alt="Mohammed Rayyan"
+                  alt="Mohammed Rayyan M"
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 33vw"

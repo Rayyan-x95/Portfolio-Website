@@ -5,10 +5,10 @@ import { posts } from "@/lib/blog-data";
 
 export const metadata: Metadata = {
   title: "Blogs & Technical Insights",
-  description: "Engineering essays, architectural breakdowns, AI agentic patterns, and mobile ROM optimization guides by Mohammed Rayyan (Mohammed Rayyan M / @rayyan-x95).",
+  description: "Engineering essays, architectural breakdowns, AI agentic patterns, and mobile ROM optimization guides by Mohammed Rayyan M (@rayyan-x95).",
   openGraph: {
-    title: "Blogs & Technical Insights | Mohammed Rayyan",
-    description: "Engineering essays, architectural breakdowns, AI agentic patterns, and mobile ROM optimization guides by Mohammed Rayyan.",
+    title: "Blogs & Technical Insights | Mohammed Rayyan M",
+    description: "Engineering essays, architectural breakdowns, AI agentic patterns, and mobile ROM optimization guides by Mohammed Rayyan M.",
     url: "https://rayyan.ninety5.in/blogs",
     type: "website",
     images: [
@@ -16,14 +16,14 @@ export const metadata: Metadata = {
         url: "https://rayyan.ninety5.in/og-image.png",
         width: 1024,
         height: 682,
-        alt: "Blogs & Technical Insights | Mohammed Rayyan",
+        alt: "Blogs & Technical Insights | Mohammed Rayyan M",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blogs & Technical Insights | Mohammed Rayyan",
-    description: "Engineering essays, architectural breakdowns, AI agentic patterns, and mobile ROM optimization guides by Mohammed Rayyan.",
+    title: "Blogs & Technical Insights | Mohammed Rayyan M",
+    description: "Engineering essays, architectural breakdowns, AI agentic patterns, and mobile ROM optimization guides by Mohammed Rayyan M.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/og-image.png"],
   },
@@ -55,8 +55,8 @@ export default function BlogsPage() {
   const blogsSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Mohammed Rayyan's Articles and Insights",
-    "description": "Insights on artificial intelligence, design systems, systems architecture, and mobile ROM optimization from Mohammed Rayyan.",
+    "name": "Mohammed Rayyan M's Articles and Insights",
+    "description": "Insights on artificial intelligence, design systems, systems architecture, and mobile ROM optimization from Mohammed Rayyan M.",
     "url": "https://rayyan.ninety5.in/blogs",
     "numberOfItems": posts.length,
     "itemListElement": posts.map((post, index) => {
@@ -83,7 +83,7 @@ export default function BlogsPage() {
           "author": {
             "@type": "Person",
             "@id": "https://rayyan.ninety5.in/#person",
-            "name": "Mohammed Rayyan"
+            "name": "Mohammed Rayyan M"
           },
           "publisher": {
             "@type": "Organization",

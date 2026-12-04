@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/SEO/JsonLd";
 
 export const metadata: Metadata = {
   title: "Labs & Experimental Prototypes",
-  description: "Experimental research playground featuring PWA utilities, mobile applications, interactive telemetry dashboards, and WebGL shader prototypes by Mohammed Rayyan (Mohammed Rayyan M / @rayyan-x95).",
+  description: "Experimental playground of PWA utilities, mobile apps, telemetry dashboards, and WebGL shader prototypes by Mohammed Rayyan M (@rayyan-x95).",
   openGraph: {
-    title: "Labs & Experimental Prototypes | Mohammed Rayyan",
+    title: "Labs & Experimental Prototypes | Mohammed Rayyan M",
     description: "Experimental research playground featuring PWA utilities, mobile applications, and WebGL prototypes.",
     url: "https://rayyan.ninety5.in/labs",
     type: "website",
@@ -17,13 +17,13 @@ export const metadata: Metadata = {
         url: "https://rayyan.ninety5.in/og-image.png",
         width: 1024,
         height: 682,
-        alt: "Labs & Experimental Prototypes | Mohammed Rayyan",
+        alt: "Labs & Experimental Prototypes | Mohammed Rayyan M",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Labs & Experimental Prototypes | Mohammed Rayyan",
+    title: "Labs & Experimental Prototypes | Mohammed Rayyan M",
     description: "Experimental research playground featuring PWA utilities, mobile applications, and WebGL prototypes.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/og-image.png"],
@@ -57,8 +57,8 @@ export default function LabsPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": "https://rayyan.ninety5.in/labs#labs",
-    "name": "Mohammed Rayyan's Experimental Labs",
-    "description": "Interactive prototypes, software experiments, and micro-tools created by Mohammed Rayyan.",
+    "name": "Mohammed Rayyan M's Experimental Labs",
+    "description": "Interactive prototypes, software experiments, and micro-tools created by Mohammed Rayyan M.",
     "url": "https://rayyan.ninety5.in/labs",
     "author": {
       "@id": "https://rayyan.ninety5.in/#person"

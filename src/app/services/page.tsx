@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   title: "Services & Engineering Solutions",
   description: "AOSP ROM engineering, Linux kernel tuning, UI/UX design systems, and Next.js full-stack development. Custom work — request a proposal.",
   openGraph: {
-    title: "Services & Engineering Solutions | Mohammed Rayyan",
-    description: "AOSP ROM engineering, mobile systems optimization, design systems, and modern Next.js development by Mohammed Rayyan.",
+    title: "Services & Engineering Solutions | Mohammed Rayyan M",
+    description: "AOSP ROM engineering, mobile systems optimization, design systems, and modern Next.js development by Mohammed Rayyan M.",
     url: "https://rayyan.ninety5.in/services",
     type: "website",
   },
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services & Engineering Solutions | Mohammed Rayyan",
-    description: "AOSP ROM engineering, mobile systems optimization, design systems, and modern Next.js development by Mohammed Rayyan.",
+    title: "Services & Engineering Solutions | Mohammed Rayyan M",
+    description: "AOSP ROM engineering, mobile systems optimization, design systems, and modern Next.js development by Mohammed Rayyan M.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/og-image.png"],
   },
@@ -101,7 +101,7 @@ export default function ServicesPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": "https://rayyan.ninety5.in/services#services",
-    "name": "Services Offered by Ninety5 Studio & Mohammed Rayyan",
+    "name": "Services Offered by Ninety5 Studio & Mohammed Rayyan M",
     "description": "Professional services spanning system engineering, Android ROM development, and premium UI/UX full-stack development.",
     "url": "https://rayyan.ninety5.in/services",
     "numberOfItems": engagementTiers.length,
@@ -135,10 +135,10 @@ export default function ServicesPage() {
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What services does Mohammed Rayyan offer?",
+        "name": "What services does Mohammed Rayyan M offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Mohammed Rayyan offers three core engineering solutions: custom AOSP ROM and kernel development, end-to-end full-stack Next.js web application engineering, and premium UI/UX design systems with fluid GSAP motion."
+          "text": "Mohammed Rayyan M offers three core engineering solutions: custom AOSP ROM and kernel development, end-to-end full-stack Next.js web application engineering, and premium UI/UX design systems with fluid GSAP motion."
         }
       },
       {

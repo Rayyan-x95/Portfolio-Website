@@ -24,7 +24,7 @@ export function About() {
               <div className="aspect-[3/4] rounded-[3rem] overflow-hidden bg-white/[0.02] border border-white/5 relative group">
                 <Image
                   src="/profile.webp"
-                  alt="Mohammed Rayyan"
+                  alt="Mohammed Rayyan M"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover object-bottom grayscale transition-all duration-1000 group-hover:scale-105 group-hover:grayscale-0"

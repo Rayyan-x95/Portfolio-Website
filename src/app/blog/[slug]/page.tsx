@@ -45,12 +45,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `https://rayyan.ninety5.in/blog/${post.slug}`,
     },
     openGraph: {
-      title: `${post.title} — Mohammed Rayyan`,
+      title: `${post.title} — Mohammed Rayyan M`,
       description: post.excerpt,
       url: `https://rayyan.ninety5.in/blog/${post.slug}`,
       type: "article",
       publishedTime: isoPublishedTime,
-      authors: ["Mohammed Rayyan"],
+      authors: ["Mohammed Rayyan M"],
       tags: post.tags,
       images: [
         {
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} — Mohammed Rayyan`,
+      title: `${post.title} — Mohammed Rayyan M`,
       description: post.excerpt,
       creator: "@rayyan_x95",
       images: [ogImage],
@@ -138,7 +138,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     "author": {
       "@type": "Person",
       "@id": "https://rayyan.ninety5.in/#person",
-      "name": "Mohammed Rayyan",
+      "name": "Mohammed Rayyan M",
       "jobTitle": "Creative Technologist & AOSP Developer",
       "url": "https://rayyan.ninety5.in",
       "image": "https://rayyan.ninety5.in/profile.webp",
@@ -249,7 +249,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-white/15 shrink-0 bg-neutral-900">
                 <Image 
                   src="/profile.webp" 
-                  alt="Mohammed Rayyan - Author & Creative Technologist" 
+                  alt="Mohammed Rayyan M - Author & Creative Technologist" 
                   fill 
                   className="object-cover object-bottom"
                 />
@@ -257,7 +257,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <h2 className="text-xl font-heading font-bold text-white uppercase tracking-tight">
-                    Mohammed Rayyan
+                    Mohammed Rayyan M
                   </h2>
                   <span title="Verified Author" className="inline-flex">
                     <CheckCircle2 className="w-4 h-4 text-accent-primary" />
@@ -283,7 +283,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </div>
             </div>
             <p className="text-sm text-text-muted leading-relaxed mb-4">
-              Mohammed Rayyan is a Chennai-based Creative Technologist specializing in Android Open Source Project (AOSP) system engineering, low-level Linux kernel optimizations, and high-performance React/Next.js architectures.
+              Mohammed Rayyan M is a Chennai-based Creative Technologist specializing in Android Open Source Project (AOSP) system engineering, low-level Linux kernel optimizations, and high-performance React/Next.js architectures.
             </p>
             <div className="flex items-center gap-2 pt-4 border-t border-white/5 text-[11px] font-mono text-white/40">
               <ShieldCheck className="w-3.5 h-3.5 text-accent-primary" />

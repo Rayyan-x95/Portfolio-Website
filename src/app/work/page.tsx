@@ -6,10 +6,10 @@ import { GithubActivity } from "@/components/sections/GithubActivity";
 
 export const metadata: Metadata = {
   title: "Selected Work & Engineering Projects",
-  description: "Curated portfolio of engineering projects, digital products, custom ROM optimizations, and design systems built by Mohammed Rayyan (Mohammed Rayyan M / @rayyan-x95).",
+  description: "Curated portfolio of engineering projects, digital products, custom ROM optimizations, and design systems built by Mohammed Rayyan M (@rayyan-x95).",
   openGraph: {
-    title: "Selected Work & Engineering Projects | Mohammed Rayyan",
-    description: "Curated portfolio of engineering projects, digital products, custom ROM optimizations, and design systems built by Mohammed Rayyan.",
+    title: "Selected Work & Engineering Projects | Mohammed Rayyan M",
+    description: "Curated portfolio of engineering projects, digital products, custom ROM optimizations, and design systems built by Mohammed Rayyan M.",
     url: "https://rayyan.ninety5.in/work",
     type: "website",
     images: [
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
         url: "https://rayyan.ninety5.in/og-image.png",
         width: 1024,
         height: 682,
-        alt: "Selected Work & Engineering Projects | Mohammed Rayyan",
+        alt: "Selected Work & Engineering Projects | Mohammed Rayyan M",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Selected Work & Engineering Projects | Mohammed Rayyan",
-    description: "Curated portfolio of engineering projects, digital products, custom ROM optimizations, and design systems built by Mohammed Rayyan.",
+    title: "Selected Work & Engineering Projects | Mohammed Rayyan M",
+    description: "Curated portfolio of engineering projects, digital products, custom ROM optimizations, and design systems built by Mohammed Rayyan M.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/og-image.png"],
   },
@@ -57,8 +57,8 @@ export default function WorkPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": "https://rayyan.ninety5.in/work#portfolio",
-    "name": "Mohammed Rayyan's Selected Works",
-    "description": "A showcase of custom AOSP engineering, mobile ROM features, design systems, and web application developments by Mohammed Rayyan.",
+    "name": "Mohammed Rayyan M's Selected Works",
+    "description": "A showcase of custom AOSP engineering, mobile ROM features, design systems, and web application developments by Mohammed Rayyan M.",
     "url": "https://rayyan.ninety5.in/work",
     "author": {
       "@id": "https://rayyan.ninety5.in/#person"

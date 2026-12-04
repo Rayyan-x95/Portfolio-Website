@@ -22,35 +22,35 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL("https://rayyan.ninety5.in"),
   title: {
-    default: "Mohammed Rayyan — Founder, Ninety5 Studio",
-    template: "%s | Mohammed Rayyan"
+    default: "Mohammed Rayyan M — Founder, Ninety5 Studio",
+    template: "%s | Mohammed Rayyan M"
   },
   description: "Founder of Ninety5 (Chennai) — AOSP kernel engineer & Next.js designer. 100+ projects, cinematic UI/UX. Open for Q4 2026 projects.",
   authors: [
-    { name: "Mohammed Rayyan", url: "https://rayyan.ninety5.in" },
-    { name: "Mohammed Rayyan", url: "https://www.ninety5.in" }
+    { name: "Mohammed Rayyan M", url: "https://rayyan.ninety5.in" },
+    { name: "Mohammed Rayyan M", url: "https://www.ninety5.in" }
   ],
-  creator: "Mohammed Rayyan",
+  creator: "Mohammed Rayyan M",
   publisher: "Ninety5",
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://rayyan.ninety5.in/",
-    siteName: "Mohammed Rayyan — Founder of Ninety5",
-    title: "Mohammed Rayyan | Founder of Ninety5 · Creative Technologist & Designer",
-    description: "Official portfolio of Mohammed Rayyan — Founder of Ninety5 (ninety5.in). AOSP systems architect & UI/UX designer bridging raw performance with cinematic web experiences.",
+    siteName: "Mohammed Rayyan M — Founder of Ninety5",
+    title: "Mohammed Rayyan M | Founder of Ninety5 · Creative Technologist & Designer",
+    description: "Official portfolio of Mohammed Rayyan M — Founder of Ninety5 (ninety5.in). AOSP systems architect & UI/UX designer bridging raw performance with cinematic web experiences.",
     images: [
       {
         url: "/og-image.png",
         width: 1024,
         height: 682,
-        alt: "Mohammed Rayyan — Founder of Ninety5, Creative Technologist & Designer"
+        alt: "Mohammed Rayyan M — Founder of Ninety5, Creative Technologist & Designer"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammed Rayyan | Founder of Ninety5 · Designer & Technologist",
+    title: "Mohammed Rayyan M | Founder of Ninety5 · Designer & Technologist",
     description: "Founder of Ninety5 (ninety5.in). AOSP systems architect & UI/UX designer bridging raw performance with cinematic web experiences.",
     creator: "@rayyan_x95",
     images: ["/og-image.png"]
@@ -95,12 +95,11 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": "https://rayyan.ninety5.in/#person",
-    "name": "Mohammed Rayyan",
+    "name": "Mohammed Rayyan M",
     "givenName": "Mohammed",
     "familyName": "Rayyan",
     "additionalName": "M",
     "alternateName": [
-      "Mohammed Rayyan M",
       "M Mohammed Rayyan",
       "Rayyan M",
       "Rayyan x95",
@@ -184,7 +183,7 @@ export default function RootLayout({
     ],
     "logo": "https://rayyan.ninety5.in/profile.webp",
     "image": "https://rayyan.ninety5.in/profile.webp",
-    "description": "Ninety5 (ninety5.in) is a premium creative studio founded by Mohammed Rayyan in Chennai, India. Specialising in AOSP development, ROM optimisation, UI/UX design, and cinematic digital experiences.",
+    "description": "Ninety5 (ninety5.in) is a premium creative studio founded by Mohammed Rayyan M in Chennai, India. Specialising in AOSP development, ROM optimisation, UI/UX design, and cinematic digital experiences.",
     "email": "rayyan@ninety5.in",
     "telephone": "+91 63696 12671",
     "address": {
@@ -215,7 +214,7 @@ export default function RootLayout({
     "founder": {
       "@id": "https://rayyan.ninety5.in/#person",
       "@type": "Person",
-      "name": "Mohammed Rayyan"
+      "name": "Mohammed Rayyan M"
     },
     "foundingDate": "2024",
     "priceRange": "$$$",
@@ -234,9 +233,9 @@ export default function RootLayout({
     "@type": "WebSite",
     "@id": "https://rayyan.ninety5.in/#website",
     "url": "https://rayyan.ninety5.in",
-    "name": "Mohammed Rayyan Portfolio",
-    "alternateName": ["Mohammed Rayyan", "Mohammed Rayyan M", "Rayyan x95 Portfolio", "Ninety5 Studio"],
-    "description": "Official portfolio and digital workspace of Mohammed Rayyan (Creative Technologist & Designer).",
+    "name": "Mohammed Rayyan M Portfolio",
+    "alternateName": ["Mohammed Rayyan M", "M Mohammed Rayyan", "Rayyan x95 Portfolio", "Ninety5 Studio"],
+    "description": "Official portfolio and digital workspace of Mohammed Rayyan M (Creative Technologist & Designer).",
     "publisher": {
       "@id": "https://rayyan.ninety5.in/#person"
     },
@@ -251,7 +250,7 @@ export default function RootLayout({
     "@type": "ProfilePage",
     "@id": "https://rayyan.ninety5.in/#profilepage",
     "url": "https://rayyan.ninety5.in",
-    "name": "Mohammed Rayyan - Creative Technologist & Designer",
+    "name": "Mohammed Rayyan M - Creative Technologist & Designer",
     "mainEntity": {
       "@id": "https://rayyan.ninety5.in/#person"
     }

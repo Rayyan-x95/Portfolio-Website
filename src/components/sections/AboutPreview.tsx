@@ -33,7 +33,7 @@ export function AboutPreview() {
                 <div className="absolute inset-0 bg-gradient-to-br from-accent-primary/20 via-transparent to-accent-secondary/20 opacity-30 group-hover:opacity-40 transition-opacity duration-1000 z-10" />
                 <Image 
                   src="/profile.webp" 
-                  alt="Mohammed Rayyan"
+                  alt="Mohammed Rayyan M"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover object-center grayscale hover:grayscale-0 transition-all duration-1000 scale-110 group-hover:scale-100"

@@ -307,7 +307,7 @@ export function Contact() {
               <div className="p-8 bg-[#080808] border border-white/5 rounded-3xl space-y-6">
                 <div className="text-[10px] font-mono text-text-muted uppercase tracking-wider space-y-1">
                   <p className="font-bold text-accent-secondary">{"// Local_Contact_NAP"}</p>
-                  <p className="text-white">Mohammed Rayyan • Chennai, India</p>
+                  <p className="text-white">Mohammed Rayyan M • Chennai, India</p>
                   <p className="text-white">hello@ninety5.in • +91 XXXXXXXXXX</p>
                 </div>
                 
@@ -319,7 +319,7 @@ export function Contact() {
                 >
                   <Image 
                     src="/map-placeholder.webp" 
-                    alt="Map showing Mohammed Rayyan's location in Chennai" 
+                    alt="Map showing Mohammed Rayyan M's location in Chennai" 
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover opacity-40 group-hover/map:opacity-60 transition-opacity duration-500"

@@ -26,7 +26,7 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Mohammed Rayyan — Blog</title>
+    <title>Mohammed Rayyan M — Blog</title>
     <link>${SITE}/blogs</link>
     <description>Technical insights on AOSP, kernel engineering, interface design and AI.</description>
     <language>en</language>

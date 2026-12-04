@@ -6,7 +6,7 @@ import { useState } from "react";
 export function TerminalSection() {
   const [history] = useState([
     { type: "cmd", text: "whoami" },
-    { type: "out", text: "Mohammed Rayyan" },
+    { type: "out", text: "Mohammed Rayyan M" },
     { type: "cmd", text: "skills" },
     { type: "out", text: "UI/UX Design\nBrand Identity\nCreative Direction\nFrontend Engineering\nMotion Design" },
     { type: "cmd", text: "currently" },

@@ -14,10 +14,10 @@ function XTwitterIcon({ className }: { className?: string }) {
 
 export const metadata: Metadata = {
   title: "Official Social Links & Profiles",
-  description: "Direct access to verified official profiles of Mohammed Rayyan (Mohammed Rayyan M / @rayyan-x95) across GitHub, LinkedIn, Instagram, Telegram, Twitter/X, and Ninety5 Studio.",
+  description: "Direct access to verified official profiles of Mohammed Rayyan M (@rayyan-x95) across GitHub, LinkedIn, Instagram, Telegram, Twitter/X, and Ninety5 Studio.",
   openGraph: {
-    title: "Official Links & Profiles | Mohammed Rayyan",
-    description: "Verified official profiles and social media directory for Mohammed Rayyan (@rayyan-x95).",
+    title: "Official Links & Profiles | Mohammed Rayyan M",
+    description: "Verified official profiles and social media directory for Mohammed Rayyan M (@rayyan-x95).",
     url: "https://rayyan.ninety5.in/links",
     type: "profile",
     images: [
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
         url: "https://rayyan.ninety5.in/profile.webp",
         width: 1200,
         height: 1600,
-        alt: "Official Links & Profiles | Mohammed Rayyan",
+        alt: "Official Links & Profiles | Mohammed Rayyan M",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Official Links & Profiles | Mohammed Rayyan",
-    description: "Verified official profiles and social media directory for Mohammed Rayyan (@rayyan-x95).",
+    title: "Official Links & Profiles | Mohammed Rayyan M",
+    description: "Verified official profiles and social media directory for Mohammed Rayyan M (@rayyan-x95).",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/profile.webp"],
   },
@@ -76,7 +76,7 @@ export default function LinksPage() {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": "https://rayyan.ninety5.in/links#profilepage",
-    "name": "Mohammed Rayyan - Official Links Directory",
+    "name": "Mohammed Rayyan M - Official Links Directory",
     "url": "https://rayyan.ninety5.in/links",
     "mainEntity": {
       "@id": "https://rayyan.ninety5.in/#person"
@@ -89,7 +89,7 @@ export default function LinksPage() {
       <JsonLd data={linksSchema} />
       <PageHeader 
         title="Links" 
-        description="Official socials & verified profiles of Mohammed Rayyan." 
+        description="Official socials & verified profiles of Mohammed Rayyan M." 
       />
       <div className="container mx-auto max-w-4xl px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
