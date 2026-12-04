@@ -1,4 +1,4 @@
-import { posts } from "@/lib/blog-data";
+import { posts, parsePostDate } from "@/lib/blog-data";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -80,17 +80,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   // Format ISO date for Schema
-  let isoDate = "2026-01-01";
-  if (post.date.includes("JUN")) {
-    const day = post.date.match(/\d+/)?.[0]?.padStart(2, "0") || "20";
-    isoDate = `2026-06-${day}`;
-  } else if (post.date.includes("FEB")) {
-    const day = post.date.match(/\d+/)?.[0]?.padStart(2, "0") || "10";
-    isoDate = `2026-02-${day}`;
-  } else if (post.date.includes("JAN")) {
-    const day = post.date.match(/\d+/)?.[0]?.padStart(2, "0") || "01";
-    isoDate = `2026-01-${day}`;
-  }
+  const isoDate = parsePostDate(post.date).slice(0, 10);
 
   // Related posts for topic clustering & internal linking equity
   const relatedPosts = posts

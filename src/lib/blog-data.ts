@@ -43,6 +43,508 @@ export function parsePostDate(dateStr: string): string {
 
 export const posts: BlogPost[] = [
   {
+    slug: "android-kernel-benchmarks-measure-jank-not-fps",
+    title: "Android Kernel Benchmarks That Actually Matter: Measure Jank, Not FPS",
+    excerpt: "Average FPS hides the stutter users actually feel. Here is how to benchmark an Android kernel change with frame-time percentiles, dumpsys gfxinfo and Perfetto traces, so you can prove a patch helped instead of hoping it did.",
+    date: "DEC 02, 2026",
+    readTime: "10 MIN READ",
+    tags: ["Android", "Kernel", "Performance", "Benchmarks"],
+    faqs: [
+      {
+        question: "Why is average FPS a bad metric for kernel performance?",
+        answer: "Averages hide the tail. A run that averages 118 FPS can still contain several 200 millisecond stalls, and users perceive the tail, not the mean. Frame-time percentiles such as P95 and P99 plus a jank count describe smoothness far better than an average."
+      },
+      {
+        question: "What jank percentage is acceptable on a 120Hz Android phone?",
+        answer: "At 120Hz the frame budget is roughly 8.3 milliseconds. A well-optimised UI thread should miss well under one percent of frames during normal scrolling; anything above a few percent is visible as stutter and is worth tracing before and after a kernel change."
+      },
+      {
+        question: "Do I need root to capture frame times on Android?",
+        answer: "No. dumpsys gfxinfo framestats and most Perfetto categories are available over adb on a debuggable or user build with developer options enabled. Root is only useful for a handful of low-level trace categories and for reading certain kernel files."
+      },
+      {
+        question: "How long should a kernel benchmark run be?",
+        answer: "Long enough to reach thermal equilibrium and short enough to stay repeatable. For a phone, thirty to sixty seconds of identical, scripted interaction after a two minute warm-up is usually enough to expose throttling and memory reclaim effects that a ten second run misses."
+      },
+      {
+        question: "What is runnable latency and why does it matter for UI jank?",
+        answer: "Runnable latency is the time between a thread becoming runnable and actually running on a CPU. When the UI thread wakes and waits, the frame is late. It is the single most useful scheduler metric to compare before and after changing task placement or boosting."
+      }
+    ],
+    content: `
+      <blockquote>
+        <strong>TL;DR:</strong> Average FPS is a marketing number. To judge a kernel change, capture frame-time percentiles (P95 and P99), count janky frames, and read a Perfetto trace to learn why a frame was late: runnable latency, a thermal down-clock, or a memory stall. Same build, same thermal state, same scripted interaction, or the numbers are noise.
+      </blockquote>
+
+      <h2>Why Average FPS Hides the Real Problem</h2>
+      <p>Sixty frames per second over thirty seconds is 1,800 frames. If 30 of them took 200 milliseconds each, the average still looks respectable while the user experiences a visible hitch every second. Averages compress the tail, and the tail is exactly what a kernel change affects.</p>
+      <p>At 60Hz a frame has 16.7 milliseconds to reach the display. At 120Hz the budget falls to roughly 8.3 milliseconds. A scheduler tweak that shaves three milliseconds off dispatch is irrelevant when the frame already arrives late because the UI thread waited on a direct memory reclaim, and it is decisive when the deadline is 8.3 milliseconds.</p>
+
+      <h2>The Three Numbers That Describe Smoothness</h2>
+      <ul>
+        <li><strong>P95 and P99 frame time:</strong> the worst five percent and worst one percent of frames. These move first when something is wrong, and they recover first when a patch actually works.</li>
+        <li><strong>Jank percentage:</strong> the share of frames that missed the display deadline. One number, directly comparable between builds.</li>
+        <li><strong>UI thread runnable latency:</strong> how long the UI thread waited between becoming runnable and being scheduled. This is the metric a scheduler or governor change should move.</li>
+      </ul>
+
+      <h2>Step 1: Freeze Every Variable You Can</h2>
+      <p>Half of all "kernel regressions" are actually a warm device, a background sync, or a different brightness level. Before measuring, lock these down:</p>
+      <ul>
+        <li>Same build, same kernel, same boot image, and the same governor and thermal profile for the baseline and the candidate.</li>
+        <li>Cool the device to ambient before every run. Thermal state dominates sustained performance, and a phone that starts at 34°C will produce a different result than the same phone at 28°C.</li>
+        <li>Airplane mode on, auto-brightness off, screen brightness fixed, and no accounts that sync in the background.</li>
+        <li>Two minute warm-up first, so the run measures steady state rather than the first burst of a cold cache.</li>
+      </ul>
+
+      <h2>Step 2: Capture Frame Times Without Root</h2>
+      <p>Reset the histogram, perform the scripted interaction, then read the raw frame data. The interface has been stable for years and works on a stock build.</p>
+      <pre><code>adb shell dumpsys gfxinfo com.example.app framestats reset
+adb shell dumpsys gfxinfo com.example.app framestats > framestats.txt</code></pre>
+      <p>The framestats output is a CSV block with one row per rendered frame. The two columns worth extracting are the frame's start time and its completion time, and the difference between them is your frame duration. Sort the list and read the 95th and 99th percentile; do not read the mean.</p>
+
+      <h2>Step 3: Trace the Cause, Not the Symptom</h2>
+      <p>Frame times tell you that a frame was late. A trace tells you why. Record a short system trace with the categories that matter for scheduling, memory and graphics:</p>
+      <pre><code>adb shell perfetto -o /data/misc/perfetto-traces/ui.perfetto-trace -t 15s \\
+  sched freq idle am wm gfx view binder_driver hal dalvik input res memory
+adb pull /data/misc/perfetto-traces/ui.perfetto-trace</code></pre>
+      <p>Open the trace and look at three things in this order:</p>
+      <ul>
+        <li><strong>CPU runnable:</strong> the gap between the UI thread waking and being switched in. A wide gap means the scheduler decided your thread could wait.</li>
+        <li><strong>Frequency traces:</strong> if the cluster down-clocks mid-interaction, you are measuring a thermal or power decision, not a dispatch problem.</li>
+        <li><strong>Memory stalls:</strong> direct reclaim or compaction events during interaction show up as long, boring gaps where nothing runs. No amount of scheduler tuning fixes those.</li>
+      </ul>
+
+      <h2>Step 4: Read the Scheduler Honestly</h2>
+      <p>Energy Aware Scheduling computes a placement decision from an energy model and task utilisation. When you tune it, the honest question is narrow: did the UI thread's runnable latency drop without pushing everything onto the big cluster and burning the battery?</p>
+      <p>Two traps are worth naming. Forcing the performance governor, or disabling EAS entirely, will make any benchmark look better and tells you nothing about normal use. And measuring only the first ten seconds of an interaction measures the state before throttling, which is the state users spend the least time in.</p>
+
+      <h2>A Repeatable Six-Step Protocol</h2>
+      <ol>
+        <li>Boot the baseline kernel, cool the device, warm up for two minutes.</li>
+        <li>Run the exact same scripted interaction three times, resetting gfxinfo between runs.</li>
+        <li>Record one Perfetto trace during the third run.</li>
+        <li>Reboot with the candidate kernel and repeat steps one to three.</li>
+        <li>Compare P95, P99 and jank percentage across all six runs, not just the best one.</li>
+        <li>If the change does not move P95 or P99 consistently, it did not work, regardless of what the average says.</li>
+      </ol>
+
+      <h2>What "Better" Looks Like</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Where to read it</th>
+              <th>Worth keeping</th>
+              <th>Run-to-run noise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>P99 frame time</td>
+              <td>gfxinfo framestats</td>
+              <td>15% lower across three runs</td>
+              <td>about 5%</td>
+            </tr>
+            <tr>
+              <td>Jank percentage</td>
+              <td>gfxinfo, Perfetto</td>
+              <td>20% relative reduction</td>
+              <td>2 to 3 points</td>
+            </tr>
+            <tr>
+              <td>UI thread runnable latency (P95)</td>
+              <td>Perfetto SQL</td>
+              <td>10% lower</td>
+              <td>about 8%</td>
+            </tr>
+            <tr>
+              <td>Direct reclaim during interaction</td>
+              <td>Perfetto memory tracks</td>
+              <td>eliminated</td>
+              <td>binary</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How People Accidentally Fake a Win</h2>
+      <ul>
+        <li>Comparing a cold device against a warm one and calling it a scheduler improvement.</li>
+        <li>Turning animations off for the candidate build only.</li>
+        <li>Using a synthetic benchmark app that never exercises the UI thread.</li>
+        <li>Reporting the mean, or the single best run, instead of the distribution.</li>
+        <li>Shipping a governor change that wins the benchmark and loses two hours of battery life.</li>
+      </ul>
+
+      <h2>Next Step</h2>
+      <p>Benchmarking tells you whether a change is real. If you want the compilation side, the <a href="/blog/how-to-build-a-custom-android-kernel-for-performance-gains-a-step-by-step-guide" class="text-accent-primary hover:underline">custom Android kernel build guide</a> covers toolchain setup, defconfig tuning and packaging. The AOSP work these numbers come from is documented in <a href="/work" class="text-accent-primary hover:underline">selected engineering projects</a>.</p>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-container">
+        <dl>
+          <dt>Why is average FPS a bad metric for kernel performance?</dt>
+          <dd>It hides the tail. A run averaging 118 FPS can contain several 200 millisecond stalls, and users perceive the stalls, not the mean.</dd>
+
+          <dt>What jank percentage is acceptable at 120Hz?</dt>
+          <dd>Well under one percent of frames missed during normal scrolling. A few percent is visible stutter and worth tracing.</dd>
+
+          <dt>Do I need root to capture frame times?</dt>
+          <dd>No. gfxinfo framestats and most Perfetto categories work over adb with developer options enabled.</dd>
+
+          <dt>How long should a benchmark run be?</dt>
+          <dd>Thirty to sixty seconds of identical interaction after a two minute warm-up, which is long enough to reach thermal steady state.</dd>
+
+          <dt>What is runnable latency?</dt>
+          <dd>The time between a thread becoming runnable and actually running. It is the clearest scheduler metric to compare before and after a change.</dd>
+        </dl>
+      </div>
+
+      <div class="lead-magnet-card">
+        <span class="lead-badge">Free Benchmark Sheet</span>
+        <h3>Kernel Change Evaluation Checklist</h3>
+        <p>A one page protocol for comparing two kernels: variables to freeze, commands to run, and the thresholds that justify keeping a patch.</p>
+        <a href="/contact" class="btn-magnet">
+          Request the Checklist
+        </a>
+      </div>
+
+      <p>Working on a performance regression you cannot pin down? Look at the <a href="/services" class="text-accent-primary hover:underline">engineering services</a> or <a href="/contact" class="text-accent-primary hover:underline">start a conversation</a>.</p>
+    `
+  },
+  {
+    slug: "android-zram-tuning-zstd-swappiness-and-memory-knobs",
+    title: "Android ZRAM Tuning: ZSTD, Swappiness and the Memory Knobs That Actually Matter",
+    excerpt: "Most memory tuning advice online is folklore. A practical guide to ZRAM compression algorithms, vm.swappiness, watermark scaling and per-app reclaim, with the commands to verify whether any of it actually helped.",
+    date: "NOV 28, 2026",
+    readTime: "11 MIN READ",
+    tags: ["Android", "Kernel", "Performance", "AOSP"],
+    faqs: [
+      {
+        question: "What is ZRAM and why does Android use it instead of a swap file?",
+        answer: "ZRAM is a block device that stores pages compressed in RAM instead of writing them to storage. Android uses it because flash writes are slow and wear the device, while compressing a page into RAM costs microseconds and keeps the data hot."
+      },
+      {
+        question: "Is ZSTD better than LZ4 or LZO for ZRAM?",
+        answer: "ZSTD compresses better, so more pages fit in the same memory, but it costs more CPU per page. On modern chips with spare cores ZSTD is usually the better trade. On older or thermally constrained devices LZ4 often feels smoother because reclaim is cheaper."
+      },
+      {
+        question: "Should I set vm.swappiness to 0 on Android?",
+        answer: "No. Setting swappiness to zero does not disable swapping, and it makes the kernel reluctant to reclaim anonymous pages until it is forced to, which produces harsher stalls. Most Android kernels ship a high value for a reason."
+      },
+      {
+        question: "How do I check the real ZRAM compression ratio?",
+        answer: "Read /sys/block/zram0/mm_stat. The first field is original data size and the second is compressed size; dividing them gives the ratio, and the third field shows actual memory used including metadata."
+      },
+      {
+        question: "Does a larger ZRAM disksize make the device faster?",
+        answer: "Not by itself. A larger disksize lets more pages be compressed into RAM, which reduces app kills but increases CPU work during reclaim. Too large and you trade smoothness for capacity; too small and the low memory killer becomes aggressive."
+      }
+    ],
+    content: `
+      <blockquote>
+        <strong>TL;DR:</strong> ZRAM tuning is about one trade: CPU spent compressing versus pages kept alive. ZSTD buys capacity, LZ4 buys latency, swappiness controls how eagerly anonymous pages move, and watermark scaling decides whether reclaim happens smoothly in the background or in a visible stall. Change one knob at a time and measure app switching, not a benchmark score.
+      </blockquote>
+
+      <h2>How ZRAM Actually Works</h2>
+      <p>ZRAM registers a block device backed by compressed memory rather than storage. When the kernel decides to swap a page out, it hands it to the zram driver, which compresses it through zsmalloc and keeps it in a pool of small objects. A page fault decompresses it back. No flash write happens, which is why Android adopted it: writes are fast enough to be invisible and the storage does not wear.</p>
+      <p>The cost is CPU. Every swapped page is a compression and a decompression, and those happen on the critical path of an app switch. That single sentence explains most of the tuning advice you will read.</p>
+
+      <h2>Compression Algorithm: The Only Real Trade</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Ratio</th>
+              <th>CPU per page</th>
+              <th>Use when</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>lzo-rle</td>
+              <td>lowest</td>
+              <td>lowest</td>
+              <td>old or thermally limited hardware</td>
+            </tr>
+            <tr>
+              <td>lz4</td>
+              <td>moderate</td>
+              <td>low</td>
+              <td>you want smoother reclaim under load</td>
+            </tr>
+            <tr>
+              <td>zstd</td>
+              <td>highest</td>
+              <td>highest</td>
+              <td>modern SoC, memory pressure is frequent</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A better ratio means more application state survives, so fewer cold starts and fewer low memory kills. It also means reclaim costs more cycles. On a device with eight cores and a large L3, that trade usually wins. On a four core budget phone already throttling, it visibly loses.</p>
+      <p>At build time the default comes from the defconfig:</p>
+      <pre><code>CONFIG_ZRAM=m
+CONFIG_ZRAM_DEF_COMP_ZSTD=y
+CONFIG_ZSMALLOC=y</code></pre>
+
+      <h2>The Knobs Worth Touching</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Knob</th>
+              <th>Path</th>
+              <th>What it decides</th>
+              <th>Risk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>disksize</td>
+              <td>/sys/block/zram0/disksize</td>
+              <td>maximum compressed capacity</td>
+              <td>too large increases reclaim CPU</td>
+            </tr>
+            <tr>
+              <td>comp_algorithm</td>
+              <td>/sys/block/zram0/comp_algorithm</td>
+              <td>compression codec</td>
+              <td>must be reset before changing</td>
+            </tr>
+            <tr>
+              <td>vm.swappiness</td>
+              <td>/proc/sys/vm/swappiness</td>
+              <td>how eagerly anonymous pages move</td>
+              <td>zero causes harsher stalls</td>
+            </tr>
+            <tr>
+              <td>vm.page-cluster</td>
+              <td>/proc/sys/vm/page-cluster</td>
+              <td>pages read per fault</td>
+              <td>large values waste zram bandwidth</td>
+            </tr>
+            <tr>
+              <td>vm.watermark_scale_factor</td>
+              <td>/proc/sys/vm/watermark_scale_factor</td>
+              <td>how early kswapd reclaims</td>
+              <td>high values cost CPU continuously</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Why page-cluster should stay small</h3>
+      <p>On a spinning disk, reading sixteen pages per fault amortises seek time. ZRAM has no seek time, so reading sixteen pages multiplies decompression work for a single fault. Setting <code>vm.page-cluster</code> to zero or one is one of the few changes that is almost always correct on Android.</p>
+
+      <h3>Why watermark_scale_factor is the smoothness knob</h3>
+      <p>Raising <code>vm.watermark_scale_factor</code> makes the kernel start background reclaim earlier, before a foreground allocation is forced to reclaim synchronously. That converts a visible stall into invisible background work. The cost is continuous low level CPU use and more compression churn, so it is a comfort setting, not a free win. Doubling it is a reasonable experiment; multiplying it by ten is how you make a phone hot.</p>
+
+      <h2>Measuring Whether You Changed Anything</h2>
+      <p>ZRAM exposes its own accounting. Read the raw numbers rather than trusting a tuning app:</p>
+      <pre><code>cat /sys/block/zram0/mm_stat
+# orig_data_size  compr_data_size  mem_used_total  mem_limit  ...
+zramctl</code></pre>
+      <p><code>zramctl</code> gives you disksize, data stored, compression ratio and algorithm in one view. A ratio around 3:1 is normal for ZSTD on application data; a ratio near 1:1 means you are compressing already compressed content and gaining nothing.</p>
+      <p>Then measure the thing users feel: open eight applications, switch back to the first, and time how long until it is interactive. Repeat after killing all apps, and repeat with the candidate build. Cold start time and switch-back latency are the honest metrics; a memory benchmark score is not.</p>
+
+      <h2>Three Tuning Myths</h2>
+      <ul>
+        <li><strong>"Disable ZRAM for more free RAM."</strong> You get more free RAM and far more app kills. The pages still have to go somewhere.</li>
+        <li><strong>"Swappiness zero is best on mobile."</strong> Zero makes reclaim a last resort, which produces sharper stalls instead of gradual ones.</li>
+        <li><strong>"Bigger disksize is faster."</strong> It is larger, not faster. It shifts where the pressure lands.</li>
+      </ul>
+
+      <h2>Where This Fits</h2>
+      <p>Memory tuning is inseparable from scheduling: a page fault that decompresses on the wrong cluster looks exactly like a scheduler problem in a trace. If you have not set up measurement yet, start with <a href="/blog/android-kernel-benchmarks-measure-jank-not-fps" class="text-accent-primary hover:underline">how to benchmark kernel changes without fooling yourself</a>, then apply the same discipline here.</p>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-container">
+        <dl>
+          <dt>What is ZRAM?</dt>
+          <dd>A block device that stores pages compressed in RAM instead of writing them to storage, avoiding slow flash writes on mobile devices.</dd>
+
+          <dt>Is ZSTD better than LZ4 for ZRAM?</dt>
+          <dd>It compresses better and costs more CPU. Modern hardware usually prefers ZSTD; older or throttling hardware often feels smoother with LZ4.</dd>
+
+          <dt>Should swappiness be zero?</dt>
+          <dd>No. Zero makes the kernel avoid reclaiming anonymous pages until it is forced to, which produces harsher stalls rather than smoother behaviour.</dd>
+
+          <dt>How do I read the compression ratio?</dt>
+          <dd>Divide the first field of /sys/block/zram0/mm_stat by the second, or read the ratio column from zramctl.</dd>
+
+          <dt>Does a larger disksize make things faster?</dt>
+          <dd>No. It increases capacity and reduces app kills, at the cost of more compression work during reclaim.</dd>
+        </dl>
+      </div>
+
+      <div class="lead-magnet-card">
+        <span class="lead-badge">Free Reference</span>
+        <h3>Android Memory Knob Reference</h3>
+        <p>Every ZRAM and virtual memory setting covered here, with its default, its effect and the measurement that tells you whether to keep it.</p>
+        <a href="/contact" class="btn-magnet">
+          Request the Reference
+        </a>
+      </div>
+
+      <p>If you are shipping a custom ROM or a device build and want a second pair of eyes on the memory profile, see <a href="/services" class="text-accent-primary hover:underline">engineering services</a> or <a href="/contact" class="text-accent-primary hover:underline">get in touch</a>.</p>
+    `
+  },
+  {
+    slug: "android-kernel-bootloop-diagnosis-pstore-and-bisect",
+    title: "Android Kernel Bootloop Diagnosis: Read pstore, Then Bisect",
+    excerpt: "A bootloop is data, not bad luck. How to pull the panic log from pstore and ramoops, read an oops for the real cause, and bisect your kernel commits until the offending change is a single line.",
+    date: "NOV 22, 2026",
+    readTime: "9 MIN READ",
+    tags: ["Android", "Kernel", "Debugging", "AOSP"],
+    faqs: [
+      {
+        question: "Where does Android store the kernel log after a crash?",
+        answer: "In pstore, usually backed by a ramoops region reserved in the device tree. The last console output survives the reboot as /sys/fs/pstore/console-ramoops-0, and a panic dump appears as dmesg-ramoops-0."
+      },
+      {
+        question: "What if /sys/fs/pstore is empty after a bootloop?",
+        answer: "The ramoops region may not be reserved for your device, the pstore drivers may be disabled in the defconfig, or the bootloader may clear the region. Without a saved log you fall back to bisecting, which is slower but always works."
+      },
+      {
+        question: "Can I test a kernel without risking a bootloop?",
+        answer: "Yes. Use fastboot boot boot.img, which loads the image into memory for one boot without writing it to the boot partition. A reboot restores the previous kernel, so an experimental build cannot brick the device."
+      },
+      {
+        question: "What does an oops with a NULL pointer dereference usually mean?",
+        answer: "Almost always a driver or subsystem initialising before its dependency is ready, or a device tree node that does not match what the code expects. The call trace names the function; the faulting address of zero tells you it dereferenced an unset pointer."
+      },
+      {
+        question: "How many builds does a kernel bisect take?",
+        answer: "Roughly the base two logarithm of the number of commits between the good and bad revision. A thousand commits takes about ten builds, which is faster than reading the diff when you have no log."
+      }
+    ],
+    content: `
+      <blockquote>
+        <strong>TL;DR:</strong> Before changing anything, recover the previous boot's console output from pstore. It usually names the faulting function. If no log survived, bisect: mark the last known good revision, mark the bootlooping one, and let the commit range halve until a single change is left. Always test with fastboot boot so a bad build costs one reboot instead of a recovery session.
+      </blockquote>
+
+      <h2>A Bootloop Is a Log You Have Not Read Yet</h2>
+      <p>Most kernel bootloops are diagnosed by guessing: remove a config, rebuild, try again. That works occasionally and wastes hours the rest of the time, because the kernel already told you what happened. The message was printed to the console, and on most Android devices the console is captured into a reserved memory region that survives a reset.</p>
+
+      <h2>Where the Log Survives</h2>
+      <p>The mechanism is pstore, usually backed by ramoops: a small region of reserved RAM declared in the device tree, into which the kernel writes its console output and any panic dump. Because the region is never cleared by the normal reboot path, the messages from the crashing boot are still there after the device restarts.</p>
+      <pre><code>CONFIG_PSTORE=y
+CONFIG_PSTORE_RAM=y
+CONFIG_PSTORE_CONSOLE=y</code></pre>
+      <p>On older kernels the equivalent file was <code>/proc/last_kmsg</code>, which modern trees removed. If you are on a legacy tree and pstore is absent, check there first.</p>
+
+      <h2>Getting the Log Off the Device</h2>
+      <p>Boot into recovery, or flash the last known good boot image, then pull the file before anything else boots far enough to overwrite it:</p>
+      <pre><code>adb shell ls -l /sys/fs/pstore/
+adb shell cat /sys/fs/pstore/console-ramoops-0 > console-ramoops.txt
+adb shell cat /sys/fs/pstore/dmesg-ramoops-0 > dmesg-ramoops.txt</code></pre>
+      <p>Copy the files off the device and treat them as evidence. Do not clear pstore until you have both, because a second bad boot can replace the useful log with a shorter, less informative one.</p>
+
+      <h2>Reading an Oops</h2>
+      <p>The useful part of the log is short. Read it in this order:</p>
+      <ul>
+        <li><strong>The headline:</strong> <code>Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000</code>, or <code>Unable to handle kernel paging request</code>, or a <code>BUG:</code> line from a failed assertion.</li>
+        <li><strong>The PC and LR lines:</strong> the program counter and link register, symbolised as <code>function+offset/size</code>. The PC tells you where it died, the LR tells you who called it.</li>
+        <li><strong>The call trace:</strong> the sequence of callers. The top frame is usually the culprit; the frames below it tell you the subsystem.</li>
+        <li><strong>Modules linked in:</strong> an out-of-tree module in this list is a strong suspect, especially if its vermagic does not match the kernel.</li>
+      </ul>
+      <p>If the trace points into a driver during probe, the fault is almost always an ordering or device tree mismatch, not a logic error. If it points into a filesystem or scheduler path, look at what you changed in the config.</p>
+
+      <h2>Common Causes, in Order of Frequency</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Symptom</th>
+              <th>Likely cause</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Stops at the bootloader logo</td>
+              <td>wrong DTB, broken boot header, or verification failure</td>
+            </tr>
+            <tr>
+              <td>Kernel logo appears, then blank screen</td>
+              <td>console or early init broken by a config change</td>
+            </tr>
+            <tr>
+              <td>Boots, then resets at the animation</td>
+              <td>vendor module ABI mismatch or a system service crash</td>
+            </tr>
+            <tr>
+              <td>Loops only after flashing new vendor modules</td>
+              <td>vermagic or symbol version mismatch</td>
+            </tr>
+            <tr>
+              <td>Random reset a few seconds in</td>
+              <td>watchdog, missing firmware, or a bad thermal trip point</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>When There Is No Log: Bisect</h2>
+      <p>Bisecting is mechanical and reliable. Mark the last revision you know boots, mark the one that does not, and let git narrow the range. Each step is one build and one test.</p>
+      <pre><code>git bisect start
+git bisect bad
+git bisect good v5.10.101
+# build, test, then:
+git bisect good   # or: git bisect bad
+git bisect reset</code></pre>
+      <p>With a thousand commits in range, ten builds isolate the change. Automate the test half if you like: a script that flashes with <code>fastboot boot</code>, waits for <code>adb wait-for-device</code> with a timeout, and exits non-zero when the wait expires will let <code>git bisect run</code> work unattended.</p>
+
+      <h2>Make a Bad Build Cheap</h2>
+      <p>The single most useful habit is testing without writing to flash:</p>
+      <pre><code>fastboot boot out/arch/arm64/boot/Image.gz-dtb</code></pre>
+      <p>A boot from memory leaves the stored boot partition untouched, so one reboot returns you to a working device. Keep a verified stock boot image on your host as well, and prefer that over reflashing a full factory image when something goes wrong.</p>
+
+      <h2>Preventing the Next One</h2>
+      <ul>
+        <li>Keep one known good boot image per device, labelled by kernel revision, on the host.</li>
+        <li>Diff configs between builds with <code>scripts/diffconfig</code> instead of eyeballing a defconfig.</li>
+        <li>Change one subsystem per build. A build with six changes cannot be bisected, only reverted.</li>
+        <li>Record the kernel revision in the build metadata so a random boot image is never ambiguous.</li>
+      </ul>
+
+      <h2>Related Reading</h2>
+      <p>For the build side, see <a href="/blog/how-to-build-a-custom-android-kernel-for-performance-gains-a-step-by-step-guide" class="text-accent-primary hover:underline">the kernel compilation guide</a>. Once the device boots, verify the change actually helped using <a href="/blog/android-kernel-benchmarks-measure-jank-not-fps" class="text-accent-primary hover:underline">frame-time measurement instead of average FPS</a>. The AOSP engineering work behind these guides is on the <a href="/work" class="text-accent-primary hover:underline">work page</a>.</p>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-container">
+        <dl>
+          <dt>Where is the kernel log after a crash?</dt>
+          <dd>In pstore, usually backed by ramoops. The previous boot's console output is at /sys/fs/pstore/console-ramoops-0.</dd>
+
+          <dt>What if pstore is empty?</dt>
+          <dd>The ramoops region may not be reserved or pstore may be disabled in the defconfig. Fall back to bisecting the commit range.</dd>
+
+          <dt>Can I test a kernel without risking a bootloop?</dt>
+          <dd>Yes. fastboot boot loads an image for one boot without writing it to the boot partition.</dd>
+
+          <dt>What does a NULL pointer dereference mean?</dt>
+          <dd>Code dereferenced an unset pointer, usually because a driver probed before its dependency or the device tree did not match expectations.</dd>
+
+          <dt>How many builds does a bisect take?</dt>
+          <dd>About the base two logarithm of the commit count in range, so roughly ten builds for a thousand commits.</dd>
+        </dl>
+      </div>
+
+      <div class="lead-magnet-card">
+        <span class="lead-badge">Free Debug Sheet</span>
+        <h3>Bootloop Triage Flowchart</h3>
+        <p>The decision path from symptom to cause: where to look first, which log to pull, and when to stop reading and start bisecting.</p>
+        <a href="/contact" class="btn-magnet">
+          Request the Flowchart
+        </a>
+      </div>
+
+      <p>Stuck on a build that will not boot, or need an AOSP engineer for a release? See <a href="/services" class="text-accent-primary hover:underline">engineering services</a> or <a href="/contact" class="text-accent-primary hover:underline">get in touch</a>.</p>
+    `
+  },
+  {
     slug: "how-to-build-a-custom-android-kernel-for-performance-gains-a-step-by-step-guide",
     title: "How to Build a Custom Android Kernel for Performance Gains – A Step‑by‑Step Guide",
     excerpt: "Learn how to configure, compile, and optimize a custom Android kernel for performance gains on modern mobile platforms. A complete step-by-step guide.",
