@@ -19,7 +19,7 @@ export default function Home() {
         "name": "Who is Mohammed Rayyan M?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Mohammed Rayyan M (M Mohammed Rayyan / @rayyan-x95) is the Founder of Ninety5 (ninety5.in), a Creative Technologist, AOSP Kernel Developer, and UI/UX Designer based in Chennai, India."
+          "text": "Mohammed Rayyan M (@rayyan-x95) is the Founder of Ninety5 (ninety5.in), a Creative Technologist, AOSP Kernel Developer, and UI/UX Designer based in Chennai, India."
         }
       },
       {
@@ -83,7 +83,7 @@ export default function Home() {
           </FadeUp>
           <dl className="space-y-8">
             {[
-              ["Who is Mohammed Rayyan M?", "Mohammed Rayyan M (M Mohammed Rayyan / @rayyan-x95) is the Founder of Ninety5 (ninety5.in), a Creative Technologist, AOSP Kernel Developer, and UI/UX Designer based in Chennai, India."],
+              ["Who is Mohammed Rayyan M?", "Mohammed Rayyan M (@rayyan-x95) is the Founder of Ninety5 (ninety5.in), a Creative Technologist, AOSP Kernel Developer, and UI/UX Designer based in Chennai, India."],
               ["What is Ninety5 and who founded it?", "Ninety5 (ninety5.in) is a premium creative studio founded by Mohammed Rayyan M in Chennai, India. It specialises in AOSP development, ROM optimisation, UI/UX design, and cinematic digital experiences."],
               ["What are Mohammed Rayyan M's primary skills and technologies?", "Android Open Source Project (AOSP) development, Linux kernel tuning, Next.js 15, React 19, TypeScript, Kotlin, Jetpack Compose, and cinematic GSAP motion design."],
               ["Where can I find Mohammed Rayyan M's social profiles?", "GitHub (https://github.com/rayyan-x95), LinkedIn (https://www.linkedin.com/in/mohrayyan/), Instagram (https://www.instagram.com/rayyan.x95), Telegram (https://t.me/rayyan_x95), Twitter/X (https://x.com/rayyan_x95), and his studio at https://www.ninety5.in."],
