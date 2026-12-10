@@ -1,62 +1,108 @@
-"use client";
-
-import Image from "next/image";
-import { FadeUp } from "@/components/ui/FadeUp";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { FadeUp } from "@/components/ui/FadeUp";
+
+const dossierSpecs = [
+  { label: "Role", value: "Founder & Lead Architect" },
+  { label: "Studio", value: "Ninety5 Studio (ninety5.in)" },
+  { label: "Base", value: "Chennai, India · UTC +5:30" },
+  { label: "Focus", value: "AOSP Kernels · Next.js 15 · Design Systems" },
+  { label: "Status", value: "Open for Q4 2026 Builds", accent: true },
+];
+
+const principles = [
+  {
+    index: "01",
+    title: "System-Level Rigor",
+    detail:
+      "Every millisecond matters—from EAS task placement and ZRAM tuning in C to strict Lighthouse budgets and zero-CLS rendering on the web.",
+  },
+  {
+    index: "02",
+    title: "Editorial Restraint",
+    detail:
+      "Interfaces earn trust through typographic hierarchy, crisp 1px structure, and deliberate motion—never decorative noise.",
+  },
+];
 
 export function AboutPreview() {
   return (
-    <section className="py-12 md:py-24 px-4 md:px-6 relative border-y border-white/5 bg-[#050505] overflow-hidden">
-      <div className="container mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 items-start">
-          
-          {/* Sticky Header Left */}
-          <div className="md:col-span-5 md:sticky md:top-32">
+    <section className="py-20 md:py-28 border-y border-border-subtle bg-inset">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* LEFT: Sticky Narrative */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
             <FadeUp>
-              <h2 className="font-heading text-fluid-title font-bold uppercase tracking-tighter text-white mb-8">
-                The <br />
-                <span className="text-accent-primary">Philosophy</span>
+              <span className="block font-mono text-xs tracking-[0.04em] text-accent-primary mb-4">
+                03 // The Operator
+              </span>
+              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-foreground leading-[1.04] mb-6">
+                The same hands write the kernel and the interface.
               </h2>
-              <div className="w-20 h-[1px] bg-accent-primary mb-8" />
-              <Link href="/about" className="group inline-flex min-h-[44px] items-center gap-4 text-white font-mono text-xs tracking-[0.3em] uppercase hover:text-accent-secondary transition-colors duration-500">
-                Explore About
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform duration-500" />
+              <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-[46ch] mb-8">
+                From compiling custom Android kernels with Clang/LLVM to designing tokenized React systems, I build products where low-level speed and visual craft work as one system.
+              </p>
+              <Link
+                href="/about"
+                className="group inline-flex min-h-[44px] items-center gap-2.5 font-mono text-xs tracking-[0.04em] text-foreground hover:text-accent-primary transition-colors"
+              >
+                Read Full Profile
+                <ArrowRight
+                  className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150"
+                  aria-hidden="true"
+                />
               </Link>
             </FadeUp>
           </div>
 
-          {/* Scrolling Content Right */}
-          <div className="md:col-span-6 md:col-start-7 space-y-8 md:space-y-16 max-w-[460px]">
-            <FadeUp delay={0.2}>
-              <div className="relative aspect-[3/4] rounded-[2.5rem] md:rounded-[3rem] overflow-hidden bg-[#0a0a0a] border border-white/5 group mb-8">
-                <div className="absolute inset-0 bg-gradient-to-br from-accent-primary/20 via-transparent to-accent-secondary/20 opacity-30 group-hover:opacity-40 transition-opacity duration-1000 z-10" />
-                <Image 
-                  src="/profile.webp" 
-                  alt="Mohammed Rayyan M"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-center grayscale hover:grayscale-0 transition-all duration-1000 scale-110 group-hover:scale-100"
-                />
+          {/* RIGHT: Dossier Table & Core Principles */}
+          <div className="lg:col-span-7 space-y-8">
+            <FadeUp delay={0.08}>
+              <div className="rounded-2xl bg-surface border border-border-subtle overflow-hidden">
+                <div className="px-6 py-4 border-b border-border-subtle bg-background/40 flex items-center justify-between font-mono text-xs tracking-[0.04em] text-text-muted">
+                  <span>Operator Specification</span>
+                  <span>@rayyan-x95</span>
+                </div>
+                <dl className="divide-y divide-border-subtle">
+                  {dossierSpecs.map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-6"
+                    >
+                      <dt className="font-mono text-xs tracking-[0.04em] text-text-muted">
+                        {spec.label}
+                      </dt>
+                      <dd
+                        className={`font-mono text-sm font-medium ${
+                          spec.accent ? "text-accent-primary" : "text-foreground"
+                        }`}
+                      >
+                        {spec.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <p className="text-xl md:text-2xl font-light text-white leading-relaxed mb-6">
-                I focus on the intersection of system-level performance and visual storytelling.
-              </p>
-              <p className="text-lg md:text-xl font-light text-text-muted leading-relaxed">
-                From building custom Android kernels to crafting high-end design systems, I believe that great digital products are built when the &quot;how&quot; is as beautiful as the &quot;what&quot;.
-              </p>
             </FadeUp>
-            
-            <FadeUp delay={0.3}>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-6 rounded-[2rem] bg-white/[0.02] border border-white/5">
-                  <span className="block text-2xl font-heading font-bold text-white mb-2 italic">Minimal.</span>
-                  <span className="text-[10px] font-mono text-text-muted uppercase tracking-widest">Aesthetic Core</span>
-                </div>
-                <div className="p-6 rounded-[2rem] bg-white/[0.02] border border-white/5">
-                  <span className="block text-2xl font-heading font-bold text-white mb-2 italic">Intelligent.</span>
-                  <span className="text-[10px] font-mono text-text-muted uppercase tracking-widest">Engineered Flow</span>
-                </div>
+
+            <FadeUp delay={0.14}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {principles.map((item) => (
+                  <div
+                    key={item.index}
+                    className="p-6 rounded-2xl bg-surface border border-border-subtle"
+                  >
+                    <span className="block font-mono text-xs text-accent-primary mb-3">
+                      {item.index}
+                    </span>
+                    <h3 className="font-heading text-xl font-medium text-foreground mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-text-secondary leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
               </div>
             </FadeUp>
           </div>

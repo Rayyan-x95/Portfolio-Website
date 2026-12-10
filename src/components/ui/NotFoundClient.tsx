@@ -1,143 +1,76 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight, AlertTriangle, Home, Briefcase, FileText, Mail } from "lucide-react";
 import { FadeUp } from "@/components/ui/FadeUp";
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+
+const recoveryRoutes = [
+  { href: "/", label: "Home", sub: "Return to overview", icon: Home },
+  { href: "/work", label: "Work", sub: "Inspect builds", icon: Briefcase },
+  { href: "/blogs", label: "Blogs", sub: "Read articles", icon: FileText },
+  { href: "/contact", label: "Contact", sub: "Start a conversation", icon: Mail },
+];
 
 export function NotFoundClient() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const orbRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!containerRef.current || !orbRef.current) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      const x = (clientX / window.innerWidth - 0.5) * 40;
-      const y = (clientY / window.innerHeight - 0.5) * 40;
-      
-      gsap.to(orbRef.current, {
-        x: `${x}vw`,
-        y: `${y}vh`,
-        duration: 3,
-        ease: "power2.out",
-      });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, { scope: containerRef });
-
   return (
-    <main 
-      ref={containerRef} 
-      className="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden px-4 md:px-6 py-24 w-full selection:bg-accent-primary selection:text-black"
-    >
-      {/* Background Elements */}
-      <div 
-        ref={orbRef}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[500px] md:h-[500px] bg-accent-primary/20 rounded-full blur-[80px] md:blur-[120px] opacity-30 mix-blend-screen pointer-events-none" 
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
-
-      <div className="container max-w-2xl relative z-10 flex flex-col items-center text-center">
-        {/* Glow Warning Badge */}
-        <FadeUp delay={0.1}>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-red-500/20 bg-red-500/5 text-red-400 mb-8 backdrop-blur-md">
-            <AlertTriangle className="w-4 h-4 animate-pulse" />
-            <span className="text-[10px] font-mono tracking-[0.2em] uppercase">Error // Route_Not_Resolved</span>
+    <main className="relative min-h-[82vh] flex flex-col items-center justify-center px-4 sm:px-6 py-24 w-full bg-grid-architectural">
+      <div className="max-w-xl w-full flex flex-col items-center text-center">
+        <FadeUp>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-accent-secondary/40 bg-accent-secondary/10 text-accent-secondary mb-6">
+            <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+            <span className="font-mono text-xs tracking-[0.04em]">
+              Error 404 // Route Not Found
+            </span>
           </div>
         </FadeUp>
 
-        {/* Large 404 Visual */}
-        <FadeUp delay={0.2}>
-          <h1 className="font-heading text-[8rem] md:text-[12rem] font-bold leading-none tracking-tighter uppercase select-none text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-700">
+        <FadeUp delay={0.05}>
+          <h1 className="font-heading text-[6rem] sm:text-[9rem] font-medium leading-none tracking-tight text-foreground select-none mb-4">
             404
           </h1>
         </FadeUp>
 
-        {/* Headline */}
-        <FadeUp delay={0.3}>
-          <h2 className="font-heading text-2xl md:text-3xl font-medium tracking-tight uppercase mb-4 text-white">
-            Lost in the Stack
+        <FadeUp delay={0.1}>
+          <h2 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-foreground mb-3">
+            Lost in the stack
           </h2>
-        </FadeUp>
-
-        {/* Description */}
-        <FadeUp delay={0.4}>
-          <p className="text-base md:text-lg font-light text-text-muted leading-relaxed max-w-md mb-12">
-            The page you are looking for has either been garbage-collected, renamed, or never existed in the first place. Let&apos;s redirect your request.
+          <p className="text-base text-text-secondary leading-relaxed max-w-md mb-10">
+            The requested route has moved, been renamed, or doesn&apos;t exist. Pick a verified destination below.
           </p>
         </FadeUp>
 
-        {/* Action Options Grid */}
-        <FadeUp delay={0.5} className="w-full">
-          <div className="grid grid-cols-2 gap-4 max-w-md mx-auto mb-10">
-            <Link 
-              href="/"
-              className="flex items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300 group"
-            >
-              <div className="p-2 rounded-lg bg-accent-primary/10 text-accent-primary">
-                <Home className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs font-mono text-text-muted">Return to</p>
-                <p className="text-sm font-heading font-medium tracking-wide uppercase text-white group-hover:text-accent-primary transition-colors">Home</p>
-              </div>
-            </Link>
-
-            <Link 
-              href="/work"
-              className="flex items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300 group"
-            >
-              <div className="p-2 rounded-lg bg-accent-primary/10 text-accent-primary">
-                <Briefcase className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs font-mono text-text-muted">Browse my</p>
-                <p className="text-sm font-heading font-medium tracking-wide uppercase text-white group-hover:text-accent-primary transition-colors">Work</p>
-              </div>
-            </Link>
-
-            <Link 
-              href="/blogs"
-              className="flex items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300 group"
-            >
-              <div className="p-2 rounded-lg bg-accent-primary/10 text-accent-primary">
-                <FileText className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs font-mono text-text-muted">Read my</p>
-                <p className="text-sm font-heading font-medium tracking-wide uppercase text-white group-hover:text-accent-primary transition-colors">Blogs</p>
-              </div>
-            </Link>
-
-            <Link 
-              href="/contact"
-              className="flex items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/10 transition-all duration-300 group"
-            >
-              <div className="p-2 rounded-lg bg-accent-primary/10 text-accent-primary">
-                <Mail className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs font-mono text-text-muted">Start a</p>
-                <p className="text-sm font-heading font-medium tracking-wide uppercase text-white group-hover:text-accent-primary transition-colors">Project</p>
-              </div>
-            </Link>
+        <FadeUp delay={0.15} className="w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-left">
+            {recoveryRoutes.map((route) => {
+              const Icon = route.icon;
+              return (
+                <Link
+                  key={route.href}
+                  href={route.href}
+                  className="group flex items-center gap-3.5 p-4 rounded-xl border border-border-subtle bg-surface hover:border-accent-primary/60 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-inset border border-border-subtle flex items-center justify-center text-accent-primary shrink-0">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="block font-heading text-sm font-medium text-foreground group-hover:text-accent-primary transition-colors">
+                      {route.label}
+                    </span>
+                    <span className="block font-mono text-xs text-text-muted">
+                      {route.sub}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </FadeUp>
 
-        {/* Bottom Button */}
-        <FadeUp delay={0.6}>
-          <Link 
-            href="/" 
-            className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] text-accent-primary hover:text-white transition-colors duration-300 uppercase group"
+        <FadeUp delay={0.2}>
+          <Link
+            href="/"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-accent-primary text-[#09090B] px-7 font-heading text-xs font-medium tracking-[0.04em] hover:bg-foreground transition-colors"
           >
-            Go to Homepage
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            Back to Homepage
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </FadeUp>
       </div>

@@ -16,12 +16,14 @@
 # next.js
 /.next/
 /out/
+.turbo/
 
 # production
 /build
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
 
 # debug
@@ -31,12 +33,7 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env*.local
+.env*
 !.env.example
 
 # vercel
@@ -54,6 +51,11 @@ next-env.d.ts
 *.njsproj
 *.sln
 *.sw?
-.env*
+
+# playwright & local test artifacts
 .playwright-mcp/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 /*.png

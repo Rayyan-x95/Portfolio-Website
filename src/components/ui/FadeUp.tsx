@@ -9,11 +9,7 @@ interface FadeUpProps {
   yOffset?: number;
 }
 
-// ScrollTrigger/GSAP measurements went stale as images/fonts shifted layout,
-// leaving wrappers stuck at opacity:0 (invisible content). IntersectionObserver
-// observes real visibility, so reveals can't get stuck. SSR renders visible;
-// the effect hides then reveals — progressive enhancement.
-export function FadeUp({ children, delay = 0, className, yOffset = 24 }: FadeUpProps) {
+export function FadeUp({ children, delay = 0, className, yOffset = 12 }: FadeUpProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,7 +31,7 @@ export function FadeUp({ children, delay = 0, className, yOffset = 24 }: FadeUpP
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.01 }
+      { rootMargin: "0px 0px -4% 0px", threshold: 0.01 }
     );
     io.observe(el);
     return () => io.disconnect();

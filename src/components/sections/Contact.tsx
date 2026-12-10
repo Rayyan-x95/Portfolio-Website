@@ -1,70 +1,111 @@
 "use client";
 
-import { FadeUp } from "@/components/ui/FadeUp";
-import { ArrowUpRight, Camera, Briefcase, Terminal, Check, Send } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Camera,
+  Check,
+  Copy,
+  AlertCircle,
+  Send,
+  Terminal,
+} from "lucide-react";
+import { FadeUp } from "@/components/ui/FadeUp";
+
+const scopeOptions = [
+  "AOSP / Kernel",
+  "Web & Next.js",
+  "UI/UX Design",
+  "Performance Audit",
+];
+
+const socials = [
+  { name: "GitHub", handle: "@rayyan-x95", icon: Terminal, url: "https://github.com/rayyan-x95" },
+  { name: "LinkedIn", handle: "in/mohrayyan", icon: Briefcase, url: "https://www.linkedin.com/in/mohrayyan/" },
+  { name: "Instagram", handle: "@rayyan.x95", icon: Camera, url: "https://www.instagram.com/rayyan.x95" },
+  { name: "Telegram", handle: "@rayyan_x95", icon: Send, url: "https://t.me/rayyan_x95" },
+];
 
 export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  
-  const [formState, setFormState] = useState({ name: "", email: "", message: "" });
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [selectedScope, setSelectedScope] = useState<string>("Web & Next.js");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const [formState, setFormState] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-
-  const socials = [
-    { name: "GitHub", icon: Terminal, url: "https://github.com/rayyan-x95" },
-    { name: "LinkedIn", icon: Briefcase, url: "https://www.linkedin.com/in/mohrayyan/" },
-    { name: "Instagram", icon: Camera, url: "https://www.instagram.com/rayyan.x95" },
-    { name: "Telegram", icon: Send, url: "https://t.me/rayyan_x95" },
-  ];
 
   const validateField = (name: string, value: string) => {
     let error = "";
     if (!value.trim()) {
-      error = "This field is required.";
-    } else if (name === "email" && !/\S+@\S+\.\S+/.test(value)) {
-      error = "Please enter a valid email address.";
+      error =
+        name === "name"
+          ? "Add your name so I know who to reply to."
+          : name === "email"
+          ? "Enter your email address for the reply."
+          : "Describe your project scope or question.";
+    } else if (name === "email" && !/^\S+@\S+\.\S+$/.test(value)) {
+      error = "Enter a valid email address (for example, you@company.com).";
     }
-    setErrors(prev => ({ ...prev, [name]: error }));
+    setErrors((prev) => ({ ...prev, [name]: error }));
+    return error;
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
-    setFormState(prev => ({ ...prev, [name]: value }));
+    setFormState((prev) => ({ ...prev, [name]: value }));
+    if (submitError) setSubmitError(null);
     if (touched[name]) {
       validateField(name, value);
     }
   };
 
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleBlur = (
+    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
-    setTouched(prev => ({ ...prev, [name]: true }));
+    setTouched((prev) => ({ ...prev, [name]: true }));
     validateField(name, value);
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("rayyan@ninety5.in");
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      window.location.href = "mailto:rayyan@ninety5.in";
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    // Validate all fields
+    setSubmitError(null);
+
     const newErrors: Record<string, string> = {};
-    if (!formState.name.trim()) newErrors.name = "This field is required.";
-    if (!formState.email.trim()) {
-      newErrors.email = "This field is required.";
-    } else if (!/\S+@\S+\.\S+/.test(formState.email)) {
-      newErrors.email = "Please enter a valid email address.";
-    }
-    if (!formState.message.trim()) newErrors.message = "This field is required.";
+    const nameErr = validateField("name", formState.name);
+    const emailErr = validateField("email", formState.email);
+    const msgErr = validateField("message", formState.message);
+    if (nameErr) newErrors.name = nameErr;
+    if (emailErr) newErrors.email = emailErr;
+    if (msgErr) newErrors.message = msgErr;
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       setTouched({ name: true, email: true, message: true });
-      
       const firstErrorField = Object.keys(newErrors)[0];
-      const el = document.getElementById(`contact-${firstErrorField}`);
-      if (el) el.focus();
+      document.getElementById(`contact-${firstErrorField}`)?.focus();
       return;
     }
 
@@ -73,175 +114,244 @@ export function Contact() {
     try {
       const response = await fetch("https://formspree.io/f/xeagddgo", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(formState),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...formState,
+          scope: selectedScope,
+        }),
       });
 
-      if (response.ok) {
-        setIsSuccess(true);
-        setFormState({ name: "", email: "", message: "" });
-        setErrors({});
-        setTouched({});
+      if (!response.ok) {
+        setSubmitError(
+          "Could not deliver your message right now. Email rayyan@ninety5.in directly or try again."
+        );
+        return;
       }
-    } catch (error) {
-      console.error("Submission failed:", error);
+
+      setIsSuccess(true);
+      setFormState({ name: "", email: "", message: "" });
+      setErrors({});
+      setTouched({});
+    } catch {
+      setSubmitError(
+        "Network error while sending. Check your connection or email rayyan@ninety5.in directly."
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="relative min-h-screen flex items-center justify-center py-32 overflow-hidden bg-black">
-      {/* Background Industrial Elements */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[25vw] font-heading font-black text-white/[0.02] leading-none whitespace-nowrap italic tracking-tighter">
-          TRANSMIT
-        </div>
-        <div className="absolute top-0 left-0 w-full h-full scanline opacity-[0.03]" />
-      </div>
-
-      <div className="container mx-auto max-w-[1400px] px-4 md:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
-          
-          {/* LEFT: Communication Initiation (Form) */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
+    <section
+      id="contact"
+      className="py-20 md:py-28 border-t border-border-subtle bg-grid-architectural"
+    >
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* LEFT: Project Inquiry Form */}
+          <div className="lg:col-span-7">
             <FadeUp>
-              <div className="mb-16">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-2 h-2 rounded-full bg-accent-primary animate-pulse shadow-[0_0_10px_rgba(0,229,255,0.5)]" />
-                  <span className="text-[10px] font-mono tracking-[0.5em] text-accent-primary uppercase font-bold">
-                    {"// CHANNEL_01: DIRECT_INPUT"}
-                  </span>
-                </div>
-                <h2 className="font-heading text-6xl md:text-8xl lg:text-9xl font-black text-white uppercase tracking-tighter leading-[0.8] mb-6">
-                  Ready to <br />
-                  <span className="text-accent-primary">Build?</span>
+              <div className="mb-10">
+                <span className="block font-mono text-xs tracking-[0.04em] text-accent-primary mb-3">
+                  06 // Initiate Contact
+                </span>
+                <h2 className="font-heading text-fluid-title font-medium tracking-tight text-foreground mb-4">
+                  Ready to build
                 </h2>
-                <p className="text-text-muted font-mono text-xs uppercase tracking-widest leading-relaxed max-w-md">
-                  {"// Submit your project parameters below to initiate a formal consultation."}
+                <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-[50ch]">
+                  Share your project goals, timeline, and engineering constraints. I respond personally within 24 hours.
                 </p>
               </div>
 
               <AnimatePresence mode="wait">
                 {!isSuccess ? (
-                  <motion.form 
-                    key="form"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 20 }}
+                  <motion.form
+                    key="contact-form"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2 }}
                     onSubmit={handleSubmit}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                    className="space-y-6 rounded-2xl bg-surface border border-border-subtle p-6 sm:p-8"
                     noValidate
                   >
-                    <div className="md:col-span-1 p-1 bg-white/5 border border-white/5 rounded-3xl group/field focus-within:border-accent-primary/50 transition-all duration-500">
-                      <div className="p-6 bg-[#050505] rounded-[1.4rem] space-y-2">
-                        <label htmlFor="contact-name" className="text-[10px] font-mono uppercase tracking-[0.4em] text-text-muted ml-1">Identity_Full_Name</label>
-                        <input 
+                    {/* Scope Chips */}
+                    <div>
+                      <span className="block font-mono text-xs tracking-[0.04em] text-text-muted mb-3">
+                        Focus Area
+                      </span>
+                      <div className="flex flex-wrap gap-2" role="group" aria-label="Select project focus area">
+                        {scopeOptions.map((scope) => {
+                          const active = selectedScope === scope;
+                          return (
+                            <button
+                              key={scope}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => setSelectedScope(scope)}
+                              className={`min-h-[40px] px-4 rounded-lg font-mono text-xs tracking-[0.04em] border transition-colors ${
+                                active
+                                  ? "bg-accent-primary text-[#09090B] border-accent-primary font-semibold"
+                                  : "bg-inset text-text-secondary border-border-subtle hover:border-border-strong hover:text-foreground"
+                              }`}
+                            >
+                              {scope}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="contact-name"
+                          className="block font-mono text-xs tracking-[0.04em] text-text-secondary"
+                        >
+                          Full Name
+                        </label>
+                        <input
                           id="contact-name"
                           required
                           type="text"
                           name="name"
-                          data-cursor="type"
-                          placeholder="REQUIRED_INPUT"
+                          autoComplete="name"
+                          placeholder="Your name"
                           value={formState.name}
                           onChange={handleChange}
                           onBlur={handleBlur}
-                          aria-invalid={!!errors.name}
-                          aria-describedby={errors.name ? "name-error" : undefined}
-                          className="w-full bg-transparent text-white placeholder:text-white/20 focus:placeholder:opacity-0 transition-all outline-none font-sans text-lg md:text-xl font-medium"
+                          aria-invalid={Boolean(errors.name && touched.name)}
+                          aria-describedby={errors.name && touched.name ? "name-error" : undefined}
+                          className="w-full min-h-[48px] px-4 rounded-xl bg-inset border border-border-subtle focus:border-accent-primary text-foreground placeholder:text-text-muted/60 text-sm md:text-base outline-none transition-colors"
                         />
                         {errors.name && touched.name && (
-                          <span id="name-error" className="text-accent-secondary text-[10px] font-mono uppercase tracking-widest mt-1 block" role="alert">
-                            {errors.name}
-                          </span>
+                          <p
+                            id="name-error"
+                            role="alert"
+                            className="flex items-center gap-1.5 text-xs text-accent-secondary"
+                          >
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{errors.name}</span>
+                          </p>
                         )}
                       </div>
-                    </div>
 
-                    <div className="md:col-span-1 p-1 bg-white/5 border border-white/5 rounded-3xl group/field focus-within:border-accent-primary/50 transition-all duration-500">
-                      <div className="p-6 bg-[#050505] rounded-[1.4rem] space-y-2">
-                        <label htmlFor="contact-email" className="text-[10px] font-mono uppercase tracking-[0.4em] text-text-muted ml-1">Transmission_Endpoint</label>
-                        <input 
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="contact-email"
+                          className="block font-mono text-xs tracking-[0.04em] text-text-secondary"
+                        >
+                          Email Address
+                        </label>
+                        <input
                           id="contact-email"
                           required
                           type="email"
                           name="email"
-                          data-cursor="type"
-                          placeholder="EMAIL_ADDRESS"
+                          autoComplete="email"
+                          placeholder="you@domain.com"
                           value={formState.email}
                           onChange={handleChange}
                           onBlur={handleBlur}
-                          aria-invalid={!!errors.email}
-                          aria-describedby={errors.email ? "email-error" : undefined}
-                          className="w-full bg-transparent text-white placeholder:text-white/20 focus:placeholder:opacity-0 transition-all outline-none font-sans text-lg md:text-xl font-medium"
+                          aria-invalid={Boolean(errors.email && touched.email)}
+                          aria-describedby={errors.email && touched.email ? "email-error" : undefined}
+                          className="w-full min-h-[48px] px-4 rounded-xl bg-inset border border-border-subtle focus:border-accent-primary text-foreground placeholder:text-text-muted/60 text-sm md:text-base outline-none transition-colors"
                         />
                         {errors.email && touched.email && (
-                          <span id="email-error" className="text-accent-secondary text-[10px] font-mono uppercase tracking-widest mt-1 block" role="alert">
-                            {errors.email}
-                          </span>
+                          <p
+                            id="email-error"
+                            role="alert"
+                            className="flex items-center gap-1.5 text-xs text-accent-secondary"
+                          >
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{errors.email}</span>
+                          </p>
                         )}
                       </div>
                     </div>
 
-                    <div className="md:col-span-2 p-1 bg-white/5 border border-white/5 rounded-3xl group/field focus-within:border-accent-primary/50 transition-all duration-500">
-                      <div className="p-6 bg-[#050505] rounded-[1.4rem] space-y-2">
-                        <label htmlFor="contact-message" className="text-[10px] font-mono uppercase tracking-[0.4em] text-text-muted ml-1">Payload_Specifications</label>
-                        <textarea 
-                          id="contact-message"
-                          required
-                          name="message"
-                          data-cursor="type"
-                          rows={4}
-                          placeholder="DESCRIBE_PROJECT_PARAMETERS"
-                          value={formState.message}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          aria-invalid={!!errors.message}
-                          aria-describedby={errors.message ? "message-error" : undefined}
-                          className="w-full bg-transparent text-white placeholder:text-white/20 focus:placeholder:opacity-0 transition-all outline-none font-sans text-lg md:text-xl font-medium resize-none"
-                        />
-                        {errors.message && touched.message && (
-                          <span id="message-error" className="text-accent-secondary text-[10px] font-mono uppercase tracking-widest mt-1 block" role="alert">
-                            {errors.message}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="md:col-span-2 mt-4">
-                      <button 
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="group/btn relative w-full h-24 bg-white rounded-3xl overflow-hidden hover:bg-accent-primary transition-colors duration-700 disabled:opacity-50"
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="contact-message"
+                        className="block font-mono text-xs tracking-[0.04em] text-text-secondary"
                       >
-                        <div className="relative z-10 flex items-center justify-center gap-6">
-                          <span className="font-heading text-2xl font-black text-black uppercase tracking-tighter italic">
-                            {isSubmitting ? "Transmitting..." : "Initiate Transmission"}
-                          </span>
-                          {!isSubmitting && <ArrowUpRight className="w-8 h-8 text-black group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />}
-                        </div>
-                        <div className="absolute inset-0 bg-accent-primary translate-y-full group-hover/btn:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" />
-                      </button>
+                        Project Brief
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        required
+                        name="message"
+                        rows={4}
+                        placeholder="Outline what you're building, target timeline, and key requirements..."
+                        value={formState.message}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        aria-invalid={Boolean(errors.message && touched.message)}
+                        aria-describedby={errors.message && touched.message ? "message-error" : undefined}
+                        className="w-full p-4 rounded-xl bg-inset border border-border-subtle focus:border-accent-primary text-foreground placeholder:text-text-muted/60 text-sm md:text-base outline-none transition-colors resize-y"
+                      />
+                      {errors.message && touched.message && (
+                        <p
+                          id="message-error"
+                          role="alert"
+                          className="flex items-center gap-1.5 text-xs text-accent-secondary"
+                        >
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{errors.message}</span>
+                        </p>
+                      )}
                     </div>
+
+                    {submitError && (
+                      <div
+                        role="alert"
+                        className="p-4 rounded-xl bg-accent-secondary/10 border border-accent-secondary/40 text-sm text-foreground flex items-start gap-3"
+                      >
+                        <AlertCircle
+                          className="w-4 h-4 text-accent-secondary shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>{submitError}</span>
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full min-h-[54px] rounded-lg bg-accent-primary text-[#09090B] font-heading text-sm font-medium tracking-[0.04em] flex items-center justify-center gap-2.5 hover:bg-foreground transition-colors duration-150 active:scale-[0.99] disabled:opacity-50"
+                    >
+                      <span>{isSubmitting ? "Sending Inquiry…" : "Send Message"}</span>
+                      {!isSubmitting && <ArrowUpRight className="w-4 h-4" aria-hidden="true" />}
+                    </button>
                   </motion.form>
                 ) : (
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.95 }}
+                  <motion.div
+                    key="contact-success"
+                    initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="p-12 border border-accent-primary/20 bg-accent-primary/5 rounded-[2.5rem] backdrop-blur-3xl text-center space-y-8"
+                    className="p-8 sm:p-12 rounded-2xl bg-surface border border-accent-primary/40 text-center space-y-6"
                   >
-                    <div className="w-20 h-20 rounded-full bg-accent-primary flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(0,229,255,0.3)]">
-                      <Check className="w-10 h-10 text-black" />
+                    <div className="w-14 h-14 rounded-full bg-accent-primary text-[#09090B] flex items-center justify-center mx-auto">
+                      <Check className="w-7 h-7" aria-hidden="true" />
                     </div>
                     <div className="space-y-2">
-                      <h3 className="text-3xl font-heading font-black text-white uppercase italic tracking-tighter">Transmission Successful</h3>
-                      <p className="text-accent-primary font-mono text-[10px] uppercase tracking-[0.3em]">Status: Packet_Delivered // Check_Logs: 200_OK</p>
+                      <h3 className="font-heading text-2xl sm:text-3xl font-medium text-foreground">
+                        Message received
+                      </h3>
+                      <p className="text-sm sm:text-base text-text-secondary max-w-md mx-auto">
+                        Thanks for reaching out. I&apos;ve received your inquiry regarding{" "}
+                        <span className="text-foreground font-medium">{selectedScope}</span> and will reply shortly.
+                      </p>
                     </div>
-                    <button 
+                    <button
+                      type="button"
                       onClick={() => setIsSuccess(false)}
-                      className="px-8 py-4 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono text-white/40 hover:text-white hover:bg-white/10 transition-all uppercase tracking-widest"
+                      className="inline-flex min-h-[44px] items-center px-6 rounded-lg border border-border-strong bg-inset font-mono text-xs tracking-[0.04em] text-foreground hover:border-accent-primary transition-colors"
                     >
-                      {"// Send_New_Packet"}
+                      Send another message
                     </button>
                   </motion.div>
                 )}
@@ -249,90 +359,138 @@ export function Contact() {
             </FadeUp>
           </div>
 
-          {/* RIGHT: Protocol Details & Socials */}
-          <div className="lg:col-span-5 flex flex-col justify-between py-12 lg:py-24">
-            <FadeUp delay={0.2}>
-              {/* Status Panel */}
-              <div className="bg-[#080808] border border-white/5 rounded-[2.5rem] p-10 mb-12 relative overflow-hidden group/status">
-                <div className="absolute top-4 right-4 flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent-primary animate-pulse" />
-                  <span className="text-[8px] font-mono text-white/50 uppercase tracking-widest">LIVE_CONNECTION</span>
+          {/* RIGHT: Telemetry, Verified Channels & Map */}
+          <div className="lg:col-span-5 space-y-6">
+            <FadeUp delay={0.1}>
+              {/* Availability & Direct Info */}
+              <div className="rounded-2xl bg-surface border border-border-subtle p-6 sm:p-7 space-y-5">
+                <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
+                  <span className="font-mono text-xs tracking-[0.04em] text-text-muted">
+                    Direct Channels
+                  </span>
+                  <span className="inline-flex items-center gap-2 font-mono text-xs text-accent-primary">
+                    <span className="w-2 h-2 rounded-full bg-accent-secondary" aria-hidden="true" />
+                    IST (UTC +5:30)
+                  </span>
                 </div>
-                
-                <h3 className="font-mono text-[10px] text-text-muted uppercase tracking-[0.4em] mb-10 block">
-                  {"// SYSTEM_DIAGNOSTICS"}
-                </h3>
 
-                <div className="space-y-6">
-                  {[
-                    { label: "AVAILABILITY", value: "Q2_OPEN", color: "text-accent-primary" },
-                    { label: "LOCATION", value: "CHENNAI, IN", color: "text-white" },
-                    { label: "TIMEZONE", value: "GMT +5:30", color: "text-white/60" },
-                    { label: "CURRENT_MODE", value: "ARCHITECTING", color: "text-accent-secondary" }
-                  ].map((stat) => (
-                    <div key={stat.label} className="flex items-end justify-between border-b border-white/5 pb-4 group/item">
-                      <span className="text-[9px] font-mono text-text-muted uppercase tracking-[0.3em]">{stat.label}</span>
-                      <span className={`text-xs font-mono font-bold uppercase tracking-widest ${stat.color} group-hover/item:translate-x-[-4px] transition-transform`}>{stat.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Social Grid */}
-              <div className="grid grid-cols-2 gap-4 mb-6">
-                {socials.map((social) => (
-                  <a 
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                    aria-label={`Visit my ${social.name} profile`}
-                    className="flex flex-col gap-8 p-8 bg-[#080808] border border-white/5 rounded-3xl hover:border-accent-primary transition-all duration-500 group/soc"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover/soc:bg-accent-primary group-hover/soc:text-black transition-all">
-                        <social.icon className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      <ArrowUpRight className="w-4 h-4 text-white/10 group-hover/soc:text-white transition-colors" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <span className="text-[8px] font-mono text-text-muted uppercase tracking-[0.4em] block mb-2">Endpoint_0x</span>
-                      <span className="font-heading text-lg font-black text-white uppercase tracking-tighter italic">{social.name}</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-
-              {/* Local NAP & Map */}
-              <div className="p-8 bg-[#080808] border border-white/5 rounded-3xl space-y-6">
-                <div className="text-[10px] font-mono text-text-muted uppercase tracking-wider space-y-1">
-                  <p className="font-bold text-accent-secondary">{"// Local_Contact_NAP"}</p>
-                  <p className="text-white">Mohammed Rayyan M • Chennai, India</p>
-                  <p className="text-white">hello@ninety5.in • +91 XXXXXXXXXX</p>
-                </div>
-                
-                <a 
-                  href="https://maps.google.com/?q=Chennai,+India" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="block relative rounded-2xl overflow-hidden border border-white/10 hover:border-accent-primary transition-colors group/map h-32 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary"
-                >
-                  <Image 
-                    src="/map-placeholder.webp" 
-                    alt="Map showing Mohammed Rayyan M's location in Chennai" 
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover opacity-40 group-hover/map:opacity-60 transition-opacity duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 font-mono text-[9px] text-white bg-black/60 px-3 py-1 rounded-full border border-white/10 uppercase tracking-widest group-hover/map:text-accent-secondary group-hover/map:border-accent-secondary transition-colors">
-                    Open Live Map
+                <dl className="space-y-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="font-mono text-xs tracking-[0.04em] text-text-muted">
+                      Email
+                    </dt>
+                    <dd className="flex items-center gap-2">
+                      <a
+                        href="mailto:rayyan@ninety5.in"
+                        className="font-mono text-sm text-foreground hover:text-accent-primary transition-colors"
+                      >
+                        rayyan@ninety5.in
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        aria-label="Copy email address"
+                        className="inline-flex w-8 h-8 items-center justify-center rounded-lg border border-border-subtle bg-inset text-text-muted hover:text-accent-primary hover:border-accent-primary transition-colors"
+                      >
+                        {copiedEmail ? (
+                          <Check className="w-3.5 h-3.5 text-accent-primary" aria-hidden="true" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    </dd>
                   </div>
-                </a>
+
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="font-mono text-xs tracking-[0.04em] text-text-muted">
+                      Phone
+                    </dt>
+                    <dd>
+                      <a
+                        href="tel:+916369612671"
+                        className="font-mono text-sm text-foreground hover:text-accent-primary transition-colors"
+                      >
+                        +91 63696 12671
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="font-mono text-xs tracking-[0.04em] text-text-muted">
+                      Location
+                    </dt>
+                    <dd className="font-mono text-sm text-text-secondary">
+                      Chennai, Tamil Nadu, IN
+                    </dd>
+                  </div>
+                </dl>
               </div>
             </FadeUp>
-          </div>
 
+            {/* Social Directory Grid */}
+            <FadeUp delay={0.14}>
+              <div className="grid grid-cols-2 gap-3">
+                {socials.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label={`Visit ${social.name} profile (${social.handle})`}
+                      className="group p-5 rounded-2xl bg-surface border border-border-subtle hover:border-accent-primary/60 transition-colors flex flex-col justify-between gap-5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="w-9 h-9 rounded-lg bg-inset border border-border-subtle flex items-center justify-center text-text-secondary group-hover:text-accent-primary group-hover:border-accent-primary/40 transition-colors">
+                          <Icon className="w-4 h-4" aria-hidden="true" />
+                        </div>
+                        <ArrowUpRight
+                          className="w-4 h-4 text-text-muted group-hover:text-foreground transition-colors"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <div>
+                        <span className="block font-heading text-base font-medium text-foreground">
+                          {social.name}
+                        </span>
+                        <span className="block font-mono text-xs text-text-muted mt-0.5">
+                          {social.handle}
+                        </span>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </FadeUp>
+
+            {/* Location Map Card */}
+            <FadeUp delay={0.18}>
+              <a
+                href="https://maps.google.com/?q=Chennai,+India"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block relative rounded-2xl overflow-hidden border border-border-subtle hover:border-accent-primary transition-colors h-40 bg-surface"
+              >
+                <Image
+                  src="/map-placeholder.webp"
+                  alt="Map showing Mohammed Rayyan M's location in Chennai, India"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover opacity-55 group-hover:opacity-75 transition-opacity duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                  <span className="font-mono text-xs text-foreground bg-surface/90 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-border-strong">
+                    Chennai, IN · 13.08°N
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-accent-primary bg-surface/90 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-border-subtle">
+                    Open Map <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </a>
+            </FadeUp>
+          </div>
         </div>
       </div>
     </section>

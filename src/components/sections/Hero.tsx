@@ -1,155 +1,159 @@
-"use client";
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { FadeUp } from "@/components/ui/FadeUp";
-import { Code2, Cpu, Palette, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { FadeUp } from "@/components/ui/FadeUp";
 
 export function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const orbRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!containerRef.current || !orbRef.current) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      const x = (clientX / window.innerWidth - 0.5) * 50;
-      const y = (clientY / window.innerHeight - 0.5) * 50;
-
-      gsap.to(orbRef.current, {
-        x: `${x}vw`,
-        y: `${y}vh`,
-        duration: 2,
-        ease: "power2.out",
-      });
-
-      if (imageRef.current) {
-        gsap.to(imageRef.current, {
-          rotateY: x * 0.1,
-          rotateX: -y * 0.1,
-          duration: 1,
-          ease: "power1.out"
-        });
-      }
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, { scope: containerRef });
+  const disciplines = [
+    { index: "01", title: "AOSP & Kernels", detail: "Clang/LLVM, EAS & ZRAM" },
+    { index: "02", title: "Full-Stack Web", detail: "Next.js, React 19 & TS" },
+    { index: "03", title: "UI/UX Systems", detail: "Tokens, Motion & Craft" },
+  ];
 
   return (
-    <section ref={containerRef} className="relative min-h-screen flex items-center overflow-hidden pt-20 pb-12 sm:pb-32 bg-black">
-      {/* Background Dynamics */}
-      <div
-        ref={orbRef}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] md:w-[700px] md:h-[700px] bg-accent-primary/10 rounded-full blur-[100px] md:blur-[150px] opacity-20 mix-blend-screen pointer-events-none"
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none opacity-40" />
+    <section className="relative pt-24 pb-12 md:pt-32 md:pb-16 lg:min-h-[calc(100svh-1rem)] lg:flex lg:items-center bg-grid-architectural overflow-hidden">
+      <div className="mx-auto max-w-[1360px] w-full px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* LEFT: Editorial Identity & Primary Actions */}
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
+            <FadeUp delay={0.04}>
+              <div className="inline-flex flex-wrap items-center gap-3 mb-6">
+                <span className="font-mono text-xs tracking-[0.04em] text-accent-primary">
+                  01 // Creative Technologist
+                </span>
+                <span aria-hidden="true" className="h-3.5 w-px bg-border-strong" />
+                <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-text-secondary">
+                  <span className="h-2 w-2 rounded-full bg-accent-secondary" aria-hidden="true" />
+                  Open for Q4 2026
+                </span>
+              </div>
+            </FadeUp>
 
-      <div className="container mx-auto px-4 md:px-6 max-w-7xl relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-          {/* Left: Identity & Copy */}
-          <div className="lg:col-span-8 flex flex-col items-start text-left relative z-20">
-            <FadeUp delay={0.1}>
-              <h1 className="font-heading text-fluid-huge font-black tracking-tighter uppercase text-white leading-[0.8] mb-12">
+            <FadeUp delay={0.08}>
+              <h1 className="font-heading text-fluid-huge font-medium tracking-tight text-foreground mb-6">
                 Mohammed <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-accent-primary italic pr-10">Rayyan</span>
+                Rayyan M<span className="text-accent-primary">.</span>
               </h1>
             </FadeUp>
 
-            <FadeUp delay={0.2} className="max-w-2xl">
-              <p className="text-xl md:text-3xl font-light text-text-muted leading-tight tracking-tight mb-12">
-                Founder of <a href="https://www.ninety5.in/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center align-middle text-white hover:text-accent-primary underline decoration-accent-primary/20 hover:decoration-accent-primary underline-offset-4 decoration-1 transition-all duration-300">Ninety5 Studio</a>. Architecting the intersection of <span className="text-white italic">Graphic Design</span> and high-performance AOSP engineering.
+            <FadeUp delay={0.14} className="w-full max-w-[52ch]">
+              <p className="text-lg sm:text-xl md:text-[1.375rem] font-normal text-text-secondary leading-relaxed mb-8">
+                Founder of{" "}
+                <a
+                  href="https://www.ninety5.in/"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="text-foreground font-medium underline decoration-accent-primary/50 hover:decoration-accent-primary underline-offset-4 transition-colors"
+                >
+                  Ninety5 Studio
+                </a>
+                . Bridging low-level AOSP kernel performance with tactile Next.js interfaces
               </p>
 
-              {/* Action CTAs */}
-              <div className="flex flex-wrap gap-4 mb-12">
-                <a 
-                  href="#contact" 
-                  className="group/cta inline-flex items-center gap-3 bg-white text-black px-6 py-3.5 rounded-full font-heading text-xs font-bold uppercase tracking-widest hover:bg-accent-primary hover:text-black transition-all duration-300"
+              {/* Action Pair */}
+              <div className="flex flex-wrap items-center gap-3.5 mb-10">
+                <a
+                  href="#contact"
+                  className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-accent-primary text-[#09090B] px-7 font-heading text-xs font-medium tracking-[0.04em] hover:bg-foreground transition-colors duration-150 active:scale-[0.98]"
                 >
-                  Initiate Transmission
-                  <ArrowRight className="w-4 h-4 group-hover/cta:translate-x-1 transition-transform duration-300" aria-hidden="true" />
+                  Start a Project
+                  <ArrowRight
+                    className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150"
+                    aria-hidden="true"
+                  />
                 </a>
-                <Link 
-                  href="/work" 
-                  className="inline-flex items-center gap-3 border border-white/10 hover:border-white text-white px-6 py-3.5 rounded-full font-heading text-xs font-bold uppercase tracking-widest transition-all duration-300"
+
+                <Link
+                  href="/work"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-border-strong bg-surface hover:bg-surface-hover hover:border-foreground text-foreground px-7 font-heading text-xs font-medium tracking-[0.04em] transition-colors duration-150 active:scale-[0.98]"
                 >
-                  Explore Work
+                  Selected Work
+                  <ArrowUpRight className="w-4 h-4 text-text-muted" aria-hidden="true" />
                 </Link>
               </div>
+            </FadeUp>
 
-              <div className="flex flex-wrap gap-8">
-                <div className="flex items-center gap-3 group">
-                  <div className="w-10 h-10 rounded-xl bg-accent-primary/10 flex items-center justify-center border border-accent-primary/20 group-hover:bg-accent-primary/20 transition-all">
-                    <Code2 className="w-5 h-5 text-accent-primary" />
+            {/* Hairline-Divided Discipline Strip */}
+            <FadeUp delay={0.2} className="w-full">
+              <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-border-subtle pt-5 gap-4 sm:gap-0 sm:divide-x sm:divide-border-subtle">
+                {disciplines.map((item, idx) => (
+                  <div
+                    key={item.title}
+                    className={`${idx > 0 ? "sm:pl-5" : ""} ${idx < 2 ? "sm:pr-5" : ""}`}
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="font-mono text-[11px] text-accent-primary">
+                        {item.index}
+                      </span>
+                      <span className="font-heading text-sm font-semibold text-foreground">
+                        {item.title}
+                      </span>
+                    </div>
+                    <p className="font-mono text-xs text-text-muted">{item.detail}</p>
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">Full-Stack</span>
-                </div>
-                <div className="flex items-center gap-3 group">
-                  <div className="w-10 h-10 rounded-xl bg-accent-secondary/10 flex items-center justify-center border border-accent-secondary/20 group-hover:bg-accent-secondary/20 transition-all">
-                    <Cpu className="w-5 h-5 text-accent-secondary" />
-                  </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">AOSP/Kernel</span>
-                </div>
-                <div className="flex items-center gap-3 group">
-                  <div className="w-10 h-10 rounded-xl bg-accent-tertiary/10 flex items-center justify-center border border-accent-tertiary/20 group-hover:bg-accent-tertiary/20 transition-all">
-                    <Palette className="w-5 h-5 text-accent-tertiary" />
-                  </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">UI/UX Design</span>
-                </div>
+                ))}
               </div>
             </FadeUp>
           </div>
 
-          {/* Right: Cinematic Portrait */}
-          <div className="lg:col-span-4 relative group perspective-1000">
-            <FadeUp delay={0.4}>
-              <div
-                ref={imageRef}
-                className="relative aspect-[3/4] rounded-[4rem] overflow-hidden bg-white/[0.02] border border-white/5 shadow-2xl transition-transform duration-500 ease-out"
-              >
-                <Image
-                  src="/profile.webp"
-                  alt="Mohammed Rayyan M"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-bottom grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+          {/* RIGHT: Editorial Portrait Dossier */}
+          <div className="lg:col-span-5">
+            <FadeUp delay={0.18}>
+              <div className="rounded-2xl bg-surface border border-border-subtle overflow-hidden">
+                {/* Top Metadata Bar */}
+                <div className="px-4 py-3 border-b border-border-subtle flex items-center justify-between font-mono text-[11px] tracking-[0.04em] text-text-muted bg-inset">
+                  <span>Fig. 01 // Operator</span>
+                  <span className="text-foreground">13.08°N · 80.27°E</span>
+                </div>
 
-                {/* Floating Meta-Info */}
-                <div className="absolute bottom-12 left-12 right-12 flex justify-between items-end">
-                  <div className="flex flex-col">
-                    <span className="text-[10px] font-mono text-accent-primary uppercase tracking-[0.4em] mb-2">{"// Origin"}</span>
-                    <span className="text-2xl font-heading font-bold text-white uppercase italic">2008</span>
+                {/* Portrait Image */}
+                <div className="relative aspect-[4/4.4] sm:aspect-[4/4.3] w-full overflow-hidden bg-inset group">
+                  <Image
+                    src="/profile.webp"
+                    alt="Mohammed Rayyan M — Founder of Ninety5 Studio"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover object-bottom grayscale contrast-110 group-hover:grayscale-0 transition-[filter] duration-500 ease-out"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-surface via-surface/40 to-transparent"
+                  />
+                </div>
+
+                {/* Bottom Architectural Caption Table */}
+                <div className="grid grid-cols-3 divide-x divide-border-subtle border-t border-border-subtle bg-surface">
+                  <div className="px-4 py-3">
+                    <span className="block font-mono text-[11px] tracking-[0.04em] text-text-muted">
+                      Origin
+                    </span>
+                    <span className="font-heading text-sm font-medium text-foreground">
+                      2008
+                    </span>
                   </div>
-                  <div className="flex flex-col text-right">
-                    <span className="text-[10px] font-mono text-white/30 uppercase tracking-[0.4em] mb-2">Location</span>
-                    <span className="text-xs font-mono text-white uppercase tracking-widest">Chennai, India</span>
+                  <div className="px-4 py-3">
+                    <span className="block font-mono text-[11px] tracking-[0.04em] text-text-muted">
+                      Base
+                    </span>
+                    <span className="font-heading text-sm font-medium text-foreground">
+                      Chennai, IN
+                    </span>
+                  </div>
+                  <div className="px-4 py-3">
+                    <span className="block font-mono text-[11px] tracking-[0.04em] text-text-muted">
+                      Studio
+                    </span>
+                    <span className="font-heading text-sm font-medium text-accent-primary">
+                      Ninety5
+                    </span>
                   </div>
                 </div>
               </div>
             </FadeUp>
-
-            {/* Decorative Element */}
-            <div className="absolute -top-12 -right-12 w-64 h-64 bg-accent-primary/10 rounded-full blur-3xl -z-10 group-hover:bg-accent-primary/20 transition-colors duration-1000" />
           </div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <FadeUp delay={1} className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/20 hover:text-white/50 transition-colors">
-        <span className="text-[8px] uppercase tracking-[0.5em] font-mono mb-4 text-accent-secondary">Discover</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-accent-secondary/50 to-transparent animate-shimmer" />
-      </FadeUp>
     </section>
   );
 }

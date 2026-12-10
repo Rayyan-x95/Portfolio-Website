@@ -1,5 +1,5 @@
-﻿import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Navbar } from "@/components/ui/Navbar";
@@ -9,14 +9,22 @@ import { SideScrollbar } from "@/components/ui/SideScrollbar";
 import { JsonLd } from "@/components/SEO/JsonLd";
 import { PageTransition } from "@/components/ui/PageTransition";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
-  variable: "--font-heading",
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -83,7 +91,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#000000",
+  themeColor: "#09090B",
 };
 
 export default function RootLayout({
@@ -259,9 +267,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
+      className={`${geistSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans bg-black text-white antialiased`}>
+      <body className="font-sans bg-background text-foreground antialiased">
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <PageTransition />
         <JsonLd data={personSchema} />
@@ -270,15 +278,14 @@ export default function RootLayout({
         <JsonLd data={profilePageSchema} />
         <SideScrollbar />
         <SmoothScroll>
-          <div id="main-content">
+          <Navbar />
+          <div id="main-content" className="relative z-10">
             {children}
           </div>
           <Footer />
-          <Navbar />
         </SmoothScroll>
         <CommandPalette />
       </body>
     </html>
   );
 }
-

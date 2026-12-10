@@ -1,93 +1,144 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Search, 
-  Home, 
-  User, 
-  Briefcase, 
-  FileText, 
-  FlaskConical, 
-  Link2, 
-  Monitor, 
+import {
+  Search,
+  Home,
+  User,
+  Briefcase,
+  FileText,
+  FlaskConical,
+  Link2,
+  Monitor,
   MessageCircle,
-  Command as CommandIcon
+  Layers,
+  Mail,
+  Copy,
+  Check,
+  ArrowUpRight,
+  Command as CommandIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-const actions = [
-  { name: "Go to Home", href: "/", icon: Home, shortcut: "H" },
-  { name: "About Me", href: "/about", icon: User, shortcut: "A" },
-  { name: "View Work", href: "/work", icon: Briefcase, shortcut: "W" },
-  { name: "Read Blogs", href: "/blogs", icon: FileText, shortcut: "B" },
-  { name: "Experiments (Labs)", href: "/labs", icon: FlaskConical, shortcut: "L" },
-  { name: "Quick Links", href: "/links", icon: Link2, shortcut: "Q" },
-  { name: "Hardware & Software", href: "/uses", icon: Monitor, shortcut: "U" },
-  { name: "Sign Guestbook", href: "/guestbook", icon: MessageCircle, shortcut: "G" },
+interface PaletteAction {
+  id: string;
+  name: string;
+  subtitle: string;
+  shortcut?: string;
+  href?: string;
+  external?: boolean;
+  type: "route" | "copy";
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const paletteActions: PaletteAction[] = [
+  { id: "home", name: "Home", subtitle: "Overview & selected work", href: "/", shortcut: "H", type: "route", icon: Home },
+  { id: "work", name: "Work", subtitle: "All 10 engineering & UI builds", href: "/work", shortcut: "W", type: "route", icon: Briefcase },
+  { id: "about", name: "About", subtitle: "Background, philosophy & career path", href: "/about", shortcut: "A", type: "route", icon: User },
+  { id: "services", name: "Services", subtitle: "AOSP engineering, UI/UX & audits", href: "/services", shortcut: "S", type: "route", icon: Layers },
+  { id: "blogs", name: "Blogs", subtitle: "Kernel performance & AI essays", href: "/blogs", shortcut: "B", type: "route", icon: FileText },
+  { id: "labs", name: "Labs", subtitle: "Experimental prototypes & shaders", href: "/labs", shortcut: "L", type: "route", icon: FlaskConical },
+  { id: "uses", name: "Uses", subtitle: "Workstation, software & AI tools", href: "/uses", shortcut: "U", type: "route", icon: Monitor },
+  { id: "links", name: "Links", subtitle: "Verified social profiles", href: "/links", shortcut: "Q", type: "route", icon: Link2 },
+  { id: "guestbook", name: "Guestbook", subtitle: "Sign the visitor wall", href: "/guestbook", shortcut: "G", type: "route", icon: MessageCircle },
+  { id: "contact", name: "Contact", subtitle: "Initiate a project inquiry", href: "/contact", shortcut: "C", type: "route", icon: Mail },
+  { id: "copy-email", name: "Copy Email Address", subtitle: "rayyan@ninety5.in", type: "copy", icon: Copy },
+  { id: "github", name: "GitHub (@rayyan-x95)", subtitle: "github.com/rayyan-x95", href: "https://github.com/rayyan-x95", external: true, type: "route", icon: ArrowUpRight },
+  { id: "ninety5", name: "Ninety5 Studio", subtitle: "ninety5.in", href: "https://www.ninety5.in", external: true, type: "route", icon: ArrowUpRight },
 ];
 
 export function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [copied, setCopied] = useState(false);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const filteredActions = actions.filter((action) =>
-    action.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredActions = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return paletteActions;
+    return paletteActions.filter(
+      (action) =>
+        action.name.toLowerCase().includes(q) ||
+        action.subtitle.toLowerCase().includes(q)
+    );
+  }, [search]);
 
-  const handleAction = useCallback((action: typeof actions[0]) => {
-    if (action) {
-      router.push(action.href);
-      setIsOpen(false);
-    }
-  }, [router]);
-
-  useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        setIsOpen((open) => !open);
-      }
-      
-      if (isOpen) {
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          setSelectedIndex((prev) => (prev + 1) % filteredActions.length);
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          setSelectedIndex((prev) => (prev - 1 + filteredActions.length) % filteredActions.length);
-        } else if (e.key === "Enter") {
-          e.preventDefault();
-          const selectedAction = filteredActions[selectedIndex];
-          if (selectedAction) {
-            handleAction(selectedAction);
-          }
-        } else if (e.key === "Escape") {
+  const executeAction = useCallback(
+    async (action: PaletteAction) => {
+      if (action.type === "copy") {
+        try {
+          await navigator.clipboard.writeText("rayyan@ninety5.in");
+          setCopied(true);
+          setTimeout(() => {
+            setCopied(false);
+            setIsOpen(false);
+          }, 900);
+        } catch {
           setIsOpen(false);
         }
+        return;
+      }
+
+      if (action.href) {
+        if (action.external) {
+          window.open(action.href, "_blank", "noopener,noreferrer");
+        } else {
+          router.push(action.href);
+        }
+        setIsOpen(false);
+      }
+    },
+    [router]
+  );
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setIsOpen((open) => !open);
+        return;
+      }
+
+      if (!isOpen) return;
+
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setIsOpen(false);
+      } else if (e.key === "ArrowDown" && filteredActions.length > 0) {
+        e.preventDefault();
+        setSelectedIndex((prev) => (prev + 1) % filteredActions.length);
+      } else if (e.key === "ArrowUp" && filteredActions.length > 0) {
+        e.preventDefault();
+        setSelectedIndex(
+          (prev) => (prev - 1 + filteredActions.length) % filteredActions.length
+        );
+      } else if (e.key === "Enter" && filteredActions.length > 0) {
+        e.preventDefault();
+        const target = filteredActions[selectedIndex] ?? filteredActions[0];
+        if (target) executeAction(target);
       }
     };
 
     const openPalette = () => setIsOpen(true);
     window.addEventListener("open-command-palette", openPalette);
-
-    document.addEventListener("keydown", down);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("keydown", down);
       window.removeEventListener("open-command-palette", openPalette);
+      document.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen, selectedIndex, filteredActions, handleAction]);
+  }, [isOpen, selectedIndex, filteredActions, executeAction]);
 
   useEffect(() => {
     if (isOpen) {
       const timer = setTimeout(() => {
-        inputRef.current?.focus();
         setSearch("");
         setSelectedIndex(0);
-      }, 100);
+        setCopied(false);
+        inputRef.current?.focus();
+      }, 40);
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
@@ -96,100 +147,120 @@ export function CommandPalette() {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-md z-[200]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[200]"
           />
 
-          {/* Dialog */}
-          <div className="fixed inset-0 z-[201] flex items-start justify-center pt-[15vh] px-4 pointer-events-none">
+          <div className="fixed inset-0 z-[201] flex items-start justify-center pt-[12vh] px-4 pointer-events-none">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: -20 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Command palette"
+              initial={{ opacity: 0, scale: 0.97, y: -8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -20 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-2xl bg-[#0A0A0A] border border-white/10 rounded-3xl shadow-2xl overflow-hidden pointer-events-auto"
+              exit={{ opacity: 0, scale: 0.97, y: -8 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-w-xl bg-surface border border-border-strong rounded-2xl shadow-[0_28px_60px_-12px_rgba(0,0,0,0.85)] overflow-hidden pointer-events-auto"
             >
-              {/* Search Header */}
-              <div className="flex items-center gap-4 px-6 py-5 border-b border-white/5">
-                <Search className="w-5 h-5 text-white/20" />
+              {/* Search Bar */}
+              <div className="flex items-center gap-3 px-5 py-4 border-b border-border-subtle">
+                <Search className="w-4 h-4 text-text-muted shrink-0" aria-hidden="true" />
+                <label htmlFor="command-palette-input" className="sr-only">
+                  Search routes or actions
+                </label>
                 <input
+                  id="command-palette-input"
                   ref={inputRef}
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Type a command or search..."
-                  className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-white/20 text-lg font-light"
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setSelectedIndex(0);
+                  }}
+                  placeholder="Jump to a page or run an action..."
+                  className="flex-1 bg-transparent border-none outline-none text-foreground placeholder:text-text-muted text-sm md:text-base"
                 />
-                <div className="flex items-center gap-1.5 px-2 py-1 bg-white/5 rounded-md border border-white/10">
-                  <span className="text-[10px] font-mono text-white/40 uppercase">ESC</span>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="px-2 py-1 bg-inset rounded-md border border-border-subtle font-mono text-[11px] text-text-muted hover:text-foreground transition-colors"
+                >
+                  ESC
+                </button>
               </div>
 
-              {/* Actions List */}
-              <div className="p-2 max-h-[60vh] overflow-y-auto">
+              {/* Action List */}
+              <div className="p-2 max-h-[55vh] overflow-y-auto">
                 {filteredActions.length > 0 ? (
-                  <div className="space-y-1">
+                  <div className="space-y-0.5" role="listbox" aria-label="Available commands">
                     {filteredActions.map((action, index) => {
-                      const Icon = action.icon;
+                      const isCopySuccess = action.type === "copy" && copied;
+                      const Icon = isCopySuccess ? Check : action.icon;
                       const isSelected = index === selectedIndex;
+
                       return (
                         <button
-                          key={action.name}
-                          onClick={() => handleAction(action)}
+                          key={action.id}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          onClick={() => executeAction(action)}
                           onMouseEnter={() => setSelectedIndex(index)}
-                          className={`w-full flex items-center justify-between p-4 rounded-2xl transition-all duration-200 group ${
-                            isSelected ? "bg-white/10" : "hover:bg-white/5"
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-colors duration-100 ${
+                            isSelected ? "bg-surface-hover" : "hover:bg-surface-hover/60"
                           }`}
                         >
-                          <div className="flex items-center gap-4">
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                              isSelected ? "bg-accent-primary text-black" : "bg-white/5 text-white/40"
-                            }`}>
-                              <Icon className="w-5 h-5" />
+                          <div className="flex items-center gap-3.5 min-w-0">
+                            <div
+                              className={`w-9 h-9 rounded-lg flex items-center justify-center border transition-colors shrink-0 ${
+                                isSelected
+                                  ? "bg-accent-primary text-[#09090B] border-accent-primary"
+                                  : "bg-inset text-text-secondary border-border-subtle"
+                              }`}
+                            >
+                              <Icon className="w-4 h-4" aria-hidden="true" />
                             </div>
-                            <span className={`text-sm font-bold uppercase tracking-tight transition-colors ${
-                              isSelected ? "text-white" : "text-white/60"
-                            }`}>
-                              {action.name}
-                            </span>
-                          </div>
-                          {action.shortcut && (
-                            <div className="flex items-center gap-1">
-                              <span className="text-[10px] font-mono text-white/20 uppercase tracking-widest group-hover:text-white/40 transition-colors">
-                                {action.shortcut}
+                            <div className="min-w-0">
+                              <span className="block text-sm font-heading font-semibold text-foreground truncate">
+                                {isCopySuccess ? "Copied to clipboard" : action.name}
+                              </span>
+                              <span className="block font-mono text-xs text-text-muted truncate">
+                                {action.subtitle}
                               </span>
                             </div>
+                          </div>
+
+                          {action.shortcut && (
+                            <span className="ml-3 px-2 py-0.5 rounded bg-inset border border-border-subtle font-mono text-[11px] text-text-muted ">
+                              {action.shortcut}
+                            </span>
                           )}
                         </button>
                       );
                     })}
                   </div>
                 ) : (
-                  <div className="py-12 text-center">
-                    <p className="text-white/20 font-mono text-xs uppercase tracking-widest">No results found for &quot;{search}&quot;</p>
+                  <div className="py-10 text-center">
+                    <p className="font-mono text-xs text-text-muted tracking-[0.04em]">
+                      No matching commands for &ldquo;{search}&rdquo;
+                    </p>
                   </div>
                 )}
               </div>
 
-              {/* Footer Meta */}
-              <div className="px-6 py-4 bg-white/[0.02] border-t border-white/5 flex items-center justify-between">
-                <div className="flex items-center gap-4 text-[9px] font-mono text-white/20 uppercase tracking-widest">
-                  <div className="flex items-center gap-1.5">
-                    <span className="px-1.5 py-0.5 bg-white/5 rounded border border-white/10 text-white/40">↑↓</span>
-                    Navigate
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="px-1.5 py-0.5 bg-white/5 rounded border border-white/10 text-white/40">ENTER</span>
-                    Select
-                  </div>
+              {/* Footer Hint */}
+              <div className="px-5 py-3 bg-inset border-t border-border-subtle flex items-center justify-between text-[11px] font-mono text-text-muted">
+                <div className="flex items-center gap-4">
+                  <span>↑↓ Navigate</span>
+                  <span>↵ Open</span>
                 </div>
-                <div className="flex items-center gap-2 text-[9px] font-mono text-white/20 uppercase tracking-widest">
-                  <CommandIcon className="w-3 h-3" />
-                  K to toggle
+                <div className="flex items-center gap-1.5">
+                  <CommandIcon className="w-3 h-3" aria-hidden="true" />
+                  <span>K</span>
                 </div>
               </div>
             </motion.div>

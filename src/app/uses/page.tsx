@@ -67,14 +67,15 @@ export default function UsesPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col w-full selection:bg-accent-primary selection:text-black pb-32">
+    <main className="flex min-h-screen flex-col w-full pb-12">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={usesSchema} />
-      <PageHeader 
-        title="Uses" 
-        description="A curated manifest of the hardware, software, and everyday carry that I use to design and build products." 
+      <PageHeader
+        eyebrow="Uses"
+        title="Uses"
+        description="A curated manifest of the hardware, development tools, and creative software powering my daily builds."
       />
-      <div className="space-y-32">
+      <div className="space-y-16">
         <UsesHardware />
         <UsesSoftware />
         <UsesCreative />

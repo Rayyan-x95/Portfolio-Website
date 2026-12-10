@@ -65,16 +65,15 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col w-full selection:bg-accent-primary selection:text-black pb-32">
+    <main className="flex min-h-screen flex-col w-full">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={contactSchema} />
-      <PageHeader 
-        title="Let's Talk" 
-        description="Have a project in mind or want to collaborate? I'm currently open to new opportunities." 
+      <PageHeader
+        eyebrow="Contact"
+        title="Let's Talk"
+        description="Have a system, product, or design challenge in mind? Open for select Q4 2026 builds and technical audits."
       />
-      <div className="-mt-32">
-        <TerminalWrapper />
-      </div>
+      <TerminalWrapper />
       <Contact />
     </main>
   );

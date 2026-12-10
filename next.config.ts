@@ -62,11 +62,12 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Public images use stable, unversioned URLs, so do not mark them immutable.
         source: '/:path*(svg|jpg|jpeg|png|webp|avif|ico)',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
           },
         ],
       },

@@ -10,8 +10,6 @@ interface TextRevealProps {
   as?: "h1" | "h2" | "h3" | "p";
 }
 
-// Same stale-ScrollTrigger issue as FadeUp: rewritten on IntersectionObserver.
-// Word spans start clipped only after JS mounts; no-JS/reduced-motion shows text.
 export function TextReveal({
   text,
   className = "",
@@ -42,7 +40,7 @@ export function TextReveal({
           }
         });
       },
-      { rootMargin: "0px 0px -10% 0px" }
+      { rootMargin: "0px 0px -6% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -59,10 +57,10 @@ export function TextReveal({
       {wordsArray.map((word, idx) => (
         <span
           key={idx}
-          className="relative inline-block overflow-hidden py-1.5 -my-1.5 mr-[0.25em]"
+          className="relative inline-block overflow-hidden py-1 -my-1 mr-[0.26em]"
           style={{ verticalAlign: "bottom" }}
         >
-          <span className="reveal-word-inner inline-block will-change-transform font-heading">
+          <span className="reveal-word-inner inline-block font-heading">
             {word}
           </span>
         </span>

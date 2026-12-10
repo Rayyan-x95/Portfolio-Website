@@ -1,62 +1,50 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export function SideScrollbar() {
   const { scrollYProgress } = useScroll();
-  const [isClient, setIsClient] = useState(false);
   const [windowHeight, setWindowHeight] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      setIsClient(true);
-    });
-    const handleResize = () => {
-      setWindowHeight(window.innerHeight);
-    };
+    const handleResize = () => setWindowHeight(window.innerHeight);
     handleResize();
     window.addEventListener("resize", handleResize);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", handleResize);
-    };
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Liquid spring for the scroll progress
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 35,
-    restDelta: 0.001
+    stiffness: 180,
+    damping: 32,
+    restDelta: 0.001,
   });
 
-  // Calculate pixel-perfect translation
-  // top-12 (48px) + bottom-12 (48px) = 96px offset
-  // Thumb is 100px. Total subtract = 196px.
+  const thumbHeight = 72;
+  const maxTravel = Math.max(windowHeight - 128 - thumbHeight, 0);
   const translateY = useTransform(
-    smoothProgress, 
-    [0, 1], 
-    [0, windowHeight - 196]
+    shouldReduceMotion ? scrollYProgress : smoothProgress,
+    [0, 1],
+    [0, maxTravel]
   );
 
-  if (!isClient || windowHeight === 0) return null;
+  if (windowHeight === 0 || shouldReduceMotion) return null;
 
   return (
-    <div className="fixed right-3 top-12 bottom-12 w-1.5 z-[120] pointer-events-none hidden md:block">
-      {/* Track */}
-      <div className="absolute inset-0 bg-white/5 rounded-full">
-        {/* Fill/Thumb */}
+    <div
+      aria-hidden="true"
+      className="fixed right-3 top-20 bottom-12 w-[3px] z-[90] pointer-events-none hidden lg:block"
+    >
+      <div className="relative h-full w-full bg-white/[0.06] rounded-full">
         <motion.div
-          style={{ 
-            height: 100, 
-            background: "linear-gradient(to bottom, #3ABEF9, #FF8F00)",
-            y: translateY
+          style={{
+            height: thumbHeight,
+            y: translateY,
           }}
-          className="w-full rounded-full shadow-[0_0_20px_rgba(58,190,249,0.2)] transition-shadow duration-500"
+          className="w-full rounded-full bg-accent-primary/80"
         />
       </div>
     </div>
   );
 }
-
-

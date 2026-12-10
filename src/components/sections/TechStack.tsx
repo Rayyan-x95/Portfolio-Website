@@ -1,73 +1,78 @@
-"use client";
-
 import { FadeUp } from "@/components/ui/FadeUp";
-import { ChevronRight } from "lucide-react";
 
 const techCategories = [
   {
+    index: "01",
     title: "Full-Stack Engineering",
-    description: "Architecting enterprise-grade web applications with modern component-based architecture and type-safe systems.",
-    skills: ["React", "Next.js", "TypeScript", "Node.js", "Firebase", "PostgreSQL"],
-    color: "from-blue-500/20 to-transparent"
+    description:
+      "Architecting production web applications with modern component patterns, type-safe APIs, and predictable caching.",
+    skills: ["React 19", "Next.js 15", "TypeScript", "Node.js", "PostgreSQL", "Firebase"],
   },
   {
+    index: "02",
     title: "Design Engineering & 3D",
-    description: "Developing comprehensive design systems, high-fidelity UI/UX, and photorealistic 3D visualization for immersive products.",
-    skills: ["Figma", "Blender", "UI/UX", "Design Systems", "Framer Motion"],
-    color: "from-accent-primary/20 to-transparent"
+    description:
+      "Building tokenized design systems, high-contrast interfaces, and GPU-accelerated spatial visuals.",
+    skills: ["Figma", "Tailwind CSS", "Framer Motion", "GSAP", "Blender", "Three.js"],
   },
   {
+    index: "03",
     title: "Mobile & AOSP",
-    description: "Engineering custom Android operating systems, native performance-focused mobile apps, and custom kernel optimizations.",
-    skills: ["Kotlin", "Jetpack Compose", "AOSP", "Linux Kernel", "Shell Scripting"],
-    color: "from-accent-secondary/20 to-transparent"
+    description:
+      "Developing native Jetpack Compose apps alongside custom Android kernels and thermal/scheduler optimization.",
+    skills: ["Kotlin", "Jetpack Compose", "AOSP", "Linux Kernel", "Clang / LLVM", "Perfetto"],
   },
   {
+    index: "04",
     title: "Digital Media Production",
-    description: "Producing high-quality cinematic video content, advanced color grading workflows, and motion graphics.",
-    skills: ["DaVinci Resolve", "Color Grading", "Motion Graphics", "Adobe Suite"],
-    color: "from-purple-500/20 to-transparent"
-  }
+    description:
+      "Producing color-calibrated video assets, LUT workflows, and clean motion graphics for product launches.",
+    skills: ["DaVinci Resolve", "Color Grading", "After Effects", "Motion Systems"],
+  },
 ];
 
 export function TechStack() {
   return (
-    <section className="py-24 md:py-32 px-4 md:px-6 relative bg-black overflow-hidden">
-      <div className="container mx-auto max-w-7xl relative z-10">
-        <h2 className="sr-only">Core Services</h2>
-        <div className="flex flex-col space-y-12">
+    <section className="py-16 md:py-24 border-t border-border-subtle bg-inset">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <FadeUp>
+          <div className="mb-10">
+            <span className="block font-mono text-xs tracking-[0.04em] text-accent-primary mb-2">
+              02 // Technical Stack
+            </span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
+              Disciplines &amp; Toolchains
+            </h2>
+          </div>
+        </FadeUp>
+
+        <div className="border-t border-border-subtle divide-y divide-border-subtle">
           {techCategories.map((category, index) => (
-            <FadeUp key={index} delay={index * 0.1}>
-              <div 
-                className="group relative flex flex-col md:flex-row items-start md:items-center justify-between py-12 md:py-20 border-b border-white/10 cursor-pointer transition-all duration-700"
-              >
-                {/* Background Glow */}
-                <div className={`absolute inset-0 bg-gradient-to-r ${category.color} opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none -z-10`} />
-                
-                <div className="flex items-baseline gap-8 md:gap-12 relative z-10">
-                  <span className="font-mono text-xs md:text-sm text-white/20 group-hover:text-accent-primary transition-colors duration-500">
-                    0{index + 1}
+            <FadeUp key={category.index} delay={index * 0.05}>
+              <div className="py-8 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-5 flex items-baseline gap-4">
+                  <span className="font-mono text-xs text-accent-primary shrink-0">
+                    {category.index}
                   </span>
-                  <h3 className="font-heading text-3xl md:text-6xl font-bold uppercase tracking-tighter text-white group-hover:translate-x-4 transition-transform duration-700">
+                  <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
                     {category.title}
                   </h3>
                 </div>
 
-                <div className="mt-8 md:mt-0 md:max-w-md relative z-10">
-                  <p className="text-lg md:text-xl font-light text-text-muted group-hover:text-white transition-colors duration-700 leading-relaxed mb-6">
+                <div className="lg:col-span-7 space-y-4">
+                  <p className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-[58ch]">
                     {category.description}
                   </p>
-                  <div className="flex flex-wrap gap-2 opacity-40 group-hover:opacity-100 transition-opacity duration-1000">
-                    {category.skills.map(skill => (
-                      <span key={skill} className="text-[10px] md:text-xs font-mono uppercase tracking-widest text-white/50">
-                        {skill} {index !== category.skills.length - 1 ? "•" : ""}
+                  <div className="flex flex-wrap gap-2">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-3 py-1 rounded-md bg-surface border border-border-subtle font-mono text-xs text-text-secondary"
+                      >
+                        {skill}
                       </span>
                     ))}
                   </div>
-                </div>
-
-                <div className="hidden md:block absolute right-0 opacity-0 group-hover:opacity-100 group-hover:-right-4 transition-all duration-700">
-                  <ChevronRight className="w-12 h-12 text-accent-primary" />
                 </div>
               </div>
             </FadeUp>

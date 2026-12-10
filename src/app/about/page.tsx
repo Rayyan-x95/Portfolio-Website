@@ -66,18 +66,16 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col w-full selection:bg-accent-primary selection:text-black pb-32">
+    <main className="flex min-h-screen flex-col w-full pb-12">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={aboutSchema} />
-      <PageHeader 
-        title="About Me" 
-        description="My background, philosophy, and professional journey." 
+      <PageHeader
+        eyebrow="About"
+        title="About Me"
+        description="Background, engineering principles, and the path uniting low-level Android systems with tactile UI design."
       />
-      <div>
-        <About />
-      </div>
+      <About />
       <Experience />
     </main>
   );
 }
-

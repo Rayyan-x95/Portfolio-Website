@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  // Convert "JUN 20, 2026" → ISO date for OG publishedTime
   const months: Record<string, string> = {
     JAN: '01', FEB: '02', MAR: '03', APR: '04', MAY: '05', JUN: '06',
     JUL: '07', AUG: '08', SEP: '09', OCT: '10', NOV: '11', DEC: '12'
@@ -79,18 +78,15 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
-  // Format ISO date for Schema
   const isoDate = parsePostDate(post.date).slice(0, 10);
 
-  // Related posts for topic clustering & internal linking equity
   const relatedPosts = posts
     .filter((p) => p.slug !== post.slug)
     .filter((p) => p.tags.some((t) => post.tags.includes(t)))
     .slice(0, 2);
 
-  // Fallback related posts if tag match is low
-  const displayRelated = relatedPosts.length >= 2 
-    ? relatedPosts 
+  const displayRelated = relatedPosts.length >= 2
+    ? relatedPosts
     : posts.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   const breadcrumbSchema = {
@@ -181,148 +177,143 @@ export default async function BlogPostPage({ params }: PageProps) {
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
-      <main className="min-h-screen bg-black text-white selection:bg-accent-primary selection:text-black pt-32 pb-32">
-        <div className="container mx-auto max-w-4xl px-4 md:px-6">
-          {/* Breadcrumb & Back button */}
-          <div className="flex flex-col gap-8 mb-12">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-white/40">
-              <Link href="/" className="hover:text-accent-secondary transition-colors">HOME</Link>
-              <ChevronRight className="w-3 h-3 text-white/20" />
-              <Link href="/blogs" className="hover:text-accent-secondary transition-colors">BLOGS</Link>
-              <ChevronRight className="w-3 h-3 text-white/20" />
-              <span className="text-white/60 truncate max-w-[200px] sm:max-w-none">{post.title.toUpperCase()}</span>
+      <main className="min-h-screen bg-background text-foreground pt-28 md:pt-36 pb-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          {/* Breadcrumb & Back */}
+          <div className="flex flex-col gap-5 mb-10">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-text-muted">
+              <Link href="/" className="hover:text-accent-primary transition-colors">Home</Link>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <Link href="/blogs" className="hover:text-accent-primary transition-colors">Blogs</Link>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="text-foreground truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
             </nav>
-            
-            <Link 
-              href="/blogs" 
-              className="inline-flex items-center gap-3 text-sm font-mono text-white/50 hover:text-white transition-colors group focus-visible:ring-2 focus-visible:ring-accent-secondary focus-visible:outline-none rounded-lg w-fit"
+
+            <Link
+              href="/blogs"
+              className="inline-flex min-h-[40px] items-center gap-2.5 font-mono text-xs tracking-[0.04em] text-text-secondary hover:text-accent-primary transition-colors group w-fit"
             >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              BACK TO ALL BLOGS
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
+              Back to all articles
             </Link>
           </div>
 
           {/* Article Header */}
-          <header className="mb-12 border-b border-white/10 pb-12">
-            <div className="flex flex-wrap gap-2 mb-6">
+          <header className="mb-12 border-b border-border-subtle pb-10">
+            <div className="flex flex-wrap gap-2 mb-5">
               {post.tags.map((tag) => (
-                <span 
+                <span
                   key={tag}
-                  className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-accent-primary uppercase tracking-widest"
+                  className="px-3 py-1 rounded-lg bg-surface border border-border-subtle font-mono text-[11px] text-accent-primary tracking-[0.04em]"
                 >
                   {tag}
                 </span>
               ))}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white tracking-tighter leading-[1.15] mb-8 uppercase">
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium text-foreground tracking-tight leading-[1.08] mb-6">
               {post.title}
             </h1>
 
-            <div className="flex flex-wrap items-center justify-between gap-6 text-xs font-mono text-white/50">
+            <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-text-muted">
               <div className="flex items-center gap-6">
                 <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-accent-secondary" />
+                  <Calendar className="w-4 h-4 text-accent-secondary" aria-hidden="true" />
                   <span>{post.date}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-accent-secondary" />
+                  <Clock className="w-4 h-4 text-accent-secondary" aria-hidden="true" />
                   <span>{post.readTime}</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 text-white/40">
-                <ShieldCheck className="w-4 h-4 text-accent-primary" />
-                <span>E-E-A-T Verified Guide</span>
+              <div className="flex items-center gap-2 text-text-secondary">
+                <ShieldCheck className="w-4 h-4 text-accent-primary" aria-hidden="true" />
+                <span>Hardware-Validated Guide</span>
               </div>
             </div>
           </header>
 
           {/* Article Body */}
-          <article 
-            className="blog-content leading-relaxed text-neutral-300 mb-16"
+          <article
+            className="blog-content leading-relaxed mb-14"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
-          {/* E-E-A-T Author Card & Credibility Signature */}
-          <section className="my-16 p-8 md:p-10 rounded-3xl bg-[#080808] border border-white/10 relative overflow-hidden">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-6">
-              <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-white/15 shrink-0 bg-neutral-900">
-                <Image 
-                  src="/profile.webp" 
-                  alt="Mohammed Rayyan M - Author & Creative Technologist" 
-                  fill 
+          {/* Author Card */}
+          <section className="my-12 p-6 sm:p-8 rounded-2xl bg-surface border border-border-subtle">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-5">
+              <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-border-strong shrink-0 bg-inset">
+                <Image
+                  src="/profile.webp"
+                  alt="Mohammed Rayyan M - Author & Creative Technologist"
+                  fill
                   className="object-cover object-bottom"
                 />
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h2 className="text-xl font-heading font-bold text-white uppercase tracking-tight">
+                  <h2 className="font-heading text-lg font-medium text-foreground">
                     Mohammed Rayyan M
                   </h2>
-                  <span title="Verified Author" className="inline-flex">
-                    <CheckCircle2 className="w-4 h-4 text-accent-primary" />
-                  </span>
+                  <CheckCircle2 className="w-4 h-4 text-accent-primary" aria-hidden="true" />
                 </div>
-                <p className="text-xs font-mono text-accent-secondary uppercase tracking-wider mb-2">
-                  Founder at Ninety5 Studio · AOSP Kernel Developer & UI/UX Designer
+                <p className="font-mono text-xs text-accent-secondary tracking-[0.04em] mb-2">
+                  Founder, Ninety5 Studio · AOSP Kernel &amp; UI/UX Engineer
                 </p>
-                <div className="flex flex-wrap items-center gap-4 text-white/40 text-xs">
-                  <a href="https://github.com/rayyan-x95" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1.5 font-mono">
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    @rayyan-x95
+                <div className="flex flex-wrap items-center gap-4 text-text-secondary text-xs font-mono">
+                  <a href="https://github.com/rayyan-x95" target="_blank" rel="noopener noreferrer" className="hover:text-accent-primary transition-colors">
+                    GitHub (@rayyan-x95)
                   </a>
-                  <a href="https://www.linkedin.com/in/mohrayyan/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1.5 font-mono">
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  <a href="https://www.linkedin.com/in/mohrayyan/" target="_blank" rel="noopener noreferrer" className="hover:text-accent-primary transition-colors">
                     LinkedIn
                   </a>
-                  <a href="https://x.com/rayyan_x95" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1.5 font-mono">
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    @rayyan_x95
+                  <a href="https://x.com/rayyan_x95" target="_blank" rel="noopener noreferrer" className="hover:text-accent-primary transition-colors">
+                    X (@rayyan_x95)
                   </a>
                 </div>
               </div>
             </div>
-            <p className="text-sm text-text-muted leading-relaxed mb-4">
-              Mohammed Rayyan M is a Chennai-based Creative Technologist specializing in Android Open Source Project (AOSP) system engineering, low-level Linux kernel optimizations, and high-performance React/Next.js architectures.
+            <p className="text-sm text-text-secondary leading-relaxed mb-4">
+              Chennai-based Creative Technologist specializing in Android Open Source Project (AOSP) system engineering, Linux kernel optimization, and high-performance Next.js interfaces.
             </p>
-            <div className="flex items-center gap-2 pt-4 border-t border-white/5 text-[11px] font-mono text-white/40">
-              <ShieldCheck className="w-3.5 h-3.5 text-accent-primary" />
-              <span>Editorial Standard: All configurations and code patterns published in this article have been compiled, benchmarked, and validated on physical hardware.</span>
+            <div className="flex items-center gap-2 pt-4 border-t border-border-subtle font-mono text-xs text-text-muted">
+              <ShieldCheck className="w-4 h-4 text-accent-primary shrink-0" aria-hidden="true" />
+              <span>Configurations and code patterns in this guide have been benchmarked on physical hardware.</span>
             </div>
           </section>
 
-          {/* Related Articles / Topical Cluster */}
+          {/* Related Guides */}
           {displayRelated.length > 0 && (
-            <section className="mt-20 pt-12 border-t border-white/10">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-accent-secondary block mb-3">
-                Topical Authority
+            <section className="mt-16 pt-10 border-t border-border-subtle">
+              <span className="font-mono text-xs tracking-[0.04em] text-accent-primary block mb-2">
+                Continue Reading
               </span>
-              <h2 className="text-2xl md:text-3xl font-heading font-bold text-white uppercase tracking-tight mb-8">
+              <h2 className="font-heading text-2xl font-medium text-foreground tracking-tight mb-6">
                 Related Deep Dives
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {displayRelated.map((rel) => (
-                  <Link 
-                    key={rel.slug} 
+                  <Link
+                    key={rel.slug}
                     href={`/blog/${rel.slug}`}
-                    className="group p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-accent-primary/30 hover:bg-white/[0.04] transition-all flex flex-col justify-between"
+                    className="group p-6 rounded-2xl bg-surface border border-border-subtle hover:border-accent-primary/60 transition-colors flex flex-col justify-between"
                   >
                     <div>
-                      <div className="flex items-center gap-2 text-[10px] font-mono text-white/40 uppercase mb-3">
+                      <div className="flex items-center gap-2 font-mono text-[11px] text-text-muted mb-3">
                         <span>{rel.date}</span>
-                        <span>•</span>
+                        <span aria-hidden="true">·</span>
                         <span>{rel.readTime}</span>
                       </div>
-                      <h3 className="font-heading text-lg font-bold text-white group-hover:text-accent-primary transition-colors leading-snug mb-3 uppercase">
+                      <h3 className="font-heading text-lg font-medium text-foreground group-hover:text-accent-primary transition-colors leading-snug mb-2">
                         {rel.title}
                       </h3>
-                      <p className="text-xs text-text-muted line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
                         {rel.excerpt}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2 text-xs font-mono text-accent-secondary mt-6 group-hover:translate-x-1 transition-transform">
+                    <div className="flex items-center gap-1.5 font-mono text-xs text-accent-primary mt-5">
                       <span>Read Guide</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </div>
                   </Link>
                 ))}

@@ -54,57 +54,64 @@ export default function TermsPage() {
 
   const terms = [
     {
+      index: "01",
       title: "Service Agreement",
-      content: "All creative engineering and design services provided by Ninety5 Studio are subject to the specific project scope outlined in our individual service agreements. We strive for excellence in every pixel and kernel optimization."
+      content:
+        "All engineering and design engagements provided by Ninety5 Studio are governed by the deliverables and milestone scope confirmed in each project agreement.",
     },
     {
+      index: "02",
       title: "Intellectual Property",
-      content: "Unless otherwise specified, all design systems, source code, and creative assets developed during a project remain the intellectual property of Ninety5 Studio until final project settlement is achieved."
+      content:
+        "Unless explicitly stated otherwise in writing, custom design systems, source code, and assets created during an engagement transfer upon final milestone settlement.",
     },
     {
-      title: "Studio Usage",
-      content: "By using our digital platforms, you agree to respect our creative workspace. Any attempt to scrape content, reverse-engineer our animations, or misuse our API endpoints is strictly prohibited."
+      index: "03",
+      title: "Platform Usage",
+      content:
+        "Automated scraping, unauthorized redistribution of published content, or misuse of contact endpoints on this site is prohibited.",
     },
     {
-      title: "Consultation & Booking",
-      content: "Bookings for consultations or project kick-offs are subject to availability. Ninety5 Studio reserves the right to decline projects that do not align with our core design and engineering values."
-    }
+      index: "04",
+      title: "Consultation & Scheduling",
+      content:
+        "Scoping calls and engineering sprint reservations are subject to calendar availability and mutual fit with Ninety5 Studio's technical focus.",
+    },
   ];
 
   return (
-    <main className="flex min-h-screen flex-col w-full selection:bg-accent-primary selection:text-black pb-32">
+    <main className="flex min-h-screen flex-col w-full pb-16">
       <JsonLd data={breadcrumbSchema} />
-      <PageHeader 
-        title="Terms & Conditions" 
-        description="The operational framework of Ninety5 Studio." 
+      <PageHeader
+        eyebrow="Terms"
+        title="Terms & Conditions"
+        description="Operational terms and engagement guidelines for Ninety5 Studio."
       />
-      
-      <div className="container mx-auto max-w-4xl px-4 md:px-6">
-        <div className="space-y-20">
+
+      <div className="mx-auto max-w-3xl w-full px-4 sm:px-6 pt-12">
+        <div className="divide-y divide-border-subtle border-y border-border-subtle">
           {terms.map((term, index) => (
-            <FadeUp key={term.title} delay={index * 0.1}>
-              <div className="group relative">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="w-8 h-[1px] bg-accent-secondary" />
-                  <h2 className="text-sm font-mono uppercase tracking-[0.4em] text-accent-secondary">
+            <FadeUp key={term.title} delay={index * 0.05}>
+              <article className="py-8">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="font-mono text-xs text-accent-secondary">
+                    {term.index}
+                  </span>
+                  <h2 className="font-heading text-xl font-medium text-foreground">
                     {term.title}
                   </h2>
                 </div>
-                <p className="text-lg md:text-xl font-light text-white/40 leading-relaxed group-hover:text-white transition-colors duration-700">
+                <p className="text-base text-text-secondary leading-relaxed max-w-[62ch]">
                   {term.content}
                 </p>
-              </div>
+              </article>
             </FadeUp>
           ))}
-
-          <FadeUp delay={0.5}>
-            <div className="pt-20 border-t border-white/5">
-              <p className="text-xs font-mono text-white/20 uppercase tracking-[0.3em]">
-                Standard Operating Procedure // v1.0.2
-              </p>
-            </div>
-          </FadeUp>
         </div>
+
+        <p className="mt-8 font-mono text-xs text-text-muted tracking-[0.04em]">
+          Standard Operating Procedure // v1.1
+        </p>
       </div>
     </main>
   );

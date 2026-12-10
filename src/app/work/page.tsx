@@ -176,16 +176,15 @@ export default function WorkPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col w-full selection:bg-accent-primary selection:text-black pb-32">
+    <main className="flex min-h-screen flex-col w-full pb-12">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={portfolioSchema} />
-      <PageHeader 
-        title="Selected Work" 
-        description="A curated showcase of engineering projects, digital products, and design systems." 
+      <PageHeader
+        eyebrow="Work"
+        title="Selected Work"
+        description="A curated archive of full-stack web applications, native Android systems, and interactive WebGL tooling."
       />
-      <div className="pt-8">
-        <WorksSection />
-      </div>
+      <WorksSection enableFilter />
       <GithubActivity />
     </main>
   );

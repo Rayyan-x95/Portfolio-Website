@@ -3,7 +3,16 @@ import { TechStack } from "@/components/sections/TechStack";
 import { Metadata } from "next";
 import { JsonLd } from "@/components/SEO/JsonLd";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { Plus, Minus, CheckCircle2, ArrowRight, ShieldCheck, Cpu, Layout, Layers, Sparkles } from "lucide-react";
+import {
+  Plus,
+  Minus,
+  CheckCircle2,
+  ArrowRight,
+  ShieldCheck,
+  Cpu,
+  Layout,
+  Layers,
+} from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -30,51 +39,54 @@ export const metadata: Metadata = {
 const engagementTiers = [
   {
     name: "Performance & Architecture Audit",
-    tagline: "Diagnostic & Strategic Blueprint",
-    description: "In-depth code and kernel review isolating UI frame stalls, scheduler bottlenecks, and memory fragmentation.",
+    tagline: "Diagnostic Blueprint",
+    description:
+      "In-depth code and kernel review isolating UI frame stalls, scheduler bottlenecks, and memory fragmentation.",
     turnaround: "3–5 Business Days",
     features: [
       "Systrace & Perfetto UI latency profiling",
       "Kernel defconfig & EAS scheduler audit",
       "Web Core Vitals & bundle analysis",
-      "Actionable 15-page remediation roadmap"
+      "Actionable 15-page remediation roadmap",
     ],
     cta: "Request Audit",
     recommended: false,
-    icon: Cpu
+    icon: Cpu,
   },
   {
     name: "Custom AOSP & Kernel Engineering",
-    tagline: "Most Requested / High Impact",
-    description: "Complete low-level system tuning, EAS task placement optimization, custom thermal drivers, and production ROM builds.",
-    turnaround: "2–4 Weeks Sprints",
+    tagline: "Most Requested",
+    description:
+      "Complete low-level system tuning, EAS task placement optimization, custom thermal drivers, and production ROM builds.",
+    turnaround: "2–4 Week Sprints",
     features: [
       "Clang/LLVM optimized custom kernel compilation",
       "ZSTD ZRAM & virtual memory tuning",
       "Qualcomm & Tensor thermal throttling mitigation",
       "Up to 35% frame pacing stability enhancement",
-      "Complete source code & build artifact handoff"
+      "Complete source code & build artifact handoff",
     ],
     cta: "Initiate AOSP Project",
     recommended: true,
-    icon: Layers
+    icon: Layers,
   },
   {
     name: "Full-Stack Product & UI/UX Craft",
-    tagline: "End-to-End Digital Delivery",
-    description: "Bespoke web and mobile applications engineered with cinematic GSAP motion, Next.js 15, and bulletproof design systems.",
+    tagline: "End-to-End Delivery",
+    description:
+      "Bespoke web and mobile applications engineered with Next.js 15, tokenized design systems, and deliberate motion.",
     turnaround: "4–8 Weeks Delivery",
     features: [
       "Figma interactive prototyping & tokenized handoff",
       "Next.js 15 App Router + React 19 architecture",
-      "Cinematic 120 FPS GSAP & Framer Motion physics",
+      "Hardware-accelerated motion & accessible UI",
       "Strict SEO-AEO & Schema Graph optimization",
-      "Production CI/CD deployment & post-launch support"
+      "Production CI/CD deployment & post-launch support",
     ],
     cta: "Build Product",
     recommended: false,
-    icon: Layout
-  }
+    icon: Layout,
+  },
 ];
 
 export default function ServicesPage() {
@@ -86,15 +98,15 @@ export default function ServicesPage() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://rayyan.ninety5.in"
+        "item": "https://rayyan.ninety5.in",
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Services",
-        "item": "https://rayyan.ninety5.in/services"
-      }
-    ]
+        "item": "https://rayyan.ninety5.in/services",
+      },
+    ],
   };
 
   const servicesSchema = {
@@ -102,7 +114,8 @@ export default function ServicesPage() {
     "@type": "ItemList",
     "@id": "https://rayyan.ninety5.in/services#services",
     "name": "Services Offered by Ninety5 Studio & Mohammed Rayyan M",
-    "description": "Professional services spanning system engineering, Android ROM development, and premium UI/UX full-stack development.",
+    "description":
+      "Professional services spanning system engineering, Android ROM development, and premium UI/UX full-stack development.",
     "url": "https://rayyan.ninety5.in/services",
     "numberOfItems": engagementTiers.length,
     "itemListElement": engagementTiers.map((tier, index) => ({
@@ -122,11 +135,11 @@ export default function ServicesPage() {
             "addressLocality": "Chennai",
             "addressRegion": "Tamil Nadu",
             "postalCode": "600001",
-            "addressCountry": "IN"
-          }
-        }
-      }
-    }))
+            "addressCountry": "IN",
+          },
+        },
+      },
+    })),
   };
 
   const faqSchema = {
@@ -138,189 +151,203 @@ export default function ServicesPage() {
         "name": "What services does Mohammed Rayyan M offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Mohammed Rayyan M offers three core engineering solutions: custom AOSP ROM and kernel development, end-to-end full-stack Next.js web application engineering, and premium UI/UX design systems with fluid GSAP motion."
-        }
+          "text": "Mohammed Rayyan M offers three core engineering solutions: custom AOSP ROM and kernel development, end-to-end full-stack Next.js web application engineering, and premium UI/UX design systems with fluid GSAP motion.",
+        },
       },
       {
         "@type": "Question",
         "name": "What is the typical turnaround time for an engineering engagement?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Architectural audits take 3–5 business days, custom kernel and AOSP optimization sprints span 2–4 weeks, and comprehensive full-stack product builds typically require 4–8 weeks."
-        }
+          "text": "Architectural audits take 3–5 business days, custom kernel and AOSP optimization sprints span 2–4 weeks, and comprehensive full-stack product builds typically require 4–8 weeks.",
+        },
       },
       {
         "@type": "Question",
         "name": "Do you support custom Android ROM and kernel optimization for specific devices?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. We specialize in custom defconfig tuning, EAS scheduler adjustments, Clang compilation, and thermal throttling mitigation across modern Snapdragon, MediaTek, and Tensor platforms."
-        }
+          "text": "Yes. We specialize in custom defconfig tuning, EAS scheduler adjustments, Clang compilation, and thermal throttling mitigation across modern Snapdragon, MediaTek, and Tensor platforms.",
+        },
       },
       {
         "@type": "Question",
         "name": "How does Ninety5 Studio guarantee project delivery and code quality?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "All engagements follow milestone-based deliverable checkpoints with physical hardware benchmarking, automated linting, 100% type safety, and direct client review before sign-off."
-        }
+          "text": "All engagements follow milestone-based deliverable checkpoints with physical hardware benchmarking, automated linting, 100% type safety, and direct client review before sign-off.",
+        },
       },
       {
         "@type": "Question",
         "name": "Can you work with existing engineering teams and codebases?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. We seamlessly integrate with in-house teams, providing specialized systems expertise, clean Git PRs, and detailed architecture decision records (ADRs)."
-        }
-      }
-    ]
+          "text": "Absolutely. We seamlessly integrate with in-house teams, providing specialized systems expertise, clean Git PRs, and detailed architecture decision records (ADRs).",
+        },
+      },
+    ],
   };
 
   return (
-    <main className="flex min-h-screen flex-col w-full selection:bg-accent-primary selection:text-black pb-32">
+    <main className="flex min-h-screen flex-col w-full pb-12">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={servicesSchema} />
       <JsonLd data={faqSchema} />
-      <PageHeader 
-        title="Solutions" 
-        description="Systems-level engineering and cinematic digital products engineered for peak performance." 
+      <PageHeader
+        eyebrow="Services"
+        title="Solutions"
+        description="Systems-level Android engineering and full-stack product delivery structured around measurable performance."
       />
 
-      {/* Engagement Tiers (Choice Architecture / Paradox of Choice PLFS: +13) */}
-      <section className="container mx-auto max-w-7xl px-4 md:px-6 my-16">
-        <div className="text-center mb-16">
-          <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-accent-secondary block mb-3">
-            Engagement Framework
-          </span>
-          <h2 className="text-3xl md:text-5xl font-heading font-bold text-white uppercase tracking-tighter">
-            Transparent Service Tiers
-          </h2>
-          <p className="text-sm md:text-base text-text-muted mt-4 max-w-2xl mx-auto">
-            Choose the engagement model that matches your product roadmap. Each tier includes milestone guarantees and direct engineering collaboration.
-          </p>
+      {/* Engagement Tiers */}
+      <section className="mx-auto max-w-[1360px] w-full px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+          <div className="lg:col-span-7">
+            <span className="block font-mono text-xs tracking-[0.04em] text-accent-primary mb-3">
+              01 // Engagement Framework
+            </span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
+              Service Tiers
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-base text-text-secondary leading-relaxed">
+              Select the collaboration model matching your roadmap. Every engagement includes milestone checkpoints and direct engineering access.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {engagementTiers.map((tier, index) => {
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {engagementTiers.map((tier) => {
             const Icon = tier.icon;
             return (
-              <div 
-                key={index}
-                className={`relative flex flex-col justify-between p-8 md:p-10 rounded-[2.5rem] bg-[#080808] border transition-all duration-500 ${
-                  tier.recommended 
-                    ? "border-accent-secondary shadow-2xl shadow-accent-secondary/10 bg-gradient-to-b from-[#110D05] to-[#080808]" 
-                    : "border-white/10 hover:border-white/20"
+              <div
+                key={tier.name}
+                className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-2xl bg-surface border transition-colors duration-200 ${
+                  tier.recommended
+                    ? "border-accent-primary"
+                    : "border-border-subtle hover:border-border-strong"
                 }`}
               >
-                {tier.recommended && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-accent-secondary text-black font-mono text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5 shadow-lg">
-                    <Sparkles className="w-3 h-3" />
-                    Recommended
-                  </div>
-                )}
-
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-accent-primary">
-                      <Icon className="w-6 h-6" />
+                  <div className="flex items-center justify-between gap-3 mb-6">
+                    <div className="w-11 h-11 rounded-xl bg-inset border border-border-subtle flex items-center justify-center text-accent-primary">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <span className="text-[11px] font-mono text-white/40 uppercase tracking-widest">
+                    <span className="font-mono text-xs tracking-[0.04em] text-text-muted">
                       {tier.turnaround}
                     </span>
                   </div>
 
-                  <span className="text-xs font-mono text-accent-secondary uppercase tracking-wider block mb-2">
+                  <span
+                    className={`inline-block font-mono text-xs tracking-[0.04em] mb-2 ${
+                      tier.recommended ? "text-accent-primary font-semibold" : "text-accent-secondary"
+                    }`}
+                  >
                     {tier.tagline}
                   </span>
-                  <h3 className="text-2xl font-heading font-bold text-white uppercase tracking-tight mb-4">
+
+                  <h3 className="font-heading text-2xl font-medium tracking-tight text-foreground mb-3">
                     {tier.name}
                   </h3>
-                  <p className="text-sm text-text-muted leading-relaxed mb-8">
+
+                  <p className="text-sm text-text-secondary leading-relaxed mb-7">
                     {tier.description}
                   </p>
 
-                  <div className="space-y-3.5 pt-6 border-t border-white/5 mb-8">
-                    {tier.features.map((feature, fIdx) => (
-                      <div key={fIdx} className="flex items-start gap-3 text-xs text-neutral-300">
-                        <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
+                  <ul className="space-y-3 pt-6 border-t border-border-subtle mb-8">
+                    {tier.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-2.5 text-sm text-text-secondary"
+                      >
+                        <CheckCircle2
+                          className="w-4 h-4 text-accent-primary shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
                         <span>{feature}</span>
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
                 <Link
                   href="/contact"
-                  className={`w-full py-4 rounded-full font-heading text-sm font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all ${
+                  className={`w-full min-h-[48px] rounded-lg font-heading text-xs font-medium tracking-[0.04em] flex items-center justify-center gap-2 transition-colors duration-150 ${
                     tier.recommended
-                      ? "bg-accent-secondary text-black hover:bg-white"
-                      : "bg-white/10 text-white hover:bg-white hover:text-black"
+                      ? "bg-accent-primary text-[#09090B] hover:bg-foreground"
+                      : "bg-inset border border-border-strong text-foreground hover:bg-foreground hover:text-[#09090B]"
                   }`}
                 >
                   <span>{tier.cta}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
             );
           })}
         </div>
 
-        {/* Risk Reversal Banner (Loss Aversion PLFS: +12) */}
-        <div className="mt-16 p-8 md:p-10 rounded-3xl bg-white/[0.02] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-5">
-            <div className="w-12 h-12 rounded-2xl bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center text-accent-primary shrink-0">
-              <ShieldCheck className="w-6 h-6" />
+        {/* Discovery Banner */}
+        <div className="mt-10 p-6 sm:p-8 rounded-2xl bg-inset border border-border-subtle flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-11 h-11 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-accent-primary shrink-0">
+              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <h3 className="text-lg font-heading font-bold text-white uppercase tracking-tight">
+              <h3 className="font-heading text-lg font-medium text-foreground">
                 Zero-Risk Technical Discovery
               </h3>
-              <p className="text-xs md:text-sm text-text-muted mt-1">
-                Every project begins with a free scoping roadmap. No locked contracts until architecture and milestones are mutually agreed upon.
+              <p className="text-sm text-text-secondary mt-1 max-w-[60ch]">
+                Every build begins with a clear scoping roadmap. No locked retainers until technical architecture and milestones are aligned.
               </p>
             </div>
           </div>
           <Link
             href="/contact"
-            className="px-6 py-3 rounded-full bg-white text-black font-heading text-xs uppercase font-bold tracking-widest hover:bg-accent-primary transition-colors shrink-0"
+            className="inline-flex min-h-[44px] items-center px-6 rounded-lg bg-foreground text-[#09090B] font-heading text-xs font-medium tracking-[0.04em] hover:bg-accent-primary transition-colors shrink-0"
           >
             Book Scoping Call
           </Link>
         </div>
       </section>
 
-      <div>
-        <TechStack />
-      </div>
+      <TechStack />
       <Testimonials />
-      
+
       {/* FAQ Section */}
-      <section className="container mx-auto max-w-[900px] px-4 md:px-6 mt-24">
-        <div className="text-center mb-12">
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-accent-secondary">
-            FAQ
-          </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-white uppercase tracking-tighter mt-2">
-            Frequently Asked Questions
-          </h2>
-        </div>
-        <div className="flex flex-col border-t border-white/10">
-          {faqSchema.mainEntity.map((item, index) => (
-            <details key={index} className="group border-b border-white/10 py-6 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary rounded-lg px-2">
-                <h3 className="text-lg md:text-xl font-medium tracking-tight group-hover:text-accent-secondary transition-colors">
-                  {item.name}
-                </h3>
-                <span className="relative size-5 shrink-0 text-white/50 group-hover:text-white transition-colors">
-                  <Plus className="absolute inset-0 size-5 opacity-100 group-open:opacity-0 transition-all duration-300" />
-                  <Minus className="absolute inset-0 size-5 opacity-0 group-open:opacity-100 transition-all duration-300" />
-                </span>
-              </summary>
-              <p className="mt-4 leading-relaxed text-text-muted text-sm md:text-base px-2">
-                {item.acceptedAnswer.text}
-              </p>
-            </details>
-          ))}
+      <section className="mx-auto max-w-[1360px] w-full px-4 sm:px-6 lg:px-8 py-20 border-t border-border-subtle">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-4">
+            <span className="block font-mono text-xs tracking-[0.04em] text-accent-primary mb-2">
+              FAQ
+            </span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="lg:col-span-8 border-t border-border-subtle">
+            {faqSchema.mainEntity.map((item) => (
+              <details
+                key={item.name}
+                className="group border-b border-border-subtle py-5 [&_summary::-webkit-details-marker]:hidden"
+              >
+                <summary className="flex cursor-pointer items-center justify-between gap-4 py-1 text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-md">
+                  <h3 className="font-heading text-lg md:text-xl font-semibold tracking-tight group-hover:text-accent-primary transition-colors">
+                    {item.name}
+                  </h3>
+                  <span className="relative w-5 h-5 shrink-0 text-text-muted group-hover:text-foreground transition-colors">
+                    <Plus className="absolute inset-0 w-5 h-5 opacity-100 group-open:opacity-0 transition-opacity" aria-hidden="true" />
+                    <Minus className="absolute inset-0 w-5 h-5 opacity-0 group-open:opacity-100 transition-opacity" aria-hidden="true" />
+                  </span>
+                </summary>
+                <p className="mt-3 leading-relaxed text-text-secondary text-sm md:text-base max-w-[65ch]">
+                  {item.acceptedAnswer.text}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </main>
