@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Pixelify_Sans,
+  Caveat,
+  Instrument_Serif,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Navbar } from "@/components/ui/Navbar";
@@ -9,15 +15,32 @@ import { SideScrollbar } from "@/components/ui/SideScrollbar";
 import { JsonLd } from "@/components/SEO/JsonLd";
 import { PageTransition } from "@/components/ui/PageTransition";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolageSans = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const pixelifySans = Pixelify_Sans({
+  variable: "--font-pixelify",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const caveatHand = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["italic"],
   display: "swap",
 });
 
@@ -33,7 +56,7 @@ export const metadata: Metadata = {
     default: "Mohammed Rayyan M — Founder, Ninety5 Studio",
     template: "%s | Mohammed Rayyan M"
   },
-  description: "Founder of Ninety5 (Chennai) — AOSP kernel engineer & Next.js designer. 100+ projects, cinematic UI/UX. Open for Q4 2026 projects.",
+  description: "Founder of Ninety5 (Chennai) — AOSP kernel engineer & UI/UX designer. Custom ROM engineering, tokenized design systems, and premium Next.js products.",
   authors: [
     { name: "Mohammed Rayyan M", url: "https://rayyan.ninety5.in" },
     { name: "Mohammed Rayyan M", url: "https://www.ninety5.in" }
@@ -63,17 +86,9 @@ export const metadata: Metadata = {
     creator: "@rayyan_x95",
     images: ["/og-image.png"]
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  // No explicit robots here: Next.js indexes all routes by default and emits
+  // its own noindex for the 404 segment. A global robots entry would conflict
+  // with that automatic tag (two competing robots metas on every 404).
   alternates: {
     canonical: "https://rayyan.ninety5.in",
     types: {
@@ -81,17 +96,32 @@ export const metadata: Metadata = {
     },
   },
   manifest: "/manifest.json",
-  category: "technology",
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
-    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || "",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  category: "technology",
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_YANDEX_VERIFICATION
+    ? {
+        verification: {
+          ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+            ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+            : {}),
+          ...(process.env.NEXT_PUBLIC_YANDEX_VERIFICATION
+            ? { yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION }
+            : {}),
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#09090B",
+  themeColor: "#FBF9F4",
 };
 
 export default function RootLayout({
@@ -128,10 +158,7 @@ export default function RootLayout({
       "https://www.instagram.com/rayyan.x95",
       "https://t.me/rayyan_x95",
       "https://x.com/rayyan_x95",
-      "https://twitter.com/rayyan_x95",
-      "https://www.ninety5.in",
-      "https://ninety5.in",
-      "https://rayyan.ninety5.in"
+      "https://www.ninety5.in"
     ],
     "jobTitle": "Founder & Creative Technologist at Ninety5",
     "alumniOf": {
@@ -162,7 +189,7 @@ export default function RootLayout({
       "Full-Stack Web Development",
       "Creative Technology",
       "TypeScript",
-      "GSAP Animations",
+      "Framer Motion",
       "Tailwind CSS",
       "Systems Architecture",
       "Brand Identity Design",
@@ -189,43 +216,22 @@ export default function RootLayout({
       "https://www.ninety5.in",
       "https://ninety5.in"
     ],
-    "logo": "https://rayyan.ninety5.in/profile.webp",
-    "image": "https://rayyan.ninety5.in/profile.webp",
+    "logo": "https://rayyan.ninety5.in/icon-512.png",
+    "image": "https://rayyan.ninety5.in/icon-512.png",
     "description": "Ninety5 (ninety5.in) is a premium creative studio founded by Mohammed Rayyan M in Chennai, India. Specialising in AOSP development, ROM optimisation, UI/UX design, and cinematic digital experiences.",
     "email": "rayyan@ninety5.in",
     "telephone": "+91 63696 12671",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Chennai Central",
       "addressLocality": "Chennai",
       "addressRegion": "Tamil Nadu",
-      "postalCode": "600001",
       "addressCountry": "IN"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "13.0827",
-      "longitude": "80.2707"
-    },
-    "areaServed": [
-      "Worldwide",
-      "India",
-      "Chennai",
-      "Tamil Nadu",
-      "United States",
-      "United Kingdom",
-      "United Arab Emirates",
-      "Remote"
-    ],
-    "currenciesAccepted": "USD, INR, EUR, AED",
-    "paymentAccepted": "Bank Transfer, Stripe, Wire Transfer, Crypto",
     "founder": {
       "@id": "https://rayyan.ninety5.in/#person",
       "@type": "Person",
       "name": "Mohammed Rayyan M"
     },
-    "foundingDate": "2024",
-    "priceRange": "$$$",
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer service",
@@ -253,21 +259,10 @@ export default function RootLayout({
     "inLanguage": "en-IN"
   };
 
-  const profilePageSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": "https://rayyan.ninety5.in/#profilepage",
-    "url": "https://rayyan.ninety5.in",
-    "name": "Mohammed Rayyan M - Creative Technologist & Designer",
-    "mainEntity": {
-      "@id": "https://rayyan.ninety5.in/#person"
-    }
-  };
-
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`${bricolageSans.variable} ${pixelifySans.variable} ${caveatHand.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body className="font-sans bg-background text-foreground antialiased">
         <a href="#main-content" className="skip-link">Skip to main content</a>
@@ -275,7 +270,6 @@ export default function RootLayout({
         <JsonLd data={personSchema} />
         <JsonLd data={studioSchema} />
         <JsonLd data={websiteSchema} />
-        <JsonLd data={profilePageSchema} />
         <SideScrollbar />
         <SmoothScroll>
           <Navbar />

@@ -5,10 +5,10 @@ import { JsonLd } from "@/components/SEO/JsonLd";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "The operational framework and terms of service for Ninety5 Studio.",
+  description: "The operational framework for Ninety5 Studio engagements — service agreements, intellectual property transfer, platform usage rules, and consultation scheduling.",
   openGraph: {
     title: "Terms & Conditions | Ninety5 Studio",
-    description: "The operational framework and terms of service for Ninety5 Studio.",
+    description: "Service agreements, intellectual property, platform usage, and consultation terms for Ninety5 Studio engagements.",
     url: "https://rayyan.ninety5.in/terms",
     type: "website",
     images: [
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Terms & Conditions | Ninety5 Studio",
-    description: "The operational framework and terms of service for Ninety5 Studio.",
+    description: "Service agreements, intellectual property, platform usage, and consultation terms for Ninety5 Studio engagements.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/og-image.png"],
   },
@@ -80,7 +80,7 @@ export default function TermsPage() {
   ];
 
   return (
-    <main className="flex min-h-screen flex-col w-full pb-16">
+    <main className="flex min-h-screen flex-col w-full bg-notebook">
       <JsonLd data={breadcrumbSchema} />
       <PageHeader
         eyebrow="Terms"
@@ -88,31 +88,33 @@ export default function TermsPage() {
         description="Operational terms and engagement guidelines for Ninety5 Studio."
       />
 
-      <div className="mx-auto max-w-3xl w-full px-4 sm:px-6 pt-12">
-        <div className="divide-y divide-border-subtle border-y border-border-subtle">
-          {terms.map((term, index) => (
-            <FadeUp key={term.title} delay={index * 0.05}>
-              <article className="py-8">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="font-mono text-xs text-accent-secondary">
-                    {term.index}
-                  </span>
-                  <h2 className="font-heading text-xl font-medium text-foreground">
-                    {term.title}
-                  </h2>
-                </div>
-                <p className="text-base text-text-secondary leading-relaxed max-w-[62ch]">
-                  {term.content}
-                </p>
-              </article>
-            </FadeUp>
-          ))}
-        </div>
+      <section className="py-12 md:py-16">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl divide-y-[1.5px] divide-border-subtle border-y-[1.5px] border-border-subtle">
+            {terms.map((term, index) => (
+              <FadeUp key={term.title} delay={index * 0.05}>
+                <article className="py-7">
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <span className="font-mono text-xs font-bold text-accent-secondary">
+                      {term.index}
+                    </span>
+                    <h2 className="font-sans text-xl font-extrabold text-foreground">
+                      {term.title}
+                    </h2>
+                  </div>
+                  <p className="text-base text-text-secondary leading-relaxed max-w-[62ch]">
+                    {term.content}
+                  </p>
+                </article>
+              </FadeUp>
+            ))}
+          </div>
 
-        <p className="mt-8 font-mono text-xs text-text-muted tracking-[0.04em]">
-          Standard Operating Procedure // v1.1
-        </p>
-      </div>
+          <p className="mt-8 font-mono text-xs font-semibold text-text-muted tracking-[0.04em]">
+            Standard Operating Procedure // v1.1 — Last Updated: December 2026
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

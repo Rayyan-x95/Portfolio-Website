@@ -16,19 +16,10 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FadeUp } from "@/components/ui/FadeUp";
+import { PolaroidLift } from "@/components/ui/MotionPrimitives";
+import { WashiTape } from "@/components/ui/PaperAccents";
 import { ProjectPreview } from "./ProjectPreview";
-import type { ProjectPreviewType } from "@/lib/projects";
-
-interface LabItem {
-  title: string;
-  description: string;
-  icon: "database" | "box" | "smartphone" | "activity" | "terminal" | "layout";
-  tags: string[];
-  url: string | null;
-  status: string;
-  preview: ProjectPreviewType;
-  notes: string[];
-}
+import { labsProjects, type LabItem } from "@/lib/labs";
 
 const iconMap = {
   database: Database,
@@ -38,93 +29,6 @@ const iconMap = {
   terminal: Terminal,
   layout: Layout,
 };
-
-const labsProjects: LabItem[] = [
-  {
-    title: "Titan",
-    description:
-      "High-performance Progressive Web App optimized for offline resilience and deterministic IndexedDB state synchronization.",
-    icon: "database",
-    tags: ["Next.js", "PWA", "IndexedDB"],
-    url: "https://github.com/rayyan-x95/Titan",
-    status: "Open Source",
-    preview: "titan",
-    notes: [
-      "Deterministic write-ahead queue surviving offline transitions",
-      "Cache-first app shell with instant background revalidation",
-    ],
-  },
-  {
-    title: "EduCard",
-    description:
-      "Digital campus identity and encrypted credential verification system built for high-speed mobile attendance checks.",
-    icon: "box",
-    tags: ["React", "Auth", "Smart Card"],
-    url: "https://github.com/rayyan-x95/EduCard",
-    status: "Open Source",
-    preview: "educard",
-    notes: [
-      "SHA-256 signed QR payload validation in under 120ms",
-      "Role-scoped administrative roster and check-in ledger",
-    ],
-  },
-  {
-    title: "Habitate",
-    description:
-      "Native Android habit tracker crafted with Jetpack Compose, Room persistence, and low-wakeup alarm scheduling.",
-    icon: "smartphone",
-    tags: ["Kotlin", "Compose", "Room"],
-    url: "https://github.com/rayyan-x95/Habitate",
-    status: "Open Source",
-    preview: "habitate",
-    notes: [
-      "100% local Room SQLite storage with Material 3 adaptive color",
-      "Zero background telemetry drain",
-    ],
-  },
-  {
-    title: "AI Career Navigator",
-    description:
-      "LLM-orchestrated career roadmap and resume diagnostic tool producing schema-validated skill graphs.",
-    icon: "activity",
-    tags: ["AI Agents", "Zod", "Next.js"],
-    url: null,
-    status: "Internal Prototype",
-    preview: "career",
-    notes: [
-      "Typed Zod output contracts enforcing reliable structured trees",
-      "Role-specific gap scoring against real engineering competencies",
-    ],
-  },
-  {
-    title: "F1 Telemetry",
-    description:
-      "Multi-channel Formula 1 telemetry visualizer aligning speed, brake, throttle, and sector delta traces.",
-    icon: "terminal",
-    tags: ["D3.js", "Telemetry", "TypeScript"],
-    url: null,
-    status: "Interactive Lab",
-    preview: "f1",
-    notes: [
-      "Synchronized 5-channel SVG cursor scrubbing across lap distance",
-      "Braking-zone efficiency comparison between qualifying laps",
-    ],
-  },
-  {
-    title: "LUT Playground",
-    description:
-      "Browser-native WebGL color-grading workbench applying 3D .cube LUTs to footage in real time on GPU.",
-    icon: "layout",
-    tags: ["WebGL", "GLSL", "Color Grading"],
-    url: null,
-    status: "WebGL Experiment",
-    preview: "lut",
-    notes: [
-      "33x33x33 3D LUT sampling inside custom GLSL fragment shaders",
-      "Real-time split wipe comparator running at 60 FPS locally",
-    ],
-  },
-];
 
 export function LabsGrid() {
   const [selectedLab, setSelectedLab] = useState<LabItem | null>(null);
@@ -139,73 +43,87 @@ export function LabsGrid() {
   }, [selectedLab]);
 
   return (
-    <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 pt-12">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {labsProjects.map((project, index) => {
-          const Icon = iconMap[project.icon];
-          return (
-            <FadeUp key={project.title} delay={(index % 2) * 0.05}>
-              <article className="group flex flex-col justify-between h-full p-7 sm:p-8 rounded-2xl bg-surface border border-border-subtle hover:border-border-strong transition-colors duration-150">
-                <div>
-                  <div className="flex items-center justify-between gap-4 mb-6">
-                    <div className="w-11 h-11 rounded-xl bg-inset border border-border-subtle flex items-center justify-center text-accent-primary">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
+    <section className="py-12 md:py-16">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
+          {labsProjects.map((project, index) => {
+            const Icon = iconMap[project.icon];
+            return (
+              <FadeUp key={project.title} delay={(index % 2) * 0.05}>
+                <PolaroidLift rotate={parseFloat(project.rot)} className="h-full">
+                  <article className="group relative flex flex-col justify-between h-full p-6 sm:p-7 pt-9 rounded-2xl bg-surface border-[1.5px] border-foreground sticker-shadow">
+                  <WashiTape
+                    tone={project.tape}
+                    rotate={index % 2 === 0 ? -4 : 4}
+                    className="absolute -top-2.5 left-8 w-20"
+                  />
+
+                  <div>
+                    <div className="aspect-[16/8] rounded-xl overflow-hidden border-[1.5px] border-foreground mb-5">
+                      <ProjectPreview type={project.preview} />
                     </div>
-                    <span className="font-mono text-xs tracking-[0.04em] text-text-muted">
-                      {project.status}
-                    </span>
-                  </div>
 
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 rounded-md bg-inset border border-border-subtle font-mono text-[11px] tracking-[0.04em] text-text-muted"
-                      >
-                        {tag}
+                    <div className="flex items-center justify-between gap-4 mb-4">
+                      <div className="w-10 h-10 rounded-xl bg-mat-yellow/60 border-[1.5px] border-foreground flex items-center justify-center text-foreground">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.04em] text-text-muted">
+                        {project.status}
                       </span>
-                    ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-0.5 rounded-full bg-inset border border-foreground/25 font-mono text-[11px] font-semibold text-foreground"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <h2 className="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground mb-2">
+                      {project.title}
+                    </h2>
+                    <p className="text-sm sm:text-base text-text-secondary leading-relaxed mb-5">
+                      {project.description}
+                    </p>
                   </div>
 
-                  <h2 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-foreground mb-3">
-                    {project.title}
-                  </h2>
-                  <p className="text-sm sm:text-base text-text-secondary leading-relaxed mb-6">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="pt-5 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedLab(project)}
-                    className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs tracking-[0.04em] text-foreground hover:text-accent-primary transition-colors"
-                  >
-                    <Layers className="w-4 h-4 text-accent-primary" aria-hidden="true" />
-                    Inspect Spec
-                  </button>
-
-                  {project.url ? (
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 px-4 rounded-lg bg-inset border border-border-strong font-mono text-xs tracking-[0.04em] text-foreground hover:bg-foreground hover:text-[#09090B] transition-colors"
+                  <div className="pt-4 border-t-[1.5px] border-border-subtle flex flex-wrap items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedLab(project)}
+                      className="inline-flex min-h-[42px] items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.04em] text-accent-primary hover:text-foreground transition-colors"
                     >
-                      <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
-                      Source
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span className="font-mono text-xs text-text-muted tracking-[0.04em]">
-                      Workbench Build
-                    </span>
-                  )}
-                </div>
-              </article>
-            </FadeUp>
-          );
-        })}
+                      <Layers className="w-4 h-4" aria-hidden="true" />
+                      Inspect Spec
+                    </button>
+
+                    {project.url ? (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 px-4 rounded-full bg-foreground text-surface border-[1.5px] border-foreground font-mono text-xs font-bold uppercase tracking-[0.04em] hover:bg-mat-yellow hover:text-foreground transition-colors"
+                      >
+                        <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
+                        Source
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="font-hand text-xl text-text-muted">
+                        workbench build
+                      </span>
+                    )}
+                  </div>
+                </article>
+                </PolaroidLift>
+              </FadeUp>
+            );
+          })}
+        </div>
       </div>
 
       {/* Lab Spec Modal */}
@@ -217,7 +135,7 @@ export function LabsGrid() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedLab(null)}
-              className="fixed inset-0 bg-black/75 backdrop-blur-sm z-[180]"
+              className="fixed inset-0 bg-[#17191E]/55 backdrop-blur-sm z-[180]"
             />
             <div className="fixed inset-0 z-[190] flex items-center justify-center p-4 pointer-events-none">
               <motion.div
@@ -227,34 +145,34 @@ export function LabsGrid() {
                 initial={{ opacity: 0, y: 12, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.98 }}
-                className="w-full max-w-xl rounded-2xl bg-surface border border-border-strong overflow-hidden shadow-2xl pointer-events-auto"
+                className="w-full max-w-xl rounded-2xl bg-paper border-2 border-foreground overflow-hidden shadow-[8px_8px_0_rgba(23,25,30,0.24)] pointer-events-auto"
               >
-                <div className="px-6 py-4 border-b border-border-subtle bg-inset flex items-center justify-between">
-                  <span className="font-mono text-xs tracking-[0.04em] text-accent-primary">
+                <div className="px-6 py-4 border-b-[1.5px] border-foreground bg-mat-yellow flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold uppercase tracking-[0.04em] text-foreground">
                     Lab // {selectedLab.status}
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedLab(null)}
                     aria-label="Close lab specification"
-                    className="w-9 h-9 rounded-lg border border-border-subtle flex items-center justify-center text-text-secondary hover:text-foreground"
+                    className="w-9 h-9 rounded-xl bg-surface border-[1.5px] border-foreground flex items-center justify-center text-foreground hover:bg-foreground hover:text-surface transition-colors"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
                 <div className="p-6 space-y-5">
-                  <div className="aspect-[16/8] rounded-xl border border-border-subtle overflow-hidden">
+                  <div className="aspect-[16/8] rounded-xl border-[1.5px] border-foreground overflow-hidden">
                     <ProjectPreview type={selectedLab.preview} />
                   </div>
                   <div>
-                    <h3 className="font-heading text-2xl font-medium text-foreground mb-2">
+                    <h3 className="font-sans text-2xl font-extrabold text-foreground mb-2">
                       {selectedLab.title}
                     </h3>
                     <p className="text-sm text-text-secondary leading-relaxed">
                       {selectedLab.description}
                     </p>
                   </div>
-                  <ul className="space-y-2 pt-3 border-t border-border-subtle">
+                  <ul className="space-y-2 pt-3 border-t-[1.5px] border-border-subtle">
                     {selectedLab.notes.map((note) => (
                       <li key={note} className="flex items-start gap-2.5 text-sm text-text-secondary">
                         <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" aria-hidden="true" />
@@ -268,7 +186,7 @@ export function LabsGrid() {
                         href={selectedLab.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center gap-2 px-5 rounded-lg bg-accent-primary text-[#09090B] font-heading text-xs font-medium tracking-[0.04em]"
+                        className="inline-flex min-h-[44px] items-center gap-2 px-5 rounded-full bg-foreground text-surface border-[1.5px] border-foreground font-mono text-xs font-bold uppercase tracking-[0.04em] hover:bg-accent-primary hover:border-accent-primary transition-colors"
                       >
                         View on GitHub
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -277,7 +195,7 @@ export function LabsGrid() {
                     <button
                       type="button"
                       onClick={() => setSelectedLab(null)}
-                      className="inline-flex min-h-[44px] items-center px-5 rounded-lg border border-border-strong font-mono text-xs text-text-secondary hover:text-foreground"
+                      className="inline-flex min-h-[44px] items-center px-5 rounded-full border-[1.5px] border-foreground bg-surface font-mono text-xs font-bold text-foreground hover:bg-surface-hover transition-colors"
                     >
                       Close
                     </button>
@@ -288,6 +206,6 @@ export function LabsGrid() {
           </>
         )}
       </AnimatePresence>
-    </div>
+    </section>
   );
 }

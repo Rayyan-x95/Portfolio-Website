@@ -10,23 +10,31 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, eyebrow }: PageHeaderProps) {
   return (
-    <section className="relative pt-28 pb-10 md:pt-36 md:pb-14 border-b border-border-subtle bg-grid-architectural">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+    <section className="pt-24 sm:pt-28 pb-10 border-b-[1.5px] border-border-subtle">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <FadeUp>
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-text-muted mb-6"
-          >
-            <Link href="/" className="hover:text-accent-primary transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-text-muted" aria-hidden="true" />
-            <span className="text-foreground">{eyebrow ?? title}</span>
-          </nav>
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <nav
+              aria-label="Breadcrumb"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.04em] text-text-muted"
+            >
+              <Link href="/" className="hover:text-folder-blue transition-colors">
+                Home
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="text-foreground bg-mat-yellow/70 px-2 py-0.5 border border-foreground/30">
+                {eyebrow ?? title}
+              </span>
+            </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+            <span className="font-hand text-2xl text-folder-blue -rotate-1">
+              {eyebrow ? `${eyebrow.toLowerCase()} index` : "notebook page"}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end">
             <div className="lg:col-span-7">
-              <h1 className="font-heading text-fluid-title font-medium tracking-tight text-foreground">
+              <h1 className="font-pixel-display text-fluid-title font-bold uppercase tracking-tight text-foreground leading-none">
                 {title}
               </h1>
             </div>

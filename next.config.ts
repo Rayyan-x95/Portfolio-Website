@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
@@ -58,6 +59,24 @@ const nextConfig: NextConfig = {
           {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()',
+          },
+          {
+            // Baseline CSP. 'unsafe-inline' for script/style is required by
+            // Next.js App Router inline hydration scripts and runtime styles;
+            // nonce-based CSP would need a middleware rewrite — revisit then.
+            key: 'Content-Security-Policy',
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline'",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob: https://images.unsplash.com https://github.com https://upload.wikimedia.org https://huggingface.co https://peerlist.io https://i.pravatar.cc",
+              "font-src 'self'",
+              "connect-src 'self' https://formspree.io",
+              "frame-ancestors 'self'",
+              "object-src 'none'",
+              "base-uri 'self'",
+              "form-action 'self' https://formspree.io",
+            ].join('; '),
           },
         ],
       },

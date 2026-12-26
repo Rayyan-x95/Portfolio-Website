@@ -18,6 +18,12 @@ export function FadeUp({ children, delay = 0, className, yOffset = 12 }: FadeUpP
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    // Leave above-the-fold content visible immediately so pages never flash blank or washed out
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.98) {
+      return;
+    }
+
     el.classList.add("fadeup-pending");
     el.style.transitionDelay = `${delay}s`;
     el.style.setProperty("--fadeup-y", `${yOffset}px`);
@@ -31,7 +37,7 @@ export function FadeUp({ children, delay = 0, className, yOffset = 12 }: FadeUpP
           }
         });
       },
-      { rootMargin: "0px 0px -4% 0px", threshold: 0.01 }
+      { rootMargin: "0px 0px -2% 0px", threshold: 0.01 }
     );
     io.observe(el);
     return () => io.disconnect();

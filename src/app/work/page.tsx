@@ -1,8 +1,10 @@
 import { PageHeader } from "@/components/ui/PageHeader";
+import { StackedFolders } from "@/components/sections/StackedFolders";
 import { WorksSection } from "@/components/sections/WorksSection";
 import { Metadata } from "next";
 import { JsonLd } from "@/components/SEO/JsonLd";
 import { GithubActivity } from "@/components/sections/GithubActivity";
+import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Selected Work & Engineering Projects",
@@ -66,125 +68,42 @@ export default function WorkPage() {
     "creator": {
       "@id": "https://rayyan.ninety5.in/#person"
     },
-    "numberOfItems": 10,
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@type": "CreativeWork",
-          "name": "Titan PWA",
-          "description": "High-performance Progressive Web App optimized for offline resilience, service worker caching, and state management.",
-          "url": "https://github.com/rayyan-x95/Titan"
-        }
+    "numberOfItems": projects.length,
+    "itemListElement": projects.map((project, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "CreativeWork",
+        "name": project.title,
+        "description": project.description,
+        ...(project.url ? { "url": project.url } : {}),
       },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "item": {
-          "@type": "CreativeWork",
-          "name": "EduCard",
-          "description": "A digital identification and student tracking smart card system for educational institutions.",
-          "url": "https://github.com/rayyan-x95/EduCard"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "item": {
-          "@type": "CreativeWork",
-          "name": "Ninety5 Portfolio",
-          "description": "Creative design studio showcase presenting brand identity, UI/UX guidelines, and narrative styling.",
-          "url": "https://github.com/rayyan-x95/Portfolio"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "item": {
-          "@type": "SoftwareApplication",
-          "name": "Habitate Native Android App",
-          "description": "Android habit tracking application designed and built with Kotlin, Jetpack Compose, and SQLite Room DB.",
-          "applicationCategory": "ProductivityApplication",
-          "operatingSystem": "Android",
-          "url": "https://github.com/rayyan-x95/Habitate"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 5,
-        "item": {
-          "@type": "CreativeWork",
-          "name": "AI Career Navigator",
-          "description": "Smart pipeline generating optimized professional roadmaps and resumes using LLM agents.",
-          "url": "https://rayyan.ninety5.in/work"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 6,
-        "item": {
-          "@type": "CreativeWork",
-          "name": "LUT WebGL Playground",
-          "description": "WebGL tool applying custom color grading lookup tables (LUTs) directly to assets in-browser.",
-          "url": "https://rayyan.ninety5.in/work"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 7,
-        "item": {
-          "@type": "CreativeWork",
-          "name": "F1 Telemetry Dashboard",
-          "description": "Telemetry analysis platform rendering high-frequency racing statistics with D3.js.",
-          "url": "https://rayyan.ninety5.in/work"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 8,
-        "item": {
-          "@type": "SoftwareApplication",
-          "name": "TaskZen Android",
-          "description": "Material Design task list app built natively for Android in Kotlin.",
-          "applicationCategory": "ProductivityApplication",
-          "operatingSystem": "Android",
-          "url": "https://rayyan.ninety5.in/work"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 9,
-        "item": {
-          "@type": "CreativeWork",
-          "name": "Resume Markdown Generator",
-          "description": "Markdown utility compiler producing highly readable ATS-optimized PDF resume templates.",
-          "url": "https://rayyan.ninety5.in/work"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 10,
-        "item": {
-          "@type": "CreativeWork",
-          "name": "3D Immersive Portfolio",
-          "description": "Interactive WebGL environment rendering spatial graphics using Three.js and custom Blender assets.",
-          "url": "https://rayyan.ninety5.in/work"
-        }
-      }
-    ]
+    })),
   };
 
   return (
-    <main className="flex min-h-screen flex-col w-full pb-12">
+    <main className="flex min-h-screen flex-col w-full bg-notebook">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={portfolioSchema} />
       <PageHeader
-        eyebrow="Work"
-        title="Selected Work"
+        eyebrow="Case Study"
+        title="Case Studies"
         description="A curated archive of full-stack web applications, native Android systems, and interactive WebGL tooling."
       />
-      <WorksSection enableFilter />
+      <StackedFolders limit={4} />
+      <section className="py-12 md:py-16 border-b-[1.5px] border-border-subtle">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <span className="block font-hand text-2xl text-folder-blue mb-1">
+              full archive
+            </span>
+            <h2 className="font-pixel-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-foreground">
+              All 10 Builds
+            </h2>
+          </div>
+          <WorksSection enableFilter />
+        </div>
+      </section>
       <GithubActivity />
     </main>
   );

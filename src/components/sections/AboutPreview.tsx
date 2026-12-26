@@ -1,111 +1,147 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Code2, Cpu, PenTool, Sparkles } from "lucide-react";
 import { FadeUp } from "@/components/ui/FadeUp";
+import { PolaroidLift, StickerPop } from "@/components/ui/MotionPrimitives";
+import { WashiTape } from "@/components/ui/PaperAccents";
 
-const dossierSpecs = [
-  { label: "Role", value: "Founder & Lead Architect" },
-  { label: "Studio", value: "Ninety5 Studio (ninety5.in)" },
-  { label: "Base", value: "Chennai, India · UTC +5:30" },
-  { label: "Focus", value: "AOSP Kernels · Next.js 15 · Design Systems" },
-  { label: "Status", value: "Open for Q4 2026 Builds", accent: true },
-];
-
-const principles = [
-  {
-    index: "01",
-    title: "System-Level Rigor",
-    detail:
-      "Every millisecond matters—from EAS task placement and ZRAM tuning in C to strict Lighthouse budgets and zero-CLS rendering on the web.",
-  },
-  {
-    index: "02",
-    title: "Editorial Restraint",
-    detail:
-      "Interfaces earn trust through typographic hierarchy, crisp 1px structure, and deliberate motion—never decorative noise.",
-  },
+const skillBlocks = [
+  { label: "AOSP & Kernels", mainBg: "bg-mat-yellow text-foreground", badgeBg: "bg-sticker-mint text-foreground", icon: Cpu },
+  { label: "Next.js & React", mainBg: "bg-meadow text-foreground", badgeBg: "bg-folder-blue text-white", icon: Code2 },
+  { label: "UI/UX Design", mainBg: "bg-folder-pink text-foreground", badgeBg: "bg-mat-yellow text-foreground", icon: PenTool },
+  { label: "Motion & 3D", mainBg: "bg-folder-blue text-white", badgeBg: "bg-sticker-lavender text-foreground", icon: Sparkles },
 ];
 
 export function AboutPreview() {
   return (
-    <section className="py-20 md:py-28 border-y border-border-subtle bg-inset">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* LEFT: Sticky Narrative */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <FadeUp>
-              <span className="block font-mono text-xs tracking-[0.04em] text-accent-primary mb-4">
-                03 // The Operator
-              </span>
-              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-foreground leading-[1.04] mb-6">
-                The same hands write the kernel and the interface.
-              </h2>
-              <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-[46ch] mb-8">
-                From compiling custom Android kernels with Clang/LLVM to designing tokenized React systems, I build products where low-level speed and visual craft work as one system.
-              </p>
-              <Link
-                href="/about"
-                className="group inline-flex min-h-[44px] items-center gap-2.5 font-mono text-xs tracking-[0.04em] text-foreground hover:text-accent-primary transition-colors"
-              >
-                Read Full Profile
-                <ArrowRight
-                  className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150"
-                  aria-hidden="true"
+    <section className="py-12 md:py-16 border-b-[1.5px] border-border-subtle">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        {/* Centered "what's up" box flanked symmetrically */}
+        <FadeUp>
+          <div className="grid grid-cols-3 items-center mb-8">
+            <span className="font-hand text-2xl sm:text-3xl text-text-secondary -rotate-2 justify-self-start">
+              about me!
+            </span>
+            <span className="inline-flex items-center px-5 py-1.5 bg-surface border-[1.5px] border-foreground font-sans text-sm font-extrabold text-foreground sticker-shadow justify-self-center">
+              what&apos;s up
+            </span>
+            <span aria-hidden="true" />
+          </div>
+        </FadeUp>
+
+        {/* Flanking Taped Polaroids + Handwritten Center Intro + Chunky Skill Stickers */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Taped Polaroid */}
+          <FadeUp delay={0.06} className="lg:col-span-3 flex justify-center">
+            <PolaroidLift rotate={-3} className="w-full max-w-[240px]">
+              <div className="relative bg-surface p-2.5 pb-5 border-[1.5px] border-foreground/85 shadow-[5px_6px_0_rgba(23,25,30,0.14)]">
+                <WashiTape
+                  tone="mint"
+                  rotate={-8}
+                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16"
                 />
-              </Link>
-            </FadeUp>
-          </div>
-
-          {/* RIGHT: Dossier Table & Core Principles */}
-          <div className="lg:col-span-7 space-y-8">
-            <FadeUp delay={0.08}>
-              <div className="rounded-2xl bg-surface border border-border-subtle overflow-hidden">
-                <div className="px-6 py-4 border-b border-border-subtle bg-background/40 flex items-center justify-between font-mono text-xs tracking-[0.04em] text-text-muted">
-                  <span>Operator Specification</span>
-                  <span>@rayyan-x95</span>
+                <div className="relative aspect-[4/4.6] overflow-hidden border border-foreground/15 bg-inset">
+                  <Image
+                    src="/profile.webp"
+                    alt="Mohammed Rayyan M standing against misty green hills"
+                    fill
+                    sizes="240px"
+                    className="object-cover object-center"
+                  />
                 </div>
-                <dl className="divide-y divide-border-subtle">
-                  {dossierSpecs.map((spec) => (
-                    <div
-                      key={spec.label}
-                      className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-6"
-                    >
-                      <dt className="font-mono text-xs tracking-[0.04em] text-text-muted">
-                        {spec.label}
-                      </dt>
-                      <dd
-                        className={`font-mono text-sm font-medium ${
-                          spec.accent ? "text-accent-primary" : "text-foreground"
-                        }`}
-                      >
-                        {spec.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+                <span className="block text-center font-hand text-lg text-foreground mt-2 leading-none">
+                  rayyan · chennai
+                </span>
               </div>
-            </FadeUp>
+            </PolaroidLift>
+          </FadeUp>
 
-            <FadeUp delay={0.14}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {principles.map((item) => (
-                  <div
-                    key={item.index}
-                    className="p-6 rounded-2xl bg-surface border border-border-subtle"
+          {/* Center Handwritten Intro + Skill Sticker Blocks */}
+          <FadeUp delay={0.12} className="lg:col-span-6 text-center flex flex-col items-center">
+            <p className="font-hand text-[26px] sm:text-[31px] leading-[1.3] text-foreground max-w-[38ch] mb-8">
+              I&apos;m a creative technologist who gets a little too excited about making complicated things feel simple. I care about the small details, the frame budget nobody checks, and shipping work that genuinely makes someone&apos;s day easier.
+            </p>
+
+            {/* Chunky Colorful Skill Blocks + Adjacent Icon Squares */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-[540px] mb-8">
+              {skillBlocks.map((skill, sIdx) => {
+                const Icon = skill.icon;
+                return (
+                  <StickerPop
+                    key={skill.label}
+                    delay={sIdx * 0.06}
+                    rotate={sIdx % 2 === 0 ? -0.8 : 0.8}
+                    hoverRotate={sIdx % 2 === 0 ? 1.5 : -1.5}
+                    className="flex items-stretch gap-1.5"
                   >
-                    <span className="block font-mono text-xs text-accent-primary mb-3">
-                      {item.index}
+                    <span
+                      className={`flex-1 inline-flex items-center justify-center px-4 py-2.5 border-[1.5px] border-foreground font-sans text-sm font-extrabold tracking-tight ${skill.mainBg} sticker-shadow`}
+                    >
+                      {skill.label}
                     </span>
-                    <h3 className="font-heading text-xl font-medium text-foreground mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-text-secondary leading-relaxed">
-                      {item.detail}
-                    </p>
+                    <span
+                      aria-hidden="true"
+                      className={`w-11 border-[1.5px] border-foreground flex items-center justify-center ${skill.badgeBg} sticker-shadow shrink-0`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </span>
+                  </StickerPop>
+                );
+              })}
+            </div>
+
+            <Link
+              href="/about"
+              className="group inline-flex min-h-[44px] items-center gap-2.5 pl-2 pr-5 bg-folder-ink hover:bg-folder-blue text-white border-[1.5px] border-foreground font-mono text-xs font-bold uppercase tracking-[0.05em] transition-colors sticker-shadow"
+            >
+              <span className="w-7 h-7 bg-mat-yellow text-foreground flex items-center justify-center">
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+              </span>
+              Read Full About
+            </Link>
+          </FadeUp>
+
+          {/* Right Taped Studio Snapshot Card */}
+          <FadeUp delay={0.18} className="hidden lg:flex lg:col-span-3 justify-center">
+            <PolaroidLift rotate={3} className="w-full max-w-[240px]">
+              <div className="relative bg-surface p-2.5 pb-5 border-[1.5px] border-foreground/85 shadow-[5px_6px_0_rgba(23,25,30,0.14)]">
+                <WashiTape
+                  tone="yellow"
+                  rotate={10}
+                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16"
+                />
+                <div className="relative aspect-[4/4.6] overflow-hidden border border-foreground/15 bg-folder-ink p-4 flex flex-col justify-between font-mono text-[10px] text-white">
+                  <div className="flex justify-between items-center text-white/65">
+                    <span>NINETY5</span>
+                    <span>EST. 2024</span>
                   </div>
-                ))}
+                  <div className="space-y-2">
+                    <span className="block font-pixel-display text-2xl font-bold text-mat-yellow leading-none">
+                      BUILD LOG
+                    </span>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <span className="px-2 py-1 bg-folder-blue text-white font-bold text-center">
+                        AOSP
+                      </span>
+                      <span className="px-2 py-1 bg-meadow text-foreground font-bold text-center">
+                        NEXT 15
+                      </span>
+                      <span className="px-2 py-1 bg-folder-pink text-foreground font-bold text-center">
+                        FIGMA
+                      </span>
+                      <span className="px-2 py-1 bg-mat-yellow text-foreground font-bold text-center">
+                        KOTLIN
+                      </span>
+                    </div>
+                  </div>
+                  <span className="text-white/60">13.08°N · 80.27°E</span>
+                </div>
+                <span className="block text-center font-hand text-lg text-foreground mt-2 leading-none">
+                  ninety5 desk
+                </span>
               </div>
-            </FadeUp>
-          </div>
+            </PolaroidLift>
+          </FadeUp>
         </div>
       </div>
     </section>

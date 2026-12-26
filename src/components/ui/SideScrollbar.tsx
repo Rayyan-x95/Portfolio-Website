@@ -21,8 +21,8 @@ export function SideScrollbar() {
     restDelta: 0.001,
   });
 
-  const thumbHeight = 72;
-  const maxTravel = Math.max(windowHeight - 128 - thumbHeight, 0);
+  const thumbHeight = 68;
+  const maxTravel = Math.max(windowHeight - 136 - thumbHeight, 0);
   const translateY = useTransform(
     shouldReduceMotion ? scrollYProgress : smoothProgress,
     [0, 1],
@@ -34,15 +34,15 @@ export function SideScrollbar() {
   return (
     <div
       aria-hidden="true"
-      className="fixed right-3 top-20 bottom-12 w-[3px] z-[90] pointer-events-none hidden lg:block"
+      className="fixed right-2.5 top-24 bottom-12 w-[4px] z-[90] pointer-events-none hidden lg:block"
     >
-      <div className="relative h-full w-full bg-white/[0.06] rounded-full">
+      <div className="relative h-full w-full bg-[#17191E]/12 rounded-full">
         <motion.div
           style={{
             height: thumbHeight,
             y: translateY,
           }}
-          className="w-full rounded-full bg-accent-primary/80"
+          className="w-full rounded-full bg-foreground/85"
         />
       </div>
     </div>

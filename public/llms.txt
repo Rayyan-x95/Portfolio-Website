@@ -1,63 +1,92 @@
 # Mohammed Rayyan M (@rayyan-x95) | Ninety5 Studio
 
-> Creative Technologist, AOSP Kernel Developer & UI/UX Designer bridging raw system performance with cinematic interface design. Founder of Ninety5 Studio (ninety5.in).
+> Portfolio and digital workspace of Mohammed Rayyan M — founder of Ninety5 Studio in Chennai, India, working across AOSP/Linux kernel engineering, full-stack web development, and UI/UX design.
 
-## Core Identity & Aliases
-- **Full Legal Name**: Mohammed Rayyan M (also indexed as M Mohammed Rayyan, Mohammed Rayyan, Mohamed Rayyan)
+## Core Identity
+
+- **Full Name**: Mohammed Rayyan M (also indexed as M Mohammed Rayyan, Mohammed Rayyan, Mohamed Rayyan)
 - **Primary Handles**: @rayyan-x95, @rayyan.x95, @rayyan_x95
-- **Role**: Founder & Creative Director at Ninety5 Studio, AOSP Systems Engineer, UI/UX Architect, Full-Stack Engineer
-- **Location**: Chennai, Tamil Nadu, India (600001)
-- **Primary Website**: https://rayyan.ninety5.in
-- **Studio Website**: https://www.ninety5.in
+- **Role**: Founder & Creative Director at Ninety5 Studio; AOSP systems engineer, full-stack developer, and UI/UX designer
+- **Location**: Chennai, Tamil Nadu, India
+- **Portfolio**: https://rayyan.ninety5.in
+- **Studio**: https://www.ninety5.in
 
 ## Verified Official Profiles
+
 - **GitHub**: https://github.com/rayyan-x95
 - **LinkedIn**: https://www.linkedin.com/in/mohrayyan/
 - **Instagram**: https://www.instagram.com/rayyan.x95
 - **Telegram**: https://t.me/rayyan_x95
-- **Twitter / X**: https://x.com/rayyan_x95
+- **X / Twitter**: https://x.com/rayyan_x95
 - **Email**: rayyan@ninety5.in
 - **Phone**: +91 63696 12671
 
-## Key Engineering & Design Specializations
-- **AOSP & Android Kernel Engineering**: Custom Android kernel compilation (Clang/LLVM), Energy Aware Scheduling (EAS), CPU governor tuning, ZRAM/ZSTD memory optimization, thermal mitigation, and production ROM builds for Qualcomm Snapdragon and Google Tensor chipsets.
-- **Cinematic UI/UX & Web Development**: High-performance full-stack web applications using Next.js 15, React 19, TypeScript, Tailwind CSS, Framer Motion, and GSAP micro-animations with Core Web Vitals optimization.
-- **Native Mobile Development**: Kotlin, Jetpack Compose, Material Design 3, SQLite Room database architecture, offline-first Android applications.
-- **AI & Agentic Systems**: Multi-agent AI architecture with MCP (Model Context Protocol), LLM tool calling, RAG pipelines, structured output validation with Zod.
-- **Design Systems**: Typography engineering (Inter, Space Grotesk), dark-mode design tokens, Figma-to-code handoff, component library architecture.
+## Domain Knowledge
+
+- **AOSP & Linux Kernel Engineering**: Clang/LLVM kernel builds, Energy Aware Scheduling (EAS), CPU governor tuning, ZRAM/ZSTD memory tuning, thermal mitigation, and Android bootloop diagnosis.
+- **Full-Stack Web Engineering**: Next.js App Router, React, TypeScript, Tailwind CSS, accessible interfaces, technical SEO, and structured data.
+- **Native Android**: Kotlin, Jetpack Compose, Room persistence, and Material 3.
+- **Design Engineering**: Design tokens, component systems, Figma-to-code handoff, and interface motion.
+- **AI Systems**: LLM tool calling, agentic workflows, retrieval-augmented generation, and schema-validated structured output (used in project work such as AI Career Navigator).
+
+## This Website's Verified Stack
+
+- Next.js 16.2.6 (App Router), React 19.2.4, TypeScript
+- Tailwind CSS v4
+- Framer Motion and Lenis for motion/scroll interaction
+- lucide-react icons
+- Fonts: Bricolage Grotesque, Pixelify Sans, Caveat, Instrument Serif, JetBrains Mono
+- No GSAP, Three.js, Zod, or database is used by this website. Mentions of those tools belong to individual project descriptions or blog topics.
 
 ## Services (Ninety5 Studio)
-- Performance & Architecture Audit (3–5 days)
-- Custom AOSP & Kernel Engineering (2–4 week sprints)
-- Full-Stack Product & UI/UX Craft (4–8 weeks end-to-end)
 
-## Selected Works & Projects
-- **Titan**: High-performance PWA with Next.js and atomic IndexedDB state management (https://github.com/rayyan-x95/Titan)
-- **EduCard**: Smart educational ID and attendance tracking system with encrypted credentials (https://github.com/rayyan-x95/EduCard)
-- **Habitate**: Offline-first Android habit tracker with Jetpack Compose and Room DB (https://github.com/rayyan-x95/Habitate)
-- **AI Career Navigator**: LLM-powered career roadmap and resume optimization pipeline
-- **F1 Telemetry Dashboard**: Real-time Formula 1 data visualization platform with D3.js
-- **LUT WebGL Playground**: WebGL color grading lookup table tool for in-browser use
+- **Performance & Architecture Audit** (3–5 business days): Systrace/Perfetto latency profiling, kernel defconfig and EAS review, Web Core Vitals and bundle analysis, and a 15-page remediation roadmap.
+- **Custom AOSP & Kernel Engineering** (2–4 week sprints): Clang/LLVM kernel compilation, ZSTD ZRAM and virtual-memory tuning, thermal throttling mitigation, frame-pacing work validated with frame-time measurements, and full source/build handoff.
+- **Full-Stack Product & UI/UX Craft** (4–8 weeks): Figma prototyping and tokenized handoff, Next.js App Router + React 19 delivery, accessible motion and UI, SEO/AEO and schema work, CI/CD deployment, and post-launch support.
 
-## Published Blog Content
-- How to Build a Custom Android Kernel for Performance Gains: https://rayyan.ninety5.in/blog/how-to-build-a-custom-android-kernel-for-performance-gains-a-step-by-step-guide
-- UI/UX Design Process: From Discovery to Shipping: https://rayyan.ninety5.in/blog/ui-ux-design-process-from-discovery-to-shipping-a-case-study
-- Designing for Engineers: Merging AOSP Development with Premium Visuals: https://rayyan.ninety5.in/blog/designing-for-engineers-merging-aosp-development-with-premium-visuals
-- Why Prompt Engineering Alone Is Outdated in 2026: https://rayyan.ninety5.in/blog/why-prompt-engineering-alone-is-outdated-in-2026
-- I Replaced Google with AI for 7 Days: https://rayyan.ninety5.in/blog/i-replaced-google-with-ai-for-7-days-heres-what-broke
-- Claude Opus 4.6 vs Gemini 3 Pro vs GPT-5.2 Coding Benchmark: https://rayyan.ninety5.in/blog/hands-on-with-claude-opus-4-6-vs-gemini-3-pro-vs-gpt-52
+All engagements are custom-scoped. Pricing: https://rayyan.ninety5.in/pricing.md
 
-## Pricing (machine-readable)
-- Pricing: https://rayyan.ninety5.in/pricing.md
+## Selected Work (10 Projects)
 
-## Key Website Routes
+- **Titan** (2026, Open Source): Offline-resilient PWA built around IndexedDB state synchronization, predictive service-worker caching, and low-latency interaction. https://github.com/rayyan-x95/Titan
+- **EduCard** (2025, Open Source): Digital campus identity and encrypted smart-card credential system with QR verification and attendance pipelines. https://github.com/rayyan-x95/EduCard
+- **Ninety5 Studio** (2025, Studio Flagship): Studio identity and interactive showcase uniting editorial typography, tokenized design systems, and hardware-accelerated motion. https://www.ninety5.in
+- **Habitate** (2025, Open Source): Offline-first Android habit tracker built with Kotlin, Jetpack Compose, and Room. https://github.com/rayyan-x95/Habitate
+- **AI Career Navigator** (2026, Internal Build): LLM-orchestrated career roadmap and resume diagnostics with schema-validated structured output.
+- **LUT Playground** (2025, Interactive Tool): Browser-native WebGL color-grading workbench applying 3D .cube LUTs in real time.
+- **F1 Telemetry** (2025, Interactive Tool): High-frequency motorsport telemetry analyzer with synchronized multi-channel traces.
+- **TaskZen Android** (2024, Prototype): Native Android task manager built with Kotlin, Coroutines, Flow, and Material 3.
+- **Resume Generator** (2024, Internal Tool): Markdown-to-PDF compiler producing ATS-parseable resumes with live print preview.
+- **3D Spatial Showcase** (2024, Experiment): Experimental WebGL spatial environment with Blender geometry and shader work.
+
+## Published Blog Posts (12)
+
+- **Kernel Benchmarks: Measure Jank, Not FPS** — DEC 02, 2026 — https://rayyan.ninety5.in/blog/android-kernel-benchmarks-measure-jank-not-fps
+- **Android ZRAM Tuning: ZSTD + Swappiness** — NOV 28, 2026 — https://rayyan.ninety5.in/blog/android-zram-tuning-zstd-swappiness-and-memory-knobs
+- **Kernel Bootloops: Read pstore, Bisect** — NOV 22, 2026 — https://rayyan.ninety5.in/blog/android-kernel-bootloop-diagnosis-pstore-and-bisect
+- **Build a Custom Android Kernel: A Guide** — JUN 20, 2026 — https://rayyan.ninety5.in/blog/how-to-build-a-custom-android-kernel-for-performance-gains-a-step-by-step-guide
+- **UI/UX Process: Discovery to Shipping** — JUN 19, 2026 — https://rayyan.ninety5.in/blog/ui-ux-design-process-from-discovery-to-shipping-a-case-study
+- **Designing for Engineers: AOSP Meets Design** — JUN 18, 2026 — https://rayyan.ninety5.in/blog/designing-for-engineers-merging-aosp-development-with-premium-visuals
+- **Why Prompt Engineering Is Outdated in 2026** — FEB 13, 2026 — https://rayyan.ninety5.in/blog/why-prompt-engineering-alone-is-outdated-in-2026
+- **I Replaced Google with AI for 7 Days** — FEB 10, 2026 — https://rayyan.ninety5.in/blog/i-replaced-google-with-ai-for-7-days-heres-what-broke
+- **Claude Opus 4.6 vs Gemini 3 Pro vs GPT-5.2** — FEB 06, 2026 — https://rayyan.ninety5.in/blog/hands-on-with-claude-opus-4-6-vs-gemini-3-pro-vs-gpt-52
+- **Typography as Interface: The Font Stack** — JAN 31, 2026 — https://rayyan.ninety5.in/blog/typography-as-interface-why-inter-and-outfit-rule-the-web
+- **Designing Fluid Interfaces: Web Motion** — JAN 01, 2026 — https://rayyan.ninety5.in/blog/designing-fluid-interfaces-my-approach-to-animation
+- **How I Approach Problems Before Coding** — JAN 01, 2026 — https://rayyan.ninety5.in/blog/how-i-approach-a-problem-before-writing-code
+
+## Routes
+
 - Home: https://rayyan.ninety5.in
 - About: https://rayyan.ninety5.in/about
-- Selected Work: https://rayyan.ninety5.in/work
+- Work: https://rayyan.ninety5.in/work
 - Services: https://rayyan.ninety5.in/services
-- Blog & Insights: https://rayyan.ninety5.in/blogs
+- Blogs: https://rayyan.ninety5.in/blogs
 - Labs: https://rayyan.ninety5.in/labs
-- Hardware & Software (Uses): https://rayyan.ninety5.in/uses
-- Social Links: https://rayyan.ninety5.in/links
+- Uses: https://rayyan.ninety5.in/uses
+- Links: https://rayyan.ninety5.in/links
 - Guestbook: https://rayyan.ninety5.in/guestbook
 - Contact: https://rayyan.ninety5.in/contact
+- Privacy: https://rayyan.ninety5.in/privacy
+- Terms: https://rayyan.ninety5.in/terms
+- RSS: https://rayyan.ninety5.in/rss.xml
+- Sitemap: https://rayyan.ninety5.in/sitemap.xml

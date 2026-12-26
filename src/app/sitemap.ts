@@ -4,8 +4,12 @@ import { posts, parsePostDate } from '@/lib/blog-data';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://rayyan.ninety5.in';
 
+  // Build-time stamp: static pages are regenerated on every deploy, so the
+  // sitemap honestly reflects when the site content was last built.
+  const buildDate = new Date().toISOString();
+
   // Find the most recent blog post date to accurately represent site update cadence
-  const latestBlogDate = posts.length > 0 ? parsePostDate(posts[0].date) : new Date().toISOString();
+  const latestBlogDate = posts.length > 0 ? parsePostDate(posts[0].date) : buildDate;
 
   interface StaticRouteConfig {
     route: string;
@@ -20,21 +24,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       route: '',
       priority: 1.0,
       changeFrequency: 'weekly',
-      lastModified: '2026-11-27T00:00:00.000Z',
-      images: [`${baseUrl}/og-image.png`, `${baseUrl}/profile.webp`],
+      lastModified: buildDate,
+      images: [`${baseUrl}/og-image.png`],
     },
     {
       route: '/about',
       priority: 0.8,
       changeFrequency: 'monthly',
-      lastModified: '2026-11-07T00:00:00.000Z',
-      images: [`${baseUrl}/profile.webp`],
+      lastModified: buildDate,
+      images: [`${baseUrl}/og-image.png`],
     },
     {
       route: '/work',
       priority: 0.9,
       changeFrequency: 'weekly',
-      lastModified: '2026-11-07T00:00:00.000Z',
+      lastModified: buildDate,
       images: [`${baseUrl}/og-image.png`],
     },
     {
@@ -48,55 +52,55 @@ export default function sitemap(): MetadataRoute.Sitemap {
       route: '/services',
       priority: 0.9,
       changeFrequency: 'monthly',
-      lastModified: '2026-11-07T00:00:00.000Z',
+      lastModified: buildDate,
       images: [`${baseUrl}/og-image.png`],
     },
     {
       route: '/labs',
       priority: 0.8,
       changeFrequency: 'monthly',
-      lastModified: '2026-11-07T00:00:00.000Z',
+      lastModified: buildDate,
       images: [`${baseUrl}/og-image.png`],
     },
     {
       route: '/uses',
       priority: 0.7,
       changeFrequency: 'monthly',
-      lastModified: '2026-11-07T00:00:00.000Z',
+      lastModified: buildDate,
       images: [`${baseUrl}/og-image.png`],
     },
     {
       route: '/links',
       priority: 0.7,
       changeFrequency: 'monthly',
-      lastModified: '2026-11-07T00:00:00.000Z',
-      images: [`${baseUrl}/profile.webp`],
+      lastModified: buildDate,
+      images: [`${baseUrl}/og-image.png`],
     },
     {
       route: '/contact',
       priority: 0.8,
       changeFrequency: 'monthly',
-      lastModified: '2026-11-27T00:00:00.000Z',
+      lastModified: buildDate,
       images: [`${baseUrl}/og-image.png`],
     },
     {
       route: '/guestbook',
       priority: 0.6,
       changeFrequency: 'daily',
-      lastModified: '2026-11-07T00:00:00.000Z',
+      lastModified: buildDate,
       images: [`${baseUrl}/og-image.png`],
     },
     {
       route: '/privacy',
       priority: 0.3,
       changeFrequency: 'yearly',
-      lastModified: '2026-11-07T00:00:00.000Z',
+      lastModified: buildDate,
     },
     {
       route: '/terms',
       priority: 0.3,
       changeFrequency: 'yearly',
-      lastModified: '2026-11-07T00:00:00.000Z',
+      lastModified: buildDate,
     },
   ];
 

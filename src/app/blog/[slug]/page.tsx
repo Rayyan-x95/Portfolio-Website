@@ -153,7 +153,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       "url": "https://www.ninety5.in/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://rayyan.ninety5.in/profile.webp"
+        "url": "https://rayyan.ninety5.in/icon-512.png"
       }
     },
     "mainEntityOfPage": `https://rayyan.ninety5.in/blog/${post.slug}`
@@ -177,21 +177,21 @@ export default async function BlogPostPage({ params }: PageProps) {
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
-      <main className="min-h-screen bg-background text-foreground pt-28 md:pt-36 pb-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+      <main className="min-h-screen bg-notebook text-foreground pt-24 sm:pt-28 pb-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb & Back */}
-          <div className="flex flex-col gap-5 mb-10">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-text-muted">
+          <div className="flex flex-col gap-4 mb-9">
+            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-1.5 rounded-full bg-surface border-[1.5px] border-border-subtle px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-text-muted w-fit max-w-full">
               <Link href="/" className="hover:text-accent-primary transition-colors">Home</Link>
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <Link href="/blogs" className="hover:text-accent-primary transition-colors">Blogs</Link>
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="text-foreground truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="text-foreground truncate max-w-[180px] sm:max-w-xs">{post.title}</span>
             </nav>
 
             <Link
               href="/blogs"
-              className="inline-flex min-h-[40px] items-center gap-2.5 font-mono text-xs tracking-[0.04em] text-text-secondary hover:text-accent-primary transition-colors group w-fit"
+              className="inline-flex min-h-[40px] items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.04em] text-text-secondary hover:text-accent-primary transition-colors group w-fit"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
               Back to all articles
@@ -199,35 +199,35 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
 
           {/* Article Header */}
-          <header className="mb-12 border-b border-border-subtle pb-10">
+          <header className="mb-10 border-b-[1.5px] border-border-subtle pb-8">
             <div className="flex flex-wrap gap-2 mb-5">
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 rounded-lg bg-surface border border-border-subtle font-mono text-[11px] text-accent-primary tracking-[0.04em]"
+                  className="px-3 py-1 rounded-full bg-sticker-yellow border-[1.5px] border-foreground font-mono text-[11px] font-bold text-foreground uppercase tracking-[0.04em]"
                 >
                   {tag}
                 </span>
               ))}
             </div>
 
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium text-foreground tracking-tight leading-[1.08] mb-6">
+            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight leading-[1.08] mb-5">
               {post.title}
             </h1>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-text-muted">
-              <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs font-semibold text-text-muted">
+              <div className="flex items-center gap-5">
                 <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-accent-secondary" aria-hidden="true" />
+                  <Calendar className="w-4 h-4 text-accent-primary" aria-hidden="true" />
                   <span>{post.date}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-accent-secondary" aria-hidden="true" />
+                  <Clock className="w-4 h-4 text-accent-primary" aria-hidden="true" />
                   <span>{post.readTime}</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 text-text-secondary">
-                <ShieldCheck className="w-4 h-4 text-accent-primary" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sticker-mint border border-foreground text-foreground">
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Hardware-Validated Guide</span>
               </div>
             </div>
@@ -235,32 +235,32 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           {/* Article Body */}
           <article
-            className="blog-content leading-relaxed mb-14"
+            className="blog-content leading-relaxed mb-12"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
           {/* Author Card */}
-          <section className="my-12 p-6 sm:p-8 rounded-2xl bg-surface border border-border-subtle">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-5">
-              <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-border-strong shrink-0 bg-inset">
+          <section className="my-10 p-6 sm:p-8 rounded-2xl bg-surface border-[1.5px] border-foreground sticker-shadow">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-4">
+              <div className="relative w-16 h-16 rounded-xl overflow-hidden border-[1.5px] border-foreground shrink-0 bg-inset">
                 <Image
                   src="/profile.webp"
                   alt="Mohammed Rayyan M - Author & Creative Technologist"
                   fill
-                  className="object-cover object-bottom"
+                  className="object-cover object-center"
                 />
               </div>
               <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <h2 className="font-heading text-lg font-medium text-foreground">
+                <div className="flex items-center gap-2 mb-0.5">
+                  <h2 className="font-sans text-lg font-extrabold text-foreground">
                     Mohammed Rayyan M
                   </h2>
                   <CheckCircle2 className="w-4 h-4 text-accent-primary" aria-hidden="true" />
                 </div>
-                <p className="font-mono text-xs text-accent-secondary tracking-[0.04em] mb-2">
+                <p className="font-mono text-xs font-bold text-accent-primary tracking-[0.04em] mb-2">
                   Founder, Ninety5 Studio · AOSP Kernel &amp; UI/UX Engineer
                 </p>
-                <div className="flex flex-wrap items-center gap-4 text-text-secondary text-xs font-mono">
+                <div className="flex flex-wrap items-center gap-4 text-text-secondary text-xs font-mono font-semibold">
                   <a href="https://github.com/rayyan-x95" target="_blank" rel="noopener noreferrer" className="hover:text-accent-primary transition-colors">
                     GitHub (@rayyan-x95)
                   </a>
@@ -276,7 +276,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <p className="text-sm text-text-secondary leading-relaxed mb-4">
               Chennai-based Creative Technologist specializing in Android Open Source Project (AOSP) system engineering, Linux kernel optimization, and high-performance Next.js interfaces.
             </p>
-            <div className="flex items-center gap-2 pt-4 border-t border-border-subtle font-mono text-xs text-text-muted">
+            <div className="flex items-center gap-2 pt-3 border-t border-border-subtle font-mono text-xs text-text-muted">
               <ShieldCheck className="w-4 h-4 text-accent-primary shrink-0" aria-hidden="true" />
               <span>Configurations and code patterns in this guide have been benchmarked on physical hardware.</span>
             </div>
@@ -284,11 +284,11 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           {/* Related Guides */}
           {displayRelated.length > 0 && (
-            <section className="mt-16 pt-10 border-t border-border-subtle">
-              <span className="font-mono text-xs tracking-[0.04em] text-accent-primary block mb-2">
-                Continue Reading
+            <section className="mt-14 pt-10 border-t-[1.5px] border-border-subtle">
+              <span className="font-hand text-2xl text-accent-primary block mb-1">
+                continue reading
               </span>
-              <h2 className="font-heading text-2xl font-medium text-foreground tracking-tight mb-6">
+              <h2 className="font-pixel-display text-2xl sm:text-3xl font-bold uppercase text-foreground tracking-tight mb-6">
                 Related Deep Dives
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -296,22 +296,22 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <Link
                     key={rel.slug}
                     href={`/blog/${rel.slug}`}
-                    className="group p-6 rounded-2xl bg-surface border border-border-subtle hover:border-accent-primary/60 transition-colors flex flex-col justify-between"
+                    className="group p-6 rounded-2xl bg-surface border-[1.5px] border-foreground hover:-translate-y-0.5 transition-transform flex flex-col justify-between sticker-shadow"
                   >
                     <div>
-                      <div className="flex items-center gap-2 font-mono text-[11px] text-text-muted mb-3">
+                      <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-text-muted mb-2.5">
                         <span>{rel.date}</span>
                         <span aria-hidden="true">·</span>
                         <span>{rel.readTime}</span>
                       </div>
-                      <h3 className="font-heading text-lg font-medium text-foreground group-hover:text-accent-primary transition-colors leading-snug mb-2">
+                      <h3 className="font-sans text-lg font-extrabold text-foreground group-hover:text-accent-primary transition-colors leading-snug mb-2">
                         {rel.title}
                       </h3>
                       <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
                         {rel.excerpt}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1.5 font-mono text-xs text-accent-primary mt-5">
+                    <div className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-accent-primary mt-5">
                       <span>Read Guide</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </div>

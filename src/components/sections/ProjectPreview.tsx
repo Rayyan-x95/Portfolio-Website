@@ -4,11 +4,11 @@ export function ProjectPreview({ type }: { type: ProjectPreviewType }) {
   switch (type) {
     case "titan":
       return (
-        <div className="w-full h-full bg-inset p-5 flex flex-col justify-between font-mono text-xs select-none">
-          <div className="flex items-center justify-between border-b border-border-subtle pb-3">
-            <span className="text-foreground font-semibold">TITAN // SYNC_ENGINE</span>
-            <span className="inline-flex items-center gap-1.5 text-accent-primary">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-primary" />
+        <div className="w-full h-full bg-[#13161C] p-5 flex flex-col justify-between font-mono text-xs select-none text-white">
+          <div className="flex items-center justify-between border-b border-white/15 pb-3">
+            <span className="font-bold tracking-tight">TITAN // SYNC_ENGINE</span>
+            <span className="inline-flex items-center gap-1.5 text-[#A8E5BE]">
+              <span className="w-2 h-2 rounded-full bg-[#A8E5BE]" />
               INDEXEDDB OK
             </span>
           </div>
@@ -18,15 +18,18 @@ export function ProjectPreview({ type }: { type: ProjectPreviewType }) {
               { k: "QUEUE", v: "0 PENDING" },
               { k: "LATENCY", v: "18ms" },
             ].map((m) => (
-              <div key={m.k} className="p-2.5 rounded-lg bg-surface border border-border-subtle">
-                <span className="block text-[10px] text-text-muted mb-1">{m.k}</span>
-                <span className="text-foreground font-semibold">{m.v}</span>
+              <div
+                key={m.k}
+                className="p-2.5 rounded-xl bg-white/8 border border-white/15"
+              >
+                <span className="block text-[10px] text-white/60 mb-1">{m.k}</span>
+                <span className="text-white font-bold">{m.v}</span>
               </div>
             ))}
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-text-muted">
-            <span className="h-1.5 flex-1 rounded-full bg-surface overflow-hidden">
-              <span className="block h-full w-4/5 bg-accent-primary" />
+          <div className="flex items-center gap-2 text-[11px] text-white/70">
+            <span className="h-2 flex-1 rounded-full bg-white/15 overflow-hidden">
+              <span className="block h-full w-4/5 bg-[#F5CE55] rounded-full" />
             </span>
             <span>SW_ACTIVE</span>
           </div>
@@ -35,29 +38,33 @@ export function ProjectPreview({ type }: { type: ProjectPreviewType }) {
 
     case "educard":
       return (
-        <div className="w-full h-full bg-inset p-5 flex items-center justify-center select-none">
-          <div className="w-full max-w-[300px] rounded-xl bg-surface border border-border-strong p-4 shadow-lg">
+        <div className="w-full h-full bg-[#FBF9F4] p-5 flex items-center justify-center select-none">
+          <div className="w-full max-w-[300px] rounded-2xl bg-white border-[1.5px] border-[#17191E] p-4 shadow-[4px_4px_0_rgba(23,25,30,0.14)]">
             <div className="flex items-center justify-between mb-4">
-              <span className="font-heading text-sm font-medium tracking-tight text-foreground">
-                EDUCARD<span className="text-accent-primary">.ID</span>
+              <span className="font-pixel-display text-base font-bold tracking-tight text-[#17191E]">
+                EDUCARD<span className="text-[#2F5BE7]">.ID</span>
               </span>
-              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-accent-primary/15 text-accent-primary">
+              <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#A8E5BE] border border-[#17191E] text-[#17191E]">
                 VERIFIED
               </span>
             </div>
-            <div className="flex items-center justify-between gap-4 border-t border-border-subtle pt-3">
+            <div className="flex items-center justify-between gap-4 border-t border-[#17191E]/15 pt-3">
               <div className="space-y-1 font-mono text-[11px]">
-                <span className="block text-foreground font-semibold">UID: EC-2025-095</span>
-                <span className="block text-text-muted">TOKEN: SHA-256 SIGNED</span>
+                <span className="block text-[#17191E] font-bold">UID: EC-2025-095</span>
+                <span className="block text-[#565C69]">SHA-256 SIGNED</span>
               </div>
               <div
                 aria-hidden="true"
-                className="w-10 h-10 rounded-md border border-border-strong bg-inset grid grid-cols-3 gap-0.5 p-1"
+                className="w-10 h-10 rounded-lg border-[1.5px] border-[#17191E] bg-[#FBF9F4] grid grid-cols-3 gap-0.5 p-1"
               >
                 {Array.from({ length: 9 }).map((_, i) => (
                   <span
                     key={i}
-                    className={i % 2 === 0 ? "bg-foreground rounded-[1px]" : "bg-accent-primary/50 rounded-[1px]"}
+                    className={
+                      i % 2 === 0
+                        ? "bg-[#17191E] rounded-[1px]"
+                        : "bg-[#2F5BE7] rounded-[1px]"
+                    }
                   />
                 ))}
               </div>
@@ -68,127 +75,137 @@ export function ProjectPreview({ type }: { type: ProjectPreviewType }) {
 
     case "ninety5":
       return (
-        <div className="w-full h-full bg-inset p-5 flex flex-col justify-between select-none">
-          <div className="flex items-center justify-between font-mono text-[11px] text-text-muted">
+        <div className="w-full h-full bg-[#FBF9F4] p-5 flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between font-mono text-[11px] font-semibold text-[#565C69]">
             <span>NINETY5 // SPECIMEN</span>
             <span>CHENNAI, IN</span>
           </div>
           <div className="my-auto py-3">
-            <div className="font-heading text-3xl sm:text-4xl font-medium tracking-tight text-foreground leading-none">
-              NINETY5<span className="text-accent-primary">.</span>
+            <div className="font-pixel-display text-4xl sm:text-5xl font-bold tracking-tight text-[#17191E] leading-none">
+              NINETY5<span className="text-[#2F5BE7]">.</span>
             </div>
             <div className="mt-3 grid grid-cols-6 gap-1.5">
-              <span className="col-span-3 h-2 rounded-sm bg-foreground/85" />
-              <span className="col-span-2 h-2 rounded-sm bg-accent-primary" />
-              <span className="col-span-1 h-2 rounded-sm bg-accent-secondary" />
+              <span className="col-span-3 h-3 rounded-full bg-[#17191E]" />
+              <span className="col-span-2 h-3 rounded-full bg-[#2F5BE7]" />
+              <span className="col-span-1 h-3 rounded-full bg-[#F5CE55] border border-[#17191E]" />
             </div>
           </div>
-          <div className="flex justify-between font-mono text-[11px] text-text-muted border-t border-border-subtle pt-2.5">
+          <div className="flex justify-between font-mono text-[11px] font-semibold text-[#565C69] border-t border-[#17191E]/15 pt-2.5">
             <span>SYSTEMS + INTERFACE</span>
-            <span className="text-foreground">V4.0</span>
+            <span className="text-[#17191E] font-bold">V4.0</span>
           </div>
         </div>
       );
 
     case "habitate":
       return (
-        <div className="w-full h-full bg-inset p-5 flex flex-col justify-between font-mono text-xs select-none">
+        <div className="w-full h-full bg-[#13161C] p-5 flex flex-col justify-between font-mono text-xs select-none text-white">
           <div className="flex items-center justify-between">
-            <span className="text-foreground font-semibold">HABITATE // COMPOSE</span>
-            <span className="text-accent-secondary">21D STREAK</span>
+            <span className="font-bold">HABITATE // COMPOSE</span>
+            <span className="px-2 py-0.5 rounded-full bg-[#F5CE55] text-[#17191E] text-[10px] font-bold">
+              21D STREAK
+            </span>
           </div>
           <div className="grid grid-cols-7 gap-1.5 my-auto py-3">
             {["M", "T", "W", "T", "F", "S", "S"].map((day, idx) => (
               <div key={idx} className="flex flex-col items-center gap-1.5">
-                <span className="text-[10px] text-text-muted">{day}</span>
+                <span className="text-[10px] text-white/60">{day}</span>
                 <span
-                  className={`w-full aspect-square rounded-md border ${
+                  className={`w-full aspect-square rounded-lg border ${
                     idx < 6
-                      ? "bg-accent-primary/20 border-accent-primary/50"
-                      : "bg-surface border-border-subtle"
+                      ? "bg-[#A8E5BE] border-[#A8E5BE]"
+                      : "bg-white/10 border-white/25"
                   }`}
                 />
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between text-[11px] text-text-muted border-t border-border-subtle pt-2.5">
+          <div className="flex items-center justify-between text-[11px] text-white/65 border-t border-white/15 pt-2.5">
             <span>ROOM DB LOCAL</span>
-            <span className="text-foreground">MATERIAL 3</span>
+            <span className="text-white font-semibold">MATERIAL 3</span>
           </div>
         </div>
       );
 
     case "career":
       return (
-        <div className="w-full h-full bg-inset p-5 flex flex-col justify-between font-mono text-xs select-none">
-          <span className="text-text-muted">PIPELINE // SKILL_GRAPH</span>
+        <div className="w-full h-full bg-[#F4EFE2] p-5 flex flex-col justify-between font-mono text-xs select-none">
+          <span className="text-[#565C69] font-semibold">PIPELINE // SKILL_GRAPH</span>
           <div className="flex items-center justify-between gap-2 my-auto py-3">
-            {["RESUME", "ZOD AST", "ROADMAP"].map((node, i) => (
-              <div key={node} className="flex items-center gap-2 flex-1">
-                <div className="w-full py-2.5 px-2 rounded-lg bg-surface border border-border-strong text-center text-[11px] text-foreground">
-                  {node}
+            {[
+              { label: "RESUME", bg: "bg-[#FFFFFF]" },
+              { label: "ZOD AST", bg: "bg-[#F5CE55]" },
+              { label: "ROADMAP", bg: "bg-[#A8E5BE]" },
+            ].map((node, i) => (
+              <div key={node.label} className="flex items-center gap-2 flex-1">
+                <div
+                  className={`w-full py-2.5 px-2 rounded-xl ${node.bg} border-[1.5px] border-[#17191E] text-center text-[11px] font-bold text-[#17191E]`}
+                >
+                  {node.label}
                 </div>
-                {i < 2 && <span className="text-accent-primary">→</span>}
+                {i < 2 && <span className="text-[#17191E] font-bold">→</span>}
               </div>
             ))}
           </div>
-          <span className="text-[11px] text-accent-primary">STRUCTURED JSON OUTPUT</span>
+          <span className="text-[11px] font-bold text-[#2F5BE7]">
+            STRUCTURED JSON OUTPUT
+          </span>
         </div>
       );
 
     case "lut":
       return (
-        <div className="w-full h-full bg-inset p-5 flex flex-col justify-between font-mono text-xs select-none">
+        <div className="w-full h-full bg-[#1C1F26] p-5 flex flex-col justify-between font-mono text-xs select-none text-white">
           <div className="flex items-center justify-between">
-            <span className="text-foreground font-semibold">3D LUT // SHADER</span>
-            <span className="text-accent-primary">60 FPS GLSL</span>
+            <span className="font-bold">3D LUT // SHADER</span>
+            <span className="text-[#A8E5BE] font-semibold">60 FPS GLSL</span>
           </div>
           <div className="my-auto py-2">
-            <div className="h-14 rounded-lg border border-border-strong overflow-hidden grid grid-cols-2">
-              <div className="bg-gradient-to-br from-zinc-700 to-zinc-900 flex items-end p-2 text-[10px] text-text-secondary">
+            <div className="h-16 rounded-xl border-[1.5px] border-white/30 overflow-hidden grid grid-cols-2">
+              <div className="bg-gradient-to-br from-stone-400 to-stone-600 flex items-end p-2 text-[10px] font-bold text-white">
                 LOG-C
               </div>
-              <div className="bg-gradient-to-br from-[#0d2838] via-[#133548] to-[#2c1f0e] border-l border-accent-primary flex items-end justify-end p-2 text-[10px] text-accent-primary">
+              <div className="bg-gradient-to-br from-[#3C7AE8] via-[#6CA66C] to-[#F5CE55] border-l-2 border-white flex items-end justify-end p-2 text-[10px] font-bold text-[#17191E]">
                 REC.709
               </div>
             </div>
           </div>
-          <span className="text-[11px] text-text-muted">CUBE 33x33x33 INTERPOLATION</span>
+          <span className="text-[11px] text-white/65">CUBE 33×33×33 INTERPOLATION</span>
         </div>
       );
 
     case "f1":
       return (
-        <div className="w-full h-full bg-inset p-5 flex flex-col justify-between font-mono text-xs select-none">
+        <div className="w-full h-full bg-[#13161C] p-5 flex flex-col justify-between font-mono text-xs select-none text-white">
           <div className="flex items-center justify-between">
-            <span className="text-foreground font-semibold">TELEMETRY // S2</span>
-            <span className="text-accent-secondary">-0.184s</span>
+            <span className="font-bold">TELEMETRY // S2</span>
+            <span className="text-[#F5CE55] font-bold">-0.184s</span>
           </div>
           <svg viewBox="0 0 260 72" className="w-full h-16 my-auto" aria-hidden="true">
             <polyline
               fill="none"
-              stroke="rgba(244,244,245,0.22)"
-              strokeWidth="1.5"
+              stroke="rgba(255,255,255,0.28)"
+              strokeWidth="2"
               points="0,55 40,22 85,20 115,60 155,16 205,18 235,44 260,15"
             />
             <polyline
               fill="none"
-              stroke="#3ABEF9"
-              strokeWidth="2"
+              stroke="#F5CE55"
+              strokeWidth="2.5"
               points="0,52 40,18 85,17 115,54 155,12 205,14 235,38 260,10"
             />
           </svg>
-          <div className="flex justify-between text-[11px] text-text-muted">
+          <div className="flex justify-between text-[11px] text-white/65">
             <span>THROTTLE / BRAKE</span>
-            <span className="text-foreground">321 KM/H</span>
+            <span className="text-white font-bold">321 KM/H</span>
           </div>
         </div>
       );
 
     case "taskzen":
       return (
-        <div className="w-full h-full bg-inset p-5 flex flex-col justify-between font-mono text-xs select-none">
-          <span className="text-text-muted">TASKZEN // 120HZ QUEUE</span>
+        <div className="w-full h-full bg-[#FBF9F4] p-5 flex flex-col justify-between font-mono text-xs select-none">
+          <span className="text-[#565C69] font-semibold">TASKZEN // 120HZ QUEUE</span>
           <div className="space-y-2 my-auto py-2">
             {[
               { label: "Profile EAS boost window", done: true },
@@ -196,36 +213,36 @@ export function ProjectPreview({ type }: { type: ProjectPreviewType }) {
             ].map((row) => (
               <div
                 key={row.label}
-                className="flex items-center justify-between px-3 py-2 rounded-lg bg-surface border border-border-subtle"
+                className="flex items-center justify-between px-3 py-2 rounded-xl bg-white border-[1.5px] border-[#17191E]"
               >
-                <span className={row.done ? "line-through text-text-muted" : "text-foreground"}>
+                <span className={row.done ? "line-through text-[#565C69]" : "text-[#17191E] font-semibold"}>
                   {row.label}
                 </span>
                 <span
-                  className={`w-2 h-2 rounded-full ${
-                    row.done ? "bg-accent-primary" : "bg-accent-secondary"
+                  className={`w-2.5 h-2.5 rounded-full border border-[#17191E] ${
+                    row.done ? "bg-[#A8E5BE]" : "bg-[#F5CE55]"
                   }`}
                 />
               </div>
             ))}
           </div>
-          <span className="text-[11px] text-text-muted">BUDGET: 8.3MS/FRAME</span>
+          <span className="text-[11px] text-[#565C69] font-semibold">BUDGET: 8.3MS/FRAME</span>
         </div>
       );
 
     case "resume":
       return (
-        <div className="w-full h-full bg-inset p-5 flex items-center justify-center select-none">
+        <div className="w-full h-full bg-[#D9CCFF]/45 p-5 flex items-center justify-center select-none">
           <div className="w-full grid grid-cols-2 gap-3 font-mono text-[10px]">
-            <div className="p-3 rounded-lg bg-surface border border-border-subtle space-y-1.5 text-text-muted">
-              <span className="text-accent-primary block"># RAYYAN.MD</span>
-              <span className="block">## EXPERIENCE</span>
-              <span className="block">- Ninety5 Studio</span>
+            <div className="p-3 rounded-xl bg-[#1C1F26] text-white border-[1.5px] border-[#17191E] space-y-1.5">
+              <span className="text-[#F5CE55] font-bold block"># RAYYAN.MD</span>
+              <span className="block text-white/75">## EXPERIENCE</span>
+              <span className="block text-white/75">- Ninety5 Studio</span>
             </div>
-            <div className="p-3 rounded-lg bg-foreground text-[#09090B] space-y-1.5">
-              <span className="font-medium block">RAYYAN M</span>
-              <span className="block opacity-75">AOSP / NEXT.JS</span>
-              <span className="block opacity-75">ATS PARSE: 100%</span>
+            <div className="p-3 rounded-xl bg-white text-[#17191E] border-[1.5px] border-[#17191E] space-y-1.5 shadow-[3px_3px_0_rgba(23,25,30,0.14)]">
+              <span className="font-bold block">RAYYAN M</span>
+              <span className="block text-[#565C69]">AOSP / NEXT.JS</span>
+              <span className="block text-[#2F5BE7] font-bold">ATS: 100%</span>
             </div>
           </div>
         </div>
@@ -233,33 +250,36 @@ export function ProjectPreview({ type }: { type: ProjectPreviewType }) {
 
     case "spatial":
       return (
-        <div className="w-full h-full bg-inset p-5 flex flex-col justify-between font-mono text-xs select-none">
-          <span className="text-text-muted">SCENE // GLTF_WIREFRAME</span>
+        <div className="w-full h-full bg-[#C8E2FF]/65 p-5 flex flex-col justify-between font-mono text-xs select-none">
+          <span className="text-[#17191E] font-bold">SCENE // GLTF_WIREFRAME</span>
           <div className="my-auto flex items-center justify-center">
             <svg viewBox="0 0 120 72" className="w-32 h-16" aria-hidden="true">
               <polygon
                 points="60,6 106,26 106,52 60,68 14,52 14,26"
-                fill="none"
-                stroke="#3ABEF9"
-                strokeWidth="1.5"
+                fill="#FFFFFF"
+                fillOpacity="0.65"
+                stroke="#17191E"
+                strokeWidth="2"
               />
               <polyline
                 points="14,26 60,44 106,26"
                 fill="none"
-                stroke="rgba(244,244,245,0.45)"
-                strokeWidth="1.2"
+                stroke="#2F5BE7"
+                strokeWidth="1.8"
               />
               <line
                 x1="60"
                 y1="44"
                 x2="60"
                 y2="68"
-                stroke="rgba(244,244,245,0.45)"
-                strokeWidth="1.2"
+                stroke="#2F5BE7"
+                strokeWidth="1.8"
               />
             </svg>
           </div>
-          <span className="text-[11px] text-text-muted">THREE.JS + DRACO MESH</span>
+          <span className="text-[11px] font-semibold text-[#17191E]">
+            THREE.JS + DRACO MESH
+          </span>
         </div>
       );
   }

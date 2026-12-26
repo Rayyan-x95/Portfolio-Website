@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { ReactLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
 
@@ -39,24 +40,26 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   if (reduceMotion) {
-    return <>{children}</>;
+    return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
   }
 
   return (
-    <ReactLenis
-      ref={lenisRef}
-      root
-      autoRaf={false}
-      options={{
-        lerp: 0.14,
-        duration: 0.85,
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1.5,
-        infinite: false,
-      }}
-    >
-      {children}
-    </ReactLenis>
+    <MotionConfig reducedMotion="user">
+      <ReactLenis
+        ref={lenisRef}
+        root
+        autoRaf={false}
+        options={{
+          lerp: 0.14,
+          duration: 0.85,
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          touchMultiplier: 1.5,
+          infinite: false,
+        }}
+      >
+        {children}
+      </ReactLenis>
+    </MotionConfig>
   );
 }

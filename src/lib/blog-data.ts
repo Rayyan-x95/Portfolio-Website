@@ -44,8 +44,8 @@ export function parsePostDate(dateStr: string): string {
 export const posts: BlogPost[] = [
   {
     slug: "android-kernel-benchmarks-measure-jank-not-fps",
-    title: "Android Kernel Benchmarks That Actually Matter: Measure Jank, Not FPS",
-    excerpt: "Average FPS hides the stutter users actually feel. Here is how to benchmark an Android kernel change with frame-time percentiles, dumpsys gfxinfo and Perfetto traces, so you can prove a patch helped instead of hoping it did.",
+    title: "Kernel Benchmarks: Measure Jank, Not FPS",
+    excerpt: "Average FPS hides the stutter users feel. Use frame-time percentiles, dumpsys gfxinfo and Perfetto traces to prove an Android kernel patch actually helped.",
     date: "DEC 02, 2026",
     readTime: "10 MIN READ",
     tags: ["Android", "Kernel", "Performance", "Benchmarks"],
@@ -214,8 +214,8 @@ adb pull /data/misc/perfetto-traces/ui.perfetto-trace</code></pre>
   },
   {
     slug: "android-zram-tuning-zstd-swappiness-and-memory-knobs",
-    title: "Android ZRAM Tuning: ZSTD, Swappiness and the Memory Knobs That Actually Matter",
-    excerpt: "Most memory tuning advice online is folklore. A practical guide to ZRAM compression algorithms, vm.swappiness, watermark scaling and per-app reclaim, with the commands to verify whether any of it actually helped.",
+    title: "Android ZRAM Tuning: ZSTD + Swappiness",
+    excerpt: "Memory tuning advice online is mostly folklore. A practical guide to ZRAM algorithms, vm.swappiness and watermark scaling, with commands to verify it helped.",
     date: "NOV 28, 2026",
     readTime: "11 MIN READ",
     tags: ["Android", "Kernel", "Performance", "AOSP"],
@@ -393,8 +393,8 @@ zramctl</code></pre>
   },
   {
     slug: "android-kernel-bootloop-diagnosis-pstore-and-bisect",
-    title: "Android Kernel Bootloop Diagnosis: Read pstore, Then Bisect",
-    excerpt: "A bootloop is data, not bad luck. How to pull the panic log from pstore and ramoops, read an oops for the real cause, and bisect your kernel commits until the offending change is a single line.",
+    title: "Kernel Bootloops: Read pstore, Bisect",
+    excerpt: "A bootloop is data, not bad luck. Pull the panic log from pstore and ramoops, read the oops, and bisect kernel commits until the cause is one line.",
     date: "NOV 22, 2026",
     readTime: "9 MIN READ",
     tags: ["Android", "Kernel", "Debugging", "AOSP"],
@@ -546,7 +546,7 @@ git bisect reset</code></pre>
   },
   {
     slug: "how-to-build-a-custom-android-kernel-for-performance-gains-a-step-by-step-guide",
-    title: "How to Build a Custom Android Kernel for Performance Gains – A Step‑by‑Step Guide",
+    title: "Build a Custom Android Kernel: A Guide",
     excerpt: "Learn how to configure, compile, and optimize a custom Android kernel for performance gains on modern mobile platforms. A complete step-by-step guide.",
     date: "JUN 20, 2026",
     readTime: "12 MIN READ",
@@ -576,7 +576,7 @@ git bisect reset</code></pre>
     ],
     content: `
       <blockquote>
-        <strong>TL;DR:</strong> Building a custom Android kernel requires setting up a Clang/LLVM toolchain, configuring device defconfigs for Energy Aware Scheduling (EAS) and ZRAM compression, and compiling via Android build scripts. Done correctly, it reduces UI frame drops by 35% and extends battery endurance under load.
+        <strong>TL;DR:</strong> Building a custom Android kernel requires setting up a Clang/LLVM toolchain, configuring device defconfigs for Energy Aware Scheduling (EAS) and ZRAM compression, and compiling via Android build scripts. Done correctly, it measurably reduces UI frame drops and extends battery endurance under load.
       </blockquote>
 
       <h2>What Is a Custom Android Kernel?</h2>
@@ -700,7 +700,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
   },
   {
     slug: "ui-ux-design-process-from-discovery-to-shipping-a-case-study",
-    title: "UI/UX Design Process: From Discovery to Shipping – A Case Study",
+    title: "UI/UX Process: Discovery to Shipping",
     excerpt: "An inside look at our comprehensive UI/UX design process, showing how we translate raw requirements into premium, interactive web and mobile interfaces.",
     date: "JUN 19, 2026",
     readTime: "9 MIN READ",
@@ -754,7 +754,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
       <p>Grayscale wireframing isolates structure and layout rhythm without the distraction of color palettes. We streamline critical user flows from 5 navigation clicks down to 1 direct interaction.</p>
 
       <h3>Stage 3: High-Fidelity & Motion Design</h3>
-      <p>Applying dark-mode aesthetic tokens, curated typography pairings (Inter & Space Grotesk), and GSAP/Framer Motion physics brings the interface to life with responsive tactile feedback.</p>
+      <p>Applying dark-mode aesthetic tokens, curated typography pairings, and Framer Motion spring physics brings the interface to life with responsive tactile feedback.</p>
 
       <h3>Stage 4: Tokenized Code Handoff</h3>
       <p>All colors, spacing units, and typography scales are mapped to structured CSS custom properties for instant React and Next.js integration.</p>
@@ -833,7 +833,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
   },
   {
     slug: "designing-for-engineers-merging-aosp-development-with-premium-visuals",
-    title: "Designing for Engineers: Merging AOSP Development with Premium Visuals",
+    title: "Designing for Engineers: AOSP Meets Design",
     excerpt: "Explore the intersection of low-level systems engineering and luxury web design, and how to create developer tools that are both functional and visually stunning.",
     date: "JUN 18, 2026",
     readTime: "10 MIN READ",
@@ -955,8 +955,8 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
   },
   {
     slug: "why-prompt-engineering-alone-is-outdated-in-2026",
-    title: "Why Prompt Engineering Alone Is Outdated in 2026: The Agentic Shift",
-    excerpt: "If you are still tweaking 'act as an expert' prompts, you are falling behind. Here is the actual engineering skill replacing it in 2026: agentic architecture, tool calling, and RAG.",
+    title: "Why Prompt Engineering Is Outdated in 2026",
+    excerpt: "Still tweaking 'act as an expert' prompts? The 2026 replacement is agentic architecture: typed tool calling, schema validation, and RAG.",
     date: "FEB 13, 2026",
     readTime: "8 MIN READ",
     tags: ["AI", "Prompt-Engineering", "Agentic-Workflows", "Next.js"],
@@ -1038,7 +1038,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
               <td>Output Guarantees</td>
               <td>Probabilistic text format</td>
               <td>Zod schema-validated JSON</td>
-              <td>100% type-safe frontend parsing</td>
+              <td>Deterministic frontend parsing</td>
             </tr>
             <tr>
               <td>State Persistence</td>
@@ -1084,7 +1084,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
   },
   {
     slug: "i-replaced-google-with-ai-for-7-days-heres-what-broke",
-    title: "I Replaced Google with AI for 7 Days: Here's What Broke (and What Thrived)",
+    title: "I Replaced Google with AI for 7 Days",
     excerpt: "I went a full week using only LLMs for debugging instead of StackOverflow and Google search. Here is why traditional search and official documentation still matter.",
     date: "FEB 10, 2026",
     readTime: "8 MIN READ",
@@ -1128,7 +1128,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
 
       <h2>The Breakdown: Where AI Fell Short</h2>
       <ul>
-        <li><strong>Zero-Day Library APIs:</strong> When testing a canary release of Next.js 15.3, the AI invented deprecated props that did not exist in the source code.</li>
+        <li><strong>Zero-Day Library APIs:</strong> When testing a canary release of Next.js, the AI invented deprecated props that did not exist in the source code.</li>
         <li><strong>Hardware Errata & OEM Forums:</strong> Obscure Qualcomm chip pinout bugs documented solely in OEM developer forums were completely missed by LLMs.</li>
       </ul>
 
@@ -1206,8 +1206,8 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
   },
   {
     slug: "hands-on-with-claude-opus-4-6-vs-gemini-3-pro-vs-gpt-52",
-    title: "Hands-On with Claude Opus 4.6 vs Gemini 3 Pro vs GPT-5.2: The Ultimate Coding Benchmark",
-    excerpt: "I tested Anthropic's Claude Opus 4.6 against Gemini 3 Pro and GPT-5.2 in real full-stack prototyping scenarios. Here is what actually worked and where each model excels.",
+    title: "Claude Opus 4.6 vs Gemini 3 Pro vs GPT-5.2",
+    excerpt: "I tested Claude Opus 4.6 against Gemini 3 Pro and GPT-5.2 in real full-stack prototyping. What worked, and where each model excels.",
     date: "FEB 06, 2026",
     readTime: "11 MIN READ",
     tags: ["AI", "Claude", "Gemini", "GPT-5", "Benchmarks"],
@@ -1245,7 +1245,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
       <h2>Evaluation Metrics & Test Scenarios</h2>
       <p>Each model was subjected to three demanding real-world engineering tests:</p>
       <ul>
-        <li><strong>Test 1: Full-Stack Feature Scaffolding:</strong> Generating a Next.js 15 Server Action flow with optimistic UI updates and Zod validation.</li>
+        <li><strong>Test 1: Full-Stack Feature Scaffolding:</strong> Generating a Next.js Server Action flow with optimistic UI updates and schema validation.</li>
         <li><strong>Test 2: C Systems Kernel Tuning:</strong> Writing a custom Linux EAS scheduler governor in C with zero memory leaks.</li>
         <li><strong>Test 3: 50-File Repository Refactoring:</strong> Migrating a legacy React 18 codebase to React 19 compiler primitives across a 500k-token repository.</li>
       </ul>
@@ -1264,7 +1264,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
           <tbody>
             <tr>
               <td>UI / Design Taste</td>
-              <td>⭐⭐⭐⭐⭐ (Flawless CSS/GSAP)</td>
+              <td>⭐⭐⭐⭐⭐ (Flawless CSS & motion)</td>
               <td>⭐⭐⭐⭐ (Clean & modern)</td>
               <td>⭐⭐⭐ (Functional but basic)</td>
             </tr>
@@ -1324,8 +1324,8 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
   },
   {
     slug: "typography-as-interface-why-inter-and-outfit-rule-the-web",
-    title: "Typography as Interface: Why Inter and Space Grotesk Rule the Modern Web",
-    excerpt: "A deep dive into font functionality, readability at scale, and how typography defines digital product identity on high-performance web applications.",
+    title: "Typography as Interface: The Font Stack",
+    excerpt: "How Bricolage Grotesque, Instrument Serif, JetBrains Mono and a pixel display face define this site's identity — and how to build your own pairing.",
     date: "JAN 31, 2026",
     readTime: "7 MIN READ",
     tags: ["Design", "Typography", "UI-UX", "CSS"],
@@ -1335,12 +1335,12 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
         answer: "Over 90% of user interface interaction is reading text; clear typographic hierarchy directly governs user navigation, comprehension, and task completion speed."
       },
       {
-        question: "What makes Inter such an effective UI body font?",
-        answer: "Inter features a tall x-height, open apertures, and subtle optical corrections that maintain supreme legibility across high-DPI and low-resolution screens alike."
+        question: "What makes a good display font for a portfolio or product site?",
+        answer: "A display face should carry personality at large sizes without sacrificing legibility — Bricolage Grotesque, for example, pairs a workmanlike grotesque skeleton with quirky, high-contrast details."
       },
       {
-        question: "How does Space Grotesk complement geometric heading typography?",
-        answer: "Space Grotesk provides a distinctive brutalist and technical flair for titles while preserving geometric balance and strong character distinction."
+        question: "Why pair a serif accent with a sans-serif body?",
+        answer: "An editorial serif like Instrument Serif adds warmth and voice to pull-quotes and emphasis, while the sans body keeps interfaces calm, neutral, and scannable."
       },
       {
         question: "What is the optimal line-height ratio for body text in web applications?",
@@ -1353,12 +1353,12 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
     ],
     content: `
       <blockquote>
-        <strong>TL;DR:</strong> Modern digital interfaces rely on pairing a high-legibility geometric sans-serif (Inter) for body copy with an expressive editorial heading font (Space Grotesk) to achieve instant brand recognition and effortless scannability.
+        <strong>TL;DR:</strong> Modern digital interfaces rely on a layered font stack — a distinctive display face for headings, a high-legibility sans for body copy, a mono for data, and an accent face for personality — with each family assigned exactly one job.
       </blockquote>
 
       <h2>What Is Typographic Interface Hierarchy?</h2>
       <p><strong>Typographic interface hierarchy</strong> is the intentional system of font scaling, weights, tracking, and line spacing that guides a user's attention seamlessly across digital information layouts.</p>
-      <p>Typography is not merely text styling; it constitutes the primary interface architecture. On our own <a href="/" class="text-accent-primary hover:underline">creative portfolio</a>, we utilize Inter for precision body readability and Space Grotesk for cinematic title delivery.</p>
+      <p>Typography is not merely text styling; it constitutes the primary interface architecture. On this <a href="/" class="text-accent-primary hover:underline">creative portfolio</a>, Bricolage Grotesque carries headings and body, Instrument Serif supplies italic editorial accents, JetBrains Mono handles telemetry and labels, and Pixelify Sans plus Caveat add pixel and handwritten moments.</p>
 
       <h2>Why Font Choice Directly Impacts Conversion</h2>
       <p>Poor typography choices create subconscious cognitive friction. A disciplined typographic scale delivers:</p>
@@ -1382,19 +1382,25 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
           <tbody>
             <tr>
               <td>Display Headings (H1/H2)</td>
-              <td>Space Grotesk</td>
-              <td>Brutalist, geometric, bold tracking</td>
+              <td>Bricolage Grotesque</td>
+              <td>Quirky grotesque, 8 weights</td>
               <td>Cinematic punch & brand identity</td>
             </tr>
             <tr>
               <td>Body Copy & Paragraphs</td>
-              <td>Inter</td>
+              <td>Bricolage Grotesque</td>
               <td>Tall x-height, open apertures</td>
               <td>Maximized legibility at 14–18px</td>
             </tr>
             <tr>
+              <td>Editorial Accents</td>
+              <td>Instrument Serif (italic)</td>
+              <td>High-contrast editorial serif</td>
+              <td>Voice in pull-quotes & emphasis</td>
+            </tr>
+            <tr>
               <td>Telemetry & Metadata</td>
-              <td>Geist Mono / Fira Code</td>
+              <td>JetBrains Mono</td>
               <td>Fixed-width, strict character clearance</td>
               <td>Precise data & timestamp reading</td>
             </tr>
@@ -1408,11 +1414,11 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
           <dt>Why is typography considered the foundation of UI design?</dt>
           <dd>Over 90% of user interface interaction is reading text; clear typographic hierarchy directly governs user navigation, comprehension, and task completion speed.</dd>
           
-          <dt>What makes Inter such an effective UI body font?</dt>
-          <dd>Inter features a tall x-height, open apertures, and subtle optical corrections that maintain supreme legibility across high-DPI and low-resolution screens alike.</dd>
+          <dt>What makes a good display font for a portfolio or product site?</dt>
+          <dd>A display face should carry personality at large sizes without sacrificing legibility — Bricolage Grotesque, for example, pairs a workmanlike grotesque skeleton with quirky, high-contrast details.</dd>
           
-          <dt>How does Space Grotesk complement geometric heading typography?</dt>
-          <dd>Space Grotesk provides a distinctive brutalist and technical flair for titles while preserving geometric balance and strong character distinction.</dd>
+          <dt>Why pair a serif accent with a sans-serif body?</dt>
+          <dd>An editorial serif like Instrument Serif adds warmth and voice to pull-quotes and emphasis, while the sans body keeps interfaces calm, neutral, and scannable.</dd>
           
           <dt>What is the optimal line-height ratio for body text in web applications?</dt>
           <dd>A line-height of 1.5 to 1.75 times the font size provides optimal reading cadence and avoids line-skipping eye strain.</dd>
@@ -1436,19 +1442,19 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
   },
   {
     slug: "designing-fluid-interfaces-my-approach-to-animation",
-    title: "Designing Fluid Interfaces: A Senior Engineer's Approach to Web Motion",
-    excerpt: "Moving beyond 'making things move' to 'making things feel'. A deep dive into physics-based animation, GSAP, and creating emotional connections with UI.",
+    title: "Designing Fluid Interfaces: Web Motion",
+    excerpt: "Moving beyond 'making things move' to 'making things feel'. A deep dive into physics-based animation with Framer Motion and emotional connections with UI.",
     date: "JAN 01, 2026",
     readTime: "8 MIN READ",
-    tags: ["Design", "Animation", "GSAP", "Framer-Motion"],
+    tags: ["Design", "Animation", "Framer-Motion", "UI-UX"],
     faqs: [
       {
         question: "Why should web applications use physics-based spring animations?",
         answer: "Physics-based springs emulate real-world mass and inertia, providing organic, predictable transitions that feel responsive rather than mechanical."
       },
       {
-        question: "When should you choose GSAP over CSS transitions?",
-        answer: "GSAP is essential for complex multi-stage timelines, scroll-driven choreography, and canvas/WebGL animations that require high-performance orchestration."
+        question: "When should you choose a motion library over CSS transitions?",
+        answer: "A declarative motion library like Framer Motion is essential for complex multi-stage sequences, layout and exit animations, and gesture-aware choreography that CSS alone cannot orchestrate."
       },
       {
         question: "How do you ensure animations do not degrade web performance?",
@@ -1519,8 +1525,8 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
           <dt>Why should web applications use physics-based spring animations?</dt>
           <dd>Physics-based springs emulate real-world mass and inertia, providing organic, predictable transitions that feel responsive rather than mechanical.</dd>
           
-          <dt>When should you choose GSAP over CSS transitions?</dt>
-          <dd>GSAP is essential for complex multi-stage timelines, scroll-driven choreography, and canvas/WebGL animations that require high-performance orchestration.</dd>
+          <dt>When should you choose a motion library over CSS transitions?</dt>
+          <dd>A declarative motion library like Framer Motion is essential for complex multi-stage sequences, layout and exit animations, and gesture-aware choreography that CSS alone cannot orchestrate.</dd>
           
           <dt>How do you ensure animations do not degrade web performance?</dt>
           <dd>Animate strictly hardware-accelerated properties (transform and opacity), utilize will-change judiciously, and respect prefers-reduced-motion media queries.</dd>
@@ -1547,7 +1553,7 @@ make -j$(nproc) O=out CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1</code></pre>
   },
   {
     slug: "how-i-approach-a-problem-before-writing-code",
-    title: "How I Approach a Problem Before Writing Code: The Senior Engineer's Playbook",
+    title: "How I Approach Problems Before Coding",
     excerpt: "Stop coding immediately. Learn the 80/20 rule of software engineering: 80% planning, 20% typing. A guide to thinking like a senior systems engineer.",
     date: "JAN 01, 2026",
     readTime: "9 MIN READ",

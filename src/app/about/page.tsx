@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { JsonLd } from "@/components/SEO/JsonLd";
 
 export const metadata: Metadata = {
-  title: "About Mohammed Rayyan M — Founder of Ninety5",
+  title: "About — Founder of Ninety5",
   description: "Mohammed Rayyan M — Founder of Ninety5, Creative Technologist, AOSP kernel developer & UI/UX designer in Chennai. Background, philosophy, and approach.",
   openGraph: {
     title: "About Mohammed Rayyan M | Founder of Ninety5 · Creative Technologist & Designer",
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     type: "profile",
     images: [
       {
-        url: "https://rayyan.ninety5.in/profile.webp",
-        width: 1200,
-        height: 1600,
+        url: "https://rayyan.ninety5.in/og-image.png",
+        width: 1024,
+        height: 682,
         alt: "Mohammed Rayyan M — Founder of Ninety5, Creative Technologist & Designer",
       }
     ]
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: "About Mohammed Rayyan M | Founder of Ninety5",
     description: "AOSP systems architect, UI/UX designer, and Founder of Ninety5 (ninety5.in). Bridging raw performance with cinematic design.",
     creator: "@rayyan_x95",
-    images: ["https://rayyan.ninety5.in/profile.webp"],
+    images: ["https://rayyan.ninety5.in/og-image.png"],
   },
   alternates: {
     canonical: "https://rayyan.ninety5.in/about",
@@ -66,12 +66,12 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col w-full pb-12">
+    <main className="flex min-h-screen flex-col w-full bg-notebook">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={aboutSchema} />
       <PageHeader
         eyebrow="About"
-        title="About Me"
+        title="About"
         description="Background, engineering principles, and the path uniting low-level Android systems with tactile UI design."
       />
       <About />

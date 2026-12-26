@@ -5,10 +5,10 @@ import { JsonLd } from "@/components/SEO/JsonLd";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Ninety5 Studio's privacy policy and data handling protocols.",
+  description: "How Ninety5 Studio collects, uses, and protects the information you share — contact forms, cookies, third-party services, and your data rights under Indian law.",
   openGraph: {
     title: "Privacy Policy | Ninety5 Studio",
-    description: "Ninety5 Studio's privacy policy and data handling protocols.",
+    description: "How Ninety5 Studio collects, uses, and protects the information you share — contact forms, cookies, third-party services, and your data rights.",
     url: "https://rayyan.ninety5.in/privacy",
     type: "website",
     images: [
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Privacy Policy | Ninety5 Studio",
-    description: "Ninety5 Studio's privacy policy and data handling protocols.",
+    description: "How Ninety5 Studio collects, uses, and protects the information you share — contact forms, cookies, third-party services, and your data rights.",
     creator: "@rayyan_x95",
     images: ["https://rayyan.ninety5.in/og-image.png"],
   },
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
   ];
 
   return (
-    <main className="flex min-h-screen flex-col w-full pb-16">
+    <main className="flex min-h-screen flex-col w-full bg-notebook">
       <JsonLd data={breadcrumbSchema} />
       <PageHeader
         eyebrow="Privacy"
@@ -88,31 +88,33 @@ export default function PrivacyPage() {
         description="How Ninety5 Studio collects, processes, and safeguards information you share."
       />
 
-      <div className="mx-auto max-w-3xl w-full px-4 sm:px-6 pt-12">
-        <div className="divide-y divide-border-subtle border-y border-border-subtle">
-          {sections.map((section, index) => (
-            <FadeUp key={section.title} delay={index * 0.05}>
-              <article className="py-8">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="font-mono text-xs text-accent-primary">
-                    {section.index}
-                  </span>
-                  <h2 className="font-heading text-xl font-medium text-foreground">
-                    {section.title}
-                  </h2>
-                </div>
-                <p className="text-base text-text-secondary leading-relaxed max-w-[62ch]">
-                  {section.content}
-                </p>
-              </article>
-            </FadeUp>
-          ))}
-        </div>
+      <section className="py-12 md:py-16">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl divide-y-[1.5px] divide-border-subtle border-y-[1.5px] border-border-subtle">
+            {sections.map((section, index) => (
+              <FadeUp key={section.title} delay={index * 0.05}>
+                <article className="py-7">
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <span className="font-mono text-xs font-bold text-accent-primary">
+                      {section.index}
+                    </span>
+                    <h2 className="font-sans text-xl font-extrabold text-foreground">
+                      {section.title}
+                    </h2>
+                  </div>
+                  <p className="text-base text-text-secondary leading-relaxed max-w-[62ch]">
+                    {section.content}
+                  </p>
+                </article>
+              </FadeUp>
+            ))}
+          </div>
 
-        <p className="mt-8 font-mono text-xs text-text-muted tracking-[0.04em]">
-          Last Updated: May 2026 // Ninety5 Studio
-        </p>
-      </div>
+          <p className="mt-8 font-mono text-xs font-semibold text-text-muted tracking-[0.04em]">
+            Last Updated: December 2026 // Ninety5 Studio
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

@@ -11,10 +11,10 @@ interface TerminalLine {
 const commandResponses: Record<string, string> = {
   whoami: "Mohammed Rayyan M — Founder of Ninety5 Studio (Chennai, IN)",
   skills:
-    "AOSP Kernel Tuning · Clang/LLVM · Next.js 15 · React 19 · TypeScript · Kotlin & Jetpack Compose",
+    "AOSP Kernel Tuning · Clang/LLVM · Next.js · React 19 · TypeScript · Kotlin & Jetpack Compose",
   stack:
     "Hardware: ASUS TUF F15 + Nothing Phone 3a | Software: VS Code, Linear, Figma, Perfetto",
-  status: "Open for Q4 2026 engineering & design engagements · SLA < 24h",
+  status: "Open for select engineering & design engagements · replies within 24h",
   contact: "Email: rayyan@ninety5.in · Phone: +91 63696 12671",
   help: "Available commands: whoami, skills, stack, status, contact, clear",
 };
@@ -58,17 +58,17 @@ export function TerminalSection() {
   };
 
   return (
-    <section className="pt-12 pb-6">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+    <section className="pt-10 pb-2">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <FadeUp>
-          <div className="max-w-3xl rounded-2xl border border-border-strong bg-surface overflow-hidden font-mono text-sm">
-            {/* Terminal Titlebar */}
-            <div className="bg-inset border-b border-border-subtle px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="max-w-3xl rounded-2xl border-2 border-foreground bg-[#1C1F26] overflow-hidden font-mono text-sm shadow-[6px_6px_0_rgba(23,25,30,0.18)]">
+            {/* Retro OS Terminal Titlebar */}
+            <div className="bg-surface border-b-2 border-foreground px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-accent-secondary/70" aria-hidden="true" />
-                <span className="w-2.5 h-2.5 rounded-full bg-text-muted/50" aria-hidden="true" />
-                <span className="w-2.5 h-2.5 rounded-full bg-accent-primary/80" aria-hidden="true" />
-                <span className="ml-2 text-text-secondary text-xs">
+                <span className="w-3 h-3 rounded-full bg-sticker-blush border border-foreground" aria-hidden="true" />
+                <span className="w-3 h-3 rounded-full bg-mat-yellow border border-foreground" aria-hidden="true" />
+                <span className="w-3 h-3 rounded-full bg-sticker-mint border border-foreground" aria-hidden="true" />
+                <span className="ml-2 text-foreground font-bold text-xs">
                   rayyan@ninety5:~
                 </span>
               </div>
@@ -79,7 +79,7 @@ export function TerminalSection() {
                     key={cmd}
                     type="button"
                     onClick={() => runCommand(cmd)}
-                    className="px-2.5 py-1 rounded-md bg-surface border border-border-subtle hover:border-accent-primary text-[11px] text-text-secondary hover:text-accent-primary transition-colors"
+                    className="px-2.5 py-1 rounded-md bg-paper border-[1.5px] border-foreground hover:bg-mat-yellow text-[11px] font-bold text-foreground transition-colors"
                   >
                     {cmd}
                   </button>
@@ -88,16 +88,16 @@ export function TerminalSection() {
             </div>
 
             {/* Output History */}
-            <div className="p-5 sm:p-6 min-h-[220px] flex flex-col gap-3 bg-inset/60">
+            <div className="p-5 sm:p-6 min-h-[210px] flex flex-col gap-3 text-white">
               {history.map((line, i) => (
                 <div key={i} className="whitespace-pre-line leading-relaxed">
                   {line.type === "cmd" ? (
                     <div>
-                      <span className="text-accent-primary mr-2">$</span>
-                      <span className="text-foreground font-semibold">{line.text}</span>
+                      <span className="text-mat-yellow mr-2 font-bold">$</span>
+                      <span className="text-white font-bold">{line.text}</span>
                     </div>
                   ) : (
-                    <div className="pl-4 text-text-secondary">{line.text}</div>
+                    <div className="pl-4 text-white/80">{line.text}</div>
                   )}
                 </div>
               ))}
@@ -106,7 +106,7 @@ export function TerminalSection() {
                 <label htmlFor="interactive-terminal-input" className="sr-only">
                   Enter terminal command
                 </label>
-                <span className="text-accent-primary" aria-hidden="true">
+                <span className="text-mat-yellow font-bold" aria-hidden="true">
                   $
                 </span>
                 <input
@@ -115,7 +115,7 @@ export function TerminalSection() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Type 'help' or click a command..."
-                  className="flex-1 bg-transparent outline-none text-foreground placeholder:text-text-muted/60 text-sm"
+                  className="flex-1 bg-transparent outline-none text-white placeholder:text-white/45 text-sm"
                 />
               </form>
             </div>

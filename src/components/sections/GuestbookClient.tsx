@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { AlertCircle, Check, MessageSquareText } from "lucide-react";
 import { FadeUp } from "@/components/ui/FadeUp";
+import { WashiTape } from "@/components/ui/PaperAccents";
 
 interface GuestbookEntry {
   id: string;
@@ -22,6 +23,8 @@ const initialEntries: GuestbookEntry[] = [
     date: "Dec 04, 2026",
   },
 ];
+
+const noteTints = ["bg-surface", "bg-sticker-yellow/45", "bg-sticker-mint/45", "bg-sticker-sky/45"];
 
 const STORAGE_KEY = "rayyan_guestbook_entries_v1";
 const GUESTBOOK_EVENT = "rayyan-guestbook-update";
@@ -120,153 +123,171 @@ export function GuestbookClient() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl w-full px-4 sm:px-6 pt-12">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Form Card */}
-        <FadeUp className="lg:col-span-5">
-          <div className="p-6 sm:p-7 rounded-2xl bg-surface border border-border-subtle">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-inset border border-border-subtle flex items-center justify-center text-accent-primary">
-                <MessageSquareText className="w-5 h-5" aria-hidden="true" />
+    <section className="py-12 md:py-16">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Form Card */}
+          <FadeUp className="lg:col-span-5">
+            <div className="p-6 sm:p-7 rounded-2xl bg-surface border-[1.5px] border-foreground sticker-shadow">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-mat-yellow border-[1.5px] border-foreground flex items-center justify-center text-foreground">
+                  <MessageSquareText className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h2 className="font-sans text-xl font-extrabold text-foreground">
+                    Sign the wall
+                  </h2>
+                  <p className="font-mono text-xs text-text-muted">
+                    Stored only in this browser&apos;s local storage — nothing is sent to a server
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2 className="font-heading text-xl font-medium text-foreground">
-                  Sign the wall
-                </h2>
-                <p className="font-mono text-xs text-text-muted">
-                  Saved in your browser session
-                </p>
-              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="guestbook-name"
+                    className="block font-mono text-xs font-bold uppercase tracking-[0.04em] text-foreground"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="guestbook-name"
+                    type="text"
+                    required
+                    maxLength={60}
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? "guestbook-error" : undefined}
+                    placeholder="Alex Rivera"
+                    className="w-full min-h-[44px] px-4 rounded-xl bg-paper border-[1.5px] border-border-strong/50 focus:border-accent-primary focus:bg-surface text-sm text-foreground placeholder:text-text-muted/70 outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="guestbook-role"
+                    className="block font-mono text-xs font-bold uppercase tracking-[0.04em] text-foreground"
+                  >
+                    Role / City (optional)
+                  </label>
+                  <input
+                    id="guestbook-role"
+                    type="text"
+                    maxLength={60}
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                    placeholder="Product Engineer · London"
+                    className="w-full min-h-[44px] px-4 rounded-xl bg-paper border-[1.5px] border-border-strong/50 focus:border-accent-primary focus:bg-surface text-sm text-foreground placeholder:text-text-muted/70 outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="guestbook-message"
+                    className="block font-mono text-xs font-bold uppercase tracking-[0.04em] text-foreground"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="guestbook-message"
+                    rows={4}
+                    required
+                    maxLength={500}
+                    value={message}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? "guestbook-error" : undefined}
+                    placeholder="Say hello or share a quick note..."
+                    className="w-full p-4 rounded-xl bg-paper border-[1.5px] border-border-strong/50 focus:border-accent-primary focus:bg-surface text-sm text-foreground placeholder:text-text-muted/70 outline-none transition-colors resize-y"
+                  />
+                </div>
+
+                {error && (
+                  <p
+                    id="guestbook-error"
+                    role="alert"
+                    className="flex items-center gap-2 text-xs font-semibold text-accent-secondary"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{error}</span>
+                  </p>
+                )}
+
+                {submittedNotice && (
+                  <p
+                    role="status"
+                    className="flex items-center gap-2 text-xs font-bold text-emerald-800"
+                  >
+                    <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Your note has been pinned to the wall.</span>
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="w-full min-h-[46px] rounded-full bg-foreground text-surface border-[1.5px] border-foreground font-mono text-xs font-bold uppercase tracking-[0.04em] hover:bg-accent-primary hover:border-accent-primary transition-colors active:scale-[0.99]"
+                >
+                  Post Signature
+                </button>
+              </form>
+            </div>
+          </FadeUp>
+
+          {/* Sticky-Note Entries Feed */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b-[1.5px] border-border-subtle">
+              <span className="font-hand text-2xl text-accent-primary">
+                recent sticky notes
+              </span>
+              <span className="font-mono text-xs font-bold text-foreground">
+                {entries.length} {entries.length === 1 ? "note" : "notes"}
+              </span>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="guestbook-name"
-                  className="block font-mono text-xs tracking-[0.04em] text-text-secondary"
+            <div className="space-y-5">
+              {entries.map((entry, idx) => (
+                <article
+                  key={entry.id}
+                  className={`relative p-6 pt-8 rounded-2xl border-[1.5px] border-foreground sticker-shadow ${noteTints[idx % noteTints.length]}`}
+                  style={{ transform: `rotate(${idx % 2 === 0 ? -0.6 : 0.6}deg)` }}
                 >
-                  Your Name
-                </label>
-                <input
-                  id="guestbook-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  placeholder="Alex Rivera"
-                  className="w-full min-h-[44px] px-4 rounded-xl bg-inset border border-border-subtle focus:border-accent-primary text-sm text-foreground placeholder:text-text-muted/60 outline-none transition-colors"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="guestbook-role"
-                  className="block font-mono text-xs tracking-[0.04em] text-text-secondary"
-                >
-                  Role / City (optional)
-                </label>
-                <input
-                  id="guestbook-role"
-                  type="text"
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  placeholder="Product Engineer · London"
-                  className="w-full min-h-[44px] px-4 rounded-xl bg-inset border border-border-subtle focus:border-accent-primary text-sm text-foreground placeholder:text-text-muted/60 outline-none transition-colors"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="guestbook-message"
-                  className="block font-mono text-xs tracking-[0.04em] text-text-secondary"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="guestbook-message"
-                  rows={4}
-                  value={message}
-                  onChange={(e) => {
-                    setMessage(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  placeholder="Say hello or share a quick note..."
-                  className="w-full p-4 rounded-xl bg-inset border border-border-subtle focus:border-accent-primary text-sm text-foreground placeholder:text-text-muted/60 outline-none transition-colors resize-y"
-                />
-              </div>
-
-              {error && (
-                <p
-                  role="alert"
-                  className="flex items-center gap-2 text-xs text-accent-secondary"
-                >
-                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{error}</span>
-                </p>
-              )}
-
-              {submittedNotice && (
-                <p
-                  role="status"
-                  className="flex items-center gap-2 text-xs text-accent-primary"
-                >
-                  <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Your note has been added to the wall.</span>
-                </p>
-              )}
-
-              <button
-                type="submit"
-                className="w-full min-h-[46px] rounded-lg bg-accent-primary text-[#09090B] font-heading text-xs font-medium tracking-[0.04em] hover:bg-foreground transition-colors active:scale-[0.99]"
-              >
-                Post Signature
-              </button>
-            </form>
-          </div>
-        </FadeUp>
-
-        {/* Entries Feed */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
-            <span className="font-mono text-xs tracking-[0.04em] text-text-muted">
-              Recent Entries
-            </span>
-            <span className="font-mono text-xs text-accent-primary">
-              {entries.length} {entries.length === 1 ? "note" : "notes"}
-            </span>
-          </div>
-
-          <div className="space-y-4">
-            {entries.map((entry) => (
-              <article
-                key={entry.id}
-                className="p-6 rounded-2xl bg-surface border border-border-subtle"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                  <div>
-                    <h3 className="font-heading text-base font-medium text-foreground">
-                      {entry.author}
-                    </h3>
-                    {entry.role && (
-                      <span className="block font-mono text-xs text-accent-primary">
-                        {entry.role}
-                      </span>
-                    )}
+                  <WashiTape
+                    tone={idx % 2 === 0 ? "mint" : "blush"}
+                    rotate={idx % 2 === 0 ? -4 : 4}
+                    className="absolute -top-2.5 left-8"
+                  />
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                    <div>
+                      <h3 className="font-sans text-base font-extrabold text-foreground">
+                        {entry.author}
+                      </h3>
+                      {entry.role && (
+                        <span className="block font-mono text-xs font-bold text-accent-primary">
+                          {entry.role}
+                        </span>
+                      )}
+                    </div>
+                    <time className="font-mono text-xs font-semibold text-text-muted">
+                      {entry.date}
+                    </time>
                   </div>
-                  <time className="font-mono text-xs text-text-muted">
-                    {entry.date}
-                  </time>
-                </div>
-                <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-                  {entry.message}
-                </p>
-              </article>
-            ))}
+                  <p className="font-hand text-2xl text-foreground leading-snug">
+                    {entry.message}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

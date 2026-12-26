@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Metadata } from "next";
 import { JsonLd } from "@/components/SEO/JsonLd";
 import { LabsGrid } from "@/components/sections/LabsGrid";
+import { labsProjects } from "@/lib/labs";
 
 export const metadata: Metadata = {
   title: "Labs & Experimental Prototypes",
@@ -61,16 +62,27 @@ export default function LabsPage() {
     "url": "https://rayyan.ninety5.in/labs",
     "author": {
       "@id": "https://rayyan.ninety5.in/#person"
-    }
+    },
+    "numberOfItems": labsProjects.length,
+    "itemListElement": labsProjects.map((lab, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "CreativeWork",
+        "name": lab.title,
+        "description": lab.description,
+        ...(lab.url ? { "url": lab.url } : {}),
+      },
+    })),
   };
 
   return (
-    <main className="flex min-h-screen flex-col w-full pb-16">
+    <main className="flex min-h-screen flex-col w-full bg-notebook">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={labsSchema} />
       <PageHeader
-        eyebrow="Labs"
-        title="Labs"
+        eyebrow="Playground"
+        title="Just For Fun"
         description="Experimental prototypes, WebGL workbenches, and micro-tools exploring performance and interaction."
       />
       <LabsGrid />

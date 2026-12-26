@@ -27,7 +27,7 @@ export function PageTransition() {
   if (!isActive || shouldReduceMotion) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[200] pointer-events-none h-[2px]">
+    <div className="fixed top-0 left-0 right-0 z-[200] pointer-events-none h-[3px]">
       <motion.div
         key={pathname}
         initial={{ scaleX: 0, opacity: 1 }}

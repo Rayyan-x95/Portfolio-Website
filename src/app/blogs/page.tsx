@@ -1,7 +1,7 @@
 import { BlogsList } from "@/components/sections/BlogsList";
 import { Metadata } from "next";
 import { JsonLd } from "@/components/SEO/JsonLd";
-import { posts } from "@/lib/blog-data";
+import { posts, parsePostDate } from "@/lib/blog-data";
 
 export const metadata: Metadata = {
   title: "Blogs & Technical Insights",
@@ -59,44 +59,30 @@ export default function BlogsPage() {
     "description": "Insights on artificial intelligence, design systems, systems architecture, and mobile ROM optimization from Mohammed Rayyan M.",
     "url": "https://rayyan.ninety5.in/blogs",
     "numberOfItems": posts.length,
-    "itemListElement": posts.map((post, index) => {
-      let isoDate = "2026-01-01";
-      if (post.date.includes("JUN")) {
-        const day = post.date.match(/\d+/)?.[0]?.padStart(2, '0') || '20';
-        isoDate = `2026-06-${day}`;
-      } else if (post.date.includes("FEB")) {
-        const day = post.date.match(/\d+/)?.[0]?.padStart(2, '0') || '10';
-        isoDate = `2026-02-${day}`;
-      } else if (post.date.includes("JAN")) {
-        const day = post.date.match(/\d+/)?.[0]?.padStart(2, '0') || '01';
-        isoDate = `2026-01-${day}`;
+    "itemListElement": posts.map((post, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.excerpt,
+        "datePublished": parsePostDate(post.date),
+        "author": {
+          "@type": "Person",
+          "@id": "https://rayyan.ninety5.in/#person",
+          "name": "Mohammed Rayyan M"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Ninety5 Studio",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://rayyan.ninety5.in/icon-512.png"
+          }
+        },
+        "mainEntityOfPage": `https://rayyan.ninety5.in/blog/${post.slug}`
       }
-
-      return {
-        "@type": "ListItem",
-        "position": index + 1,
-        "item": {
-          "@type": "BlogPosting",
-          "headline": post.title,
-          "description": post.excerpt,
-          "datePublished": isoDate,
-          "author": {
-            "@type": "Person",
-            "@id": "https://rayyan.ninety5.in/#person",
-            "name": "Mohammed Rayyan M"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Ninety5 Studio",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://rayyan.ninety5.in/profile.webp"
-            }
-          },
-          "mainEntityOfPage": `https://rayyan.ninety5.in/blog/${post.slug}`
-        }
-      };
-    })
+    }))
   };
 
   return (

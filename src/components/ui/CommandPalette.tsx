@@ -33,15 +33,15 @@ interface PaletteAction {
 }
 
 const paletteActions: PaletteAction[] = [
-  { id: "home", name: "Home", subtitle: "Overview & selected work", href: "/", shortcut: "H", type: "route", icon: Home },
+  { id: "home", name: "Home", subtitle: "Daylight hero & sketchbook overview", href: "/", shortcut: "H", type: "route", icon: Home },
   { id: "work", name: "Work", subtitle: "All 10 engineering & UI builds", href: "/work", shortcut: "W", type: "route", icon: Briefcase },
   { id: "about", name: "About", subtitle: "Background, philosophy & career path", href: "/about", shortcut: "A", type: "route", icon: User },
   { id: "services", name: "Services", subtitle: "AOSP engineering, UI/UX & audits", href: "/services", shortcut: "S", type: "route", icon: Layers },
   { id: "blogs", name: "Blogs", subtitle: "Kernel performance & AI essays", href: "/blogs", shortcut: "B", type: "route", icon: FileText },
-  { id: "labs", name: "Labs", subtitle: "Experimental prototypes & shaders", href: "/labs", shortcut: "L", type: "route", icon: FlaskConical },
+  { id: "labs", name: "Playground / Labs", subtitle: "Experimental prototypes & shaders", href: "/labs", shortcut: "L", type: "route", icon: FlaskConical },
   { id: "uses", name: "Uses", subtitle: "Workstation, software & AI tools", href: "/uses", shortcut: "U", type: "route", icon: Monitor },
   { id: "links", name: "Links", subtitle: "Verified social profiles", href: "/links", shortcut: "Q", type: "route", icon: Link2 },
-  { id: "guestbook", name: "Guestbook", subtitle: "Sign the visitor wall", href: "/guestbook", shortcut: "G", type: "route", icon: MessageCircle },
+  { id: "guestbook", name: "Guestbook", subtitle: "Sign the sticky-note wall", href: "/guestbook", shortcut: "G", type: "route", icon: MessageCircle },
   { id: "contact", name: "Contact", subtitle: "Initiate a project inquiry", href: "/contact", shortcut: "C", type: "route", icon: Mail },
   { id: "copy-email", name: "Copy Email Address", subtitle: "rayyan@ninety5.in", type: "copy", icon: Copy },
   { id: "github", name: "GitHub (@rayyan-x95)", subtitle: "github.com/rayyan-x95", href: "https://github.com/rayyan-x95", external: true, type: "route", icon: ArrowUpRight },
@@ -153,7 +153,7 @@ export function CommandPalette() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[200]"
+            className="fixed inset-0 bg-[#17191E]/45 backdrop-blur-sm z-[200]"
           />
 
           <div className="fixed inset-0 z-[201] flex items-start justify-center pt-[12vh] px-4 pointer-events-none">
@@ -165,10 +165,10 @@ export function CommandPalette() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: -8 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-xl bg-surface border border-border-strong rounded-2xl shadow-[0_28px_60px_-12px_rgba(0,0,0,0.85)] overflow-hidden pointer-events-auto"
+              className="w-full max-w-xl bg-paper border-2 border-foreground rounded-2xl shadow-[8px_8px_0_rgba(23,25,30,0.22)] overflow-hidden pointer-events-auto"
             >
               {/* Search Bar */}
-              <div className="flex items-center gap-3 px-5 py-4 border-b border-border-subtle">
+              <div className="flex items-center gap-3 px-5 py-4 bg-surface border-b-[1.5px] border-border-subtle">
                 <Search className="w-4 h-4 text-text-muted shrink-0" aria-hidden="true" />
                 <label htmlFor="command-palette-input" className="sr-only">
                   Search routes or actions
@@ -187,7 +187,7 @@ export function CommandPalette() {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="px-2 py-1 bg-inset rounded-md border border-border-subtle font-mono text-[11px] text-text-muted hover:text-foreground transition-colors"
+                  className="px-2 py-1 bg-inset rounded-md border-[1.5px] border-border-subtle font-mono text-[11px] font-semibold text-text-muted hover:text-foreground hover:border-foreground transition-colors"
                 >
                   ESC
                 </button>
@@ -210,22 +210,24 @@ export function CommandPalette() {
                           aria-selected={isSelected}
                           onClick={() => executeAction(action)}
                           onMouseEnter={() => setSelectedIndex(index)}
-                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-colors duration-100 ${
-                            isSelected ? "bg-surface-hover" : "hover:bg-surface-hover/60"
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left border-[1.5px] transition-colors duration-100 ${
+                            isSelected
+                              ? "bg-mat-yellow/45 border-foreground"
+                              : "border-transparent hover:bg-surface"
                           }`}
                         >
                           <div className="flex items-center gap-3.5 min-w-0">
                             <div
-                              className={`w-9 h-9 rounded-lg flex items-center justify-center border transition-colors shrink-0 ${
+                              className={`w-9 h-9 rounded-lg flex items-center justify-center border-[1.5px] transition-colors shrink-0 ${
                                 isSelected
-                                  ? "bg-accent-primary text-[#09090B] border-accent-primary"
-                                  : "bg-inset text-text-secondary border-border-subtle"
+                                  ? "bg-mat-yellow text-foreground border-foreground"
+                                  : "bg-surface text-text-secondary border-border-subtle"
                               }`}
                             >
                               <Icon className="w-4 h-4" aria-hidden="true" />
                             </div>
                             <div className="min-w-0">
-                              <span className="block text-sm font-heading font-semibold text-foreground truncate">
+                              <span className="block text-sm font-bold text-foreground truncate">
                                 {isCopySuccess ? "Copied to clipboard" : action.name}
                               </span>
                               <span className="block font-mono text-xs text-text-muted truncate">
@@ -235,7 +237,7 @@ export function CommandPalette() {
                           </div>
 
                           {action.shortcut && (
-                            <span className="ml-3 px-2 py-0.5 rounded bg-inset border border-border-subtle font-mono text-[11px] text-text-muted ">
+                            <span className="ml-3 px-2 py-0.5 rounded bg-surface border-[1.5px] border-border-subtle font-mono text-[11px] font-semibold text-foreground">
                               {action.shortcut}
                             </span>
                           )}
@@ -253,12 +255,12 @@ export function CommandPalette() {
               </div>
 
               {/* Footer Hint */}
-              <div className="px-5 py-3 bg-inset border-t border-border-subtle flex items-center justify-between text-[11px] font-mono text-text-muted">
+              <div className="px-5 py-3 bg-inset border-t-[1.5px] border-border-subtle flex items-center justify-between text-[11px] font-mono text-text-muted">
                 <div className="flex items-center gap-4">
                   <span>↑↓ Navigate</span>
                   <span>↵ Open</span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 font-semibold text-foreground">
                   <CommandIcon className="w-3 h-3" aria-hidden="true" />
                   <span>K</span>
                 </div>

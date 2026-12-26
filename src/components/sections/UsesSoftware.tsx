@@ -77,41 +77,43 @@ const tools = [
 
 export function UsesSoftware() {
   return (
-    <section className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 pt-16 border-t border-border-subtle">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <div className="lg:col-span-4">
-          <FadeUp>
-            <span className="block font-mono text-xs tracking-[0.04em] text-accent-primary mb-3">
-              02 // Software
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-medium tracking-tight text-foreground mb-5">
-              Dev Tools
-            </h2>
-            <p className="text-base text-text-secondary leading-relaxed">
-              A strictly curated software stack built around speed: VS Code for editing, Raycast for quick automation, Linear for issue discipline, and Obsidian for engineering notes.
-            </p>
-          </FadeUp>
-        </div>
+    <section className="py-12 md:py-14 border-b-[1.5px] border-border-subtle">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4">
+            <FadeUp>
+              <span className="block font-hand text-2xl text-accent-primary mb-1">
+                02 · software
+              </span>
+              <h2 className="font-pixel-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-foreground mb-4">
+                Dev Tools
+              </h2>
+              <p className="text-base text-text-secondary leading-relaxed">
+                A strictly curated software stack built around speed: VS Code for editing, Raycast for quick automation, Linear for issue discipline, and Obsidian for engineering notes.
+              </p>
+            </FadeUp>
+          </div>
 
-        <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {tools.map((tool, index) => {
-            const Icon = tool.icon;
-            return (
-              <FadeUp key={tool.name} delay={index * 0.03}>
-                <div className="group p-6 rounded-2xl bg-surface border border-border-subtle hover:border-accent-primary/60 transition-colors flex flex-col items-center text-center h-full justify-center">
-                  <div className="w-12 h-12 rounded-xl bg-inset border border-border-subtle flex items-center justify-center text-foreground group-hover:text-accent-primary group-hover:border-accent-primary/40 transition-colors mb-4">
-                    <Icon />
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {tools.map((tool, index) => {
+              const Icon = tool.icon;
+              return (
+                <FadeUp key={tool.name} delay={index * 0.03}>
+                  <div className="group p-5 rounded-2xl bg-surface border-[1.5px] border-foreground hover:-translate-y-0.5 transition-transform flex flex-col items-center text-center h-full justify-center sticker-shadow">
+                    <div className="w-12 h-12 rounded-xl bg-sticker-sky/75 border-[1.5px] border-foreground flex items-center justify-center text-foreground group-hover:bg-mat-yellow transition-colors mb-3.5">
+                      <Icon />
+                    </div>
+                    <h3 className="font-sans text-sm font-extrabold text-foreground mb-0.5">
+                      {tool.name}
+                    </h3>
+                    <p className="font-mono text-[11px] font-semibold text-text-muted">
+                      {tool.sub}
+                    </p>
                   </div>
-                  <h3 className="font-heading text-sm font-medium text-foreground mb-1">
-                    {tool.name}
-                  </h3>
-                  <p className="font-mono text-[11px] tracking-[0.04em] text-text-muted">
-                    {tool.sub}
-                  </p>
-                </div>
-              </FadeUp>
-            );
-          })}
+                </FadeUp>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
