@@ -134,6 +134,7 @@ All engagements are custom-scoped. Pricing details: https://rayyan.ninety5.in/pr
 - Blogs: https://rayyan.ninety5.in/blogs
 - Labs: https://rayyan.ninety5.in/labs
 - Uses: https://rayyan.ninety5.in/uses
+- Frame-Time Calculator (free tool): https://rayyan.ninety5.in/tools/frame-time
 - Links: https://rayyan.ninety5.in/links
 - Guestbook: https://rayyan.ninety5.in/guestbook
 - Contact: https://rayyan.ninety5.in/contact
@@ -148,7 +149,7 @@ All engagements are custom-scoped. Pricing details: https://rayyan.ninety5.in/pr
 A: Mohammed Rayyan M (@rayyan-x95) is an AOSP kernel engineer, full-stack developer, and UI/UX designer based in Chennai, India. He is the founder of Ninety5 Studio.
 
 **Q: What is Ninety5 Studio?**
-A: Ninety5 Studio (ninety5.in) is a creative studio founded by Mohammed Rayyan M in Chennai in 2024. It works across AOSP/kernel engineering, full-stack product development, and UI/UX design.
+A: Ninety5 Studio (ninety5.in) is a creative studio founded by Mohammed Rayyan M in Chennai. It works across AOSP/kernel engineering, full-stack product development, and UI/UX design.
 
 **Q: What are Mohammed Rayyan M's primary technical skills?**
 A: AOSP/Linux kernel engineering, Next.js and React, TypeScript, Kotlin and Jetpack Compose, UI/UX design, and structured-data/SEO work. His project work also includes WebGL, D3.js, and LLM orchestration.

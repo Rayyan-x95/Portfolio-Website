@@ -14,6 +14,8 @@ import { CommandPalette } from "@/components/ui/CommandPalette";
 import { SideScrollbar } from "@/components/ui/SideScrollbar";
 import { JsonLd } from "@/components/SEO/JsonLd";
 import { PageTransition } from "@/components/ui/PageTransition";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const bricolageSans = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -279,6 +281,8 @@ export default function RootLayout({
           <Footer />
         </SmoothScroll>
         <CommandPalette />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

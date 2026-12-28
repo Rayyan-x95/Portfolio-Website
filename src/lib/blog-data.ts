@@ -201,15 +201,15 @@ adb pull /data/misc/perfetto-traces/ui.perfetto-trace</code></pre>
       </div>
 
       <div class="lead-magnet-card">
-        <span class="lead-badge">Free Benchmark Sheet</span>
-        <h3>Kernel Change Evaluation Checklist</h3>
-        <p>A one page protocol for comparing two kernels: variables to freeze, commands to run, and the thresholds that justify keeping a patch.</p>
-        <a href="/contact" class="btn-magnet">
-          Request the Checklist
+        <span class="lead-badge">Free Tool</span>
+        <h3>Frame-Time Calculator</h3>
+        <p>Paste frame times from dumpsys gfxinfo or a Perfetto trace and get p50/p90/p99, jank rate, severe-jank rate, and dropped-frame estimates against your real vsync budget. Runs entirely in your browser.</p>
+        <a href="/tools/frame-time" class="btn-magnet">
+          Open the Calculator
         </a>
       </div>
 
-      <p>Working on a performance regression you cannot pin down? Look at the <a href="/services" class="text-accent-primary hover:underline">engineering services</a> or <a href="/contact" class="text-accent-primary hover:underline">start a conversation</a>.</p>
+      <p>Working on a performance regression you cannot pin down? A one-page Kernel Change Evaluation Checklist is available on request via the <a href="/contact" class="text-accent-primary hover:underline">contact form</a>, and the <a href="/services" class="text-accent-primary hover:underline">engineering services</a> cover full benchmark-driven audits.</p>
     `
   },
   {

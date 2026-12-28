@@ -70,6 +70,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${baseUrl}/og-image.png`],
     },
     {
+      route: '/tools/frame-time',
+      priority: 0.7,
+      changeFrequency: 'yearly',
+      lastModified: buildDate,
+      images: [`${baseUrl}/og-image.png`],
+    },
+    {
       route: '/links',
       priority: 0.7,
       changeFrequency: 'monthly',

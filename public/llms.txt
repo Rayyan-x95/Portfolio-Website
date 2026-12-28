@@ -83,6 +83,7 @@ All engagements are custom-scoped. Pricing: https://rayyan.ninety5.in/pricing.md
 - Blogs: https://rayyan.ninety5.in/blogs
 - Labs: https://rayyan.ninety5.in/labs
 - Uses: https://rayyan.ninety5.in/uses
+- Frame-Time Calculator (free tool): https://rayyan.ninety5.in/tools/frame-time
 - Links: https://rayyan.ninety5.in/links
 - Guestbook: https://rayyan.ninety5.in/guestbook
 - Contact: https://rayyan.ninety5.in/contact
