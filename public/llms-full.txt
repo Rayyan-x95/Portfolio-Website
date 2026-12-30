@@ -71,8 +71,7 @@ This website itself is built with Next.js 16.2.6, React 19.2.4, TypeScript, Tail
 - **Ujrat** (2026, Live Product): Free workspace for Indian freelancers — digital contracts, GST invoices with automatic CGST/SGST/IGST splits, SAC codes, GSTR-1 CSV export, and direct zero-fee UPI collection with UTR tracking. URL: https://ujrat.ninety5.in
 - **Titan** (2026, Open Source): Offline-resilient Progressive Web App centered on atomic IndexedDB state synchronization and predictive service-worker caching. Repository: https://github.com/rayyan-x95/Titan
 - **EduCard** (2025, Open Source): Digital campus identity and encrypted smart-card credential system with QR verification and attendance pipelines. Repository: https://github.com/rayyan-x95/EduCard
-- **Ninety5 Studio** (2025, Studio Flagship): Studio identity and interactive showcase with editorial typography, tokenized design systems, and hardware-accelerated motion. URL: https://www.ninety5.in
-- **Habitate** (2025, Open Source): Offline-first Android habit tracker built with Kotlin, Jetpack Compose, and Room. Repository: https://github.com/rayyan-x95/Habitate
+
 - **AI Career Navigator** (2026, Internal Build): LLM-orchestrated career roadmap and resume diagnostics with schema-validated outputs.
 - **LUT Playground** (2025, Interactive Tool): Browser-native WebGL color-grading workbench applying 3D .cube LUTs in real time.
 - **F1 Telemetry** (2025, Interactive Tool): High-frequency motorsport telemetry analyzer with synchronized multi-channel traces.

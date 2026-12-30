@@ -63,9 +63,9 @@ export default function Home() {
       <Hero />
       <ScrollTapeTicker />
       <Stats />
-      <StackedFolders limit={5} />
+      <StackedFolders limit={3} />
 
-      {/* Projects — 6 Additional Builds (No Duplication with 5 Flagship Folders Above) */}
+      {/* Projects — 6 Additional Builds (No Duplication with 3 Flagship Folders Above) */}
       <section id="work" className="py-12 md:py-16 border-b-[1.5px] border-border-subtle">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -86,12 +86,12 @@ export default function Home() {
                 <span className="w-6 h-6 bg-mat-yellow text-foreground flex items-center justify-center">
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
-                View All 11
+                View All 9
               </Link>
             </FadeUp>
           </div>
           <WorksSection
-            excludeIds={["ujrat", "titan", "educard", "ninety5", "habitate"]}
+            excludeIds={["ujrat", "titan", "educard"]}
             enableFilter
             compact
           />

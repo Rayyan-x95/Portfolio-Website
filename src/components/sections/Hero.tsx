@@ -50,13 +50,6 @@ const featuredDeck = [
     title: "EDUCARD — CAMPUS ID",
     href: "/work",
   },
-  {
-    id: "ninety5",
-    tag: "BRAND & UI",
-    year: "2025",
-    title: "NINETY5 — FLAGSHIP",
-    href: "/work",
-  },
 ];
 
 const dockItems = [

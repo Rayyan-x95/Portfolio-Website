@@ -90,7 +90,7 @@ export default function WorkPage() {
         title="Case Studies"
         description="A curated archive of full-stack web applications, native Android systems, and interactive WebGL tooling."
       />
-      <StackedFolders limit={5} />
+      <StackedFolders limit={3} />
       <section className="py-12 md:py-16 border-b-[1.5px] border-border-subtle">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
@@ -98,7 +98,7 @@ export default function WorkPage() {
               full archive
             </span>
             <h2 className="font-pixel-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-foreground">
-              All 11 Builds
+              All 9 Builds
             </h2>
           </div>
           <WorksSection enableFilter />
