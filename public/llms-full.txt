@@ -78,6 +78,8 @@ This website itself is built with Next.js 16.2.6, React 19.2.4, TypeScript, Tail
 - **TaskZen Android** (2024, Prototype): Native Android task manager built with Kotlin, Coroutines, Flow, and Material 3.
 - **Resume Generator** (2024, Internal Tool): Markdown-to-PDF compiler producing ATS-parseable resumes with live print preview.
 - **3D Spatial Showcase** (2024, Experiment): Experimental WebGL spatial environment using Blender geometry and shader work.
+- **Recruitment Tracker** (2026, Full-Stack Build): Enterprise-grade recruitment and candidate pipeline platform — Java 21 / Spring Boot 3 REST backend, React 19 / Vite frontend, Supabase data layer. Repository: https://github.com/rayyan-x95/Recruitment-Tracker
+- **Juninzo** (2026, Cross-Platform AI): Cross-platform personal AI assistant that hears, sees, and controls the computer in real time on Windows, macOS, and Linux; Python with Gemini integration. Repository: https://github.com/rayyan-x95/Juninzo
 
 ## 5. Services Offered by Ninety5 Studio
 

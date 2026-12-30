@@ -98,7 +98,7 @@ export default function WorkPage() {
               full archive
             </span>
             <h2 className="font-pixel-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-foreground">
-              All 9 Builds
+              All 11 Builds
             </h2>
           </div>
           <WorksSection enableFilter />

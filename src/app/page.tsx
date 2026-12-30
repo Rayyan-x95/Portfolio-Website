@@ -86,7 +86,7 @@ export default function Home() {
                 <span className="w-6 h-6 bg-mat-yellow text-foreground flex items-center justify-center">
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
-                View All 9
+                View All 11
               </Link>
             </FadeUp>
           </div>

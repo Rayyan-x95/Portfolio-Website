@@ -53,6 +53,70 @@ export function ProjectPreview({ type }: { type: ProjectPreviewType }) {
         </div>
       );
 
+    case "recruitment":
+      return (
+        <div className="w-full h-full bg-[#FBF9F4] p-5 flex flex-col justify-between font-mono text-xs select-none">
+          <div className="flex items-center justify-between">
+            <span className="text-[#17191E] font-bold">RECRUITMENT // PIPELINE</span>
+            <span className="px-2 py-0.5 rounded-full bg-[#C8E2FF] border border-[#17191E] text-[10px] font-bold text-[#17191E]">
+              SPRING BOOT 3
+            </span>
+          </div>
+          <div className="my-auto py-2 grid grid-cols-3 gap-2">
+            {[
+              { stage: "APPLIED", n: 3 },
+              { stage: "INTERVIEW", n: 2 },
+              { stage: "OFFER", n: 1 },
+            ].map((col) => (
+              <div
+                key={col.stage}
+                className="p-2 rounded-xl bg-white border-[1.5px] border-[#17191E] space-y-1.5"
+              >
+                <span className="block text-[9px] font-bold text-[#565C69] tracking-wide">
+                  {col.stage}
+                </span>
+                {Array.from({ length: col.n }).map((_, i) => (
+                  <span
+                    key={i}
+                    className="block h-2 rounded-full bg-[#F5CE55] border border-[#17191E]/40"
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-between text-[11px] text-[#565C69] font-semibold border-t border-[#17191E]/15 pt-2.5">
+            <span>JAVA 21 · REACT 19</span>
+            <span className="text-[#17191E] font-bold">SUPABASE</span>
+          </div>
+        </div>
+      );
+
+    case "juninzo":
+      return (
+        <div className="w-full h-full bg-[#13161C] p-5 flex flex-col justify-between font-mono text-xs select-none text-white">
+          <div className="flex items-center justify-between">
+            <span className="font-bold">JUNINZO // VOICE_CORE</span>
+            <span className="inline-flex items-center gap-1.5 text-[#A8E5BE]">
+              <span className="w-2 h-2 rounded-full bg-[#A8E5BE]" />
+              LISTENING
+            </span>
+          </div>
+          <div className="my-auto py-3 flex items-end justify-center gap-1 h-16" aria-hidden="true">
+            {[3, 6, 10, 5, 8, 14, 9, 6, 11, 4, 7, 3].map((h, i) => (
+              <span
+                key={i}
+                className="w-1.5 rounded-full bg-[#F5CE55]"
+                style={{ height: `${h * 4}px` }}
+              />
+            ))}
+          </div>
+          <div className="flex items-center justify-between text-[11px] text-white/65 border-t border-white/15 pt-2.5">
+            <span>WIN · macOS · LINUX</span>
+            <span className="text-white font-semibold">GEMINI AI</span>
+          </div>
+        </div>
+      );
+
     case "titan":
       return (
         <div className="w-full h-full bg-[#13161C] p-5 flex flex-col justify-between font-mono text-xs select-none text-white">

@@ -3,6 +3,8 @@ export type ProjectCategory = "Web & Apps" | "Systems & Mobile" | "Tools & 3D";
 export type ProjectPreviewType =
   | "ujrat"
   | "titan"
+  | "recruitment"
+  | "juninzo"
   | "educard"
   | "ninety5"
   | "habitate"
@@ -213,5 +215,45 @@ export const projects: PortfolioProject[] = [
     metricValue: "WebGL2 / GLTF",
     url: null,
     preview: "spatial",
+  },
+  {
+    id: "recruitment-tracker",
+    title: "Recruitment Tracker",
+    category: "Web & Apps",
+    year: "2026",
+    role: "Full-Stack Engineer",
+    status: "Full-Stack Build",
+    description:
+      "Enterprise-grade recruitment and candidate pipeline platform — interview scheduling, evaluations, and offer workflows on a Java 21 / Spring Boot 3 REST backend with a React 19 interface.",
+    highlights: [
+      "Spring Boot 3 REST API with a Supabase-backed data layer",
+      "React 19 + Vite candidate pipeline frontend",
+      "Netlify and Vercel deployment configurations included",
+    ],
+    tags: ["Java", "Spring Boot", "React", "Supabase"],
+    metricLabel: "Architecture",
+    metricValue: "Spring Boot 3",
+    url: "https://github.com/rayyan-x95/Recruitment-Tracker",
+    preview: "recruitment",
+  },
+  {
+    id: "juninzo",
+    title: "Juninzo",
+    category: "Systems & Mobile",
+    year: "2026",
+    role: "AI Engineer",
+    status: "Cross-Platform AI",
+    description:
+      "Cross-platform personal AI assistant that hears, sees, and controls the computer in real time — voice-driven automation across Windows, macOS, and Linux with Gemini integration.",
+    highlights: [
+      "Real-time voice pipeline with sighted computer control on three OSes",
+      "Modular memory, profiles, and dashboard architecture in Python",
+      "Public setup walkthrough published on YouTube",
+    ],
+    tags: ["Python", "AI Agents", "Voice AI", "Gemini"],
+    metricLabel: "Platforms",
+    metricValue: "Win · macOS · Linux",
+    url: "https://github.com/rayyan-x95/Juninzo",
+    preview: "juninzo",
   },
 ];
