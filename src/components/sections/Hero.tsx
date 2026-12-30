@@ -30,6 +30,13 @@ import {
 
 const featuredDeck = [
   {
+    id: "ujrat",
+    tag: "PRODUCT & SAAS",
+    year: "2026",
+    title: "UJRAT — GST + UPI",
+    href: "/work",
+  },
+  {
     id: "titan",
     tag: "WEB & APPS",
     year: "2026",

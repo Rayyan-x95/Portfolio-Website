@@ -1,7 +1,7 @@
 import { FadeUp } from "@/components/ui/FadeUp";
 
 const stats = [
-  { index: "01", value: "10", label: "Projects Shipped", bg: "bg-sticker-mint" },
+  { index: "01", value: "11", label: "Projects Shipped", bg: "bg-sticker-mint" },
   { index: "02", value: "12", label: "Deep-Dive Guides", bg: "bg-mat-yellow" },
   { index: "03", value: "1,700+", label: "AOSP & OSS Commits", bg: "bg-sticker-sky" },
   { index: "04", value: "3+ Yrs", label: "Engineering Craft", bg: "bg-sticker-blush" },

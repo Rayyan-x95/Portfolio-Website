@@ -68,6 +68,7 @@ This website itself is built with Next.js 16.2.6, React 19.2.4, TypeScript, Tail
 
 ## 4. Notable Projects
 
+- **Ujrat** (2026, Live Product): Free workspace for Indian freelancers — digital contracts, GST invoices with automatic CGST/SGST/IGST splits, SAC codes, GSTR-1 CSV export, and direct zero-fee UPI collection with UTR tracking. URL: https://ujrat.ninety5.in
 - **Titan** (2026, Open Source): Offline-resilient Progressive Web App centered on atomic IndexedDB state synchronization and predictive service-worker caching. Repository: https://github.com/rayyan-x95/Titan
 - **EduCard** (2025, Open Source): Digital campus identity and encrypted smart-card credential system with QR verification and attendance pipelines. Repository: https://github.com/rayyan-x95/EduCard
 - **Ninety5 Studio** (2025, Studio Flagship): Studio identity and interactive showcase with editorial typography, tokenized design systems, and hardware-accelerated motion. URL: https://www.ninety5.in

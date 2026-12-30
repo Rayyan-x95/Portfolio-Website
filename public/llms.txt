@@ -46,8 +46,9 @@
 
 All engagements are custom-scoped. Pricing: https://rayyan.ninety5.in/pricing.md
 
-## Selected Work (10 Projects)
+## Selected Work (11 Projects)
 
+- **Ujrat** (2026, Live Product): Free workspace for Indian freelancers — digital contracts, GST invoices with automatic CGST/SGST/IGST splits, and direct zero-fee UPI collection with UTR tracking. https://ujrat.ninety5.in
 - **Titan** (2026, Open Source): Offline-resilient PWA built around IndexedDB state synchronization, predictive service-worker caching, and low-latency interaction. https://github.com/rayyan-x95/Titan
 - **EduCard** (2025, Open Source): Digital campus identity and encrypted smart-card credential system with QR verification and attendance pipelines. https://github.com/rayyan-x95/EduCard
 - **Ninety5 Studio** (2025, Studio Flagship): Studio identity and interactive showcase uniting editorial typography, tokenized design systems, and hardware-accelerated motion. https://www.ninety5.in

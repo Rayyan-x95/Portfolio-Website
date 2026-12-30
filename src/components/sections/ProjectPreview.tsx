@@ -2,6 +2,57 @@ import type { ProjectPreviewType } from "@/lib/projects";
 
 export function ProjectPreview({ type }: { type: ProjectPreviewType }) {
   switch (type) {
+    case "ujrat":
+      return (
+        <div className="w-full h-full bg-[#FBF9F4] p-5 flex flex-col justify-between font-mono text-xs select-none">
+          <div className="flex items-center justify-between">
+            <span className="text-[#17191E] font-bold">UJRAT // GST_INVOICE</span>
+            <span className="px-2 py-0.5 rounded-full bg-[#A8E5BE] border border-[#17191E] text-[10px] font-bold text-[#17191E]">
+              ₹0 GATEWAY FEE
+            </span>
+          </div>
+          <div className="my-auto py-2 grid grid-cols-[1fr_auto] gap-3 items-center">
+            <div className="p-3 rounded-xl bg-white border-[1.5px] border-[#17191E] shadow-[3px_3px_0_rgba(23,25,30,0.14)] space-y-1">
+              <div className="flex justify-between gap-2 text-[10px] text-[#565C69]">
+                <span>UJ-0268 · KAYA STUDIO</span>
+                <span>SAC 998314</span>
+              </div>
+              <div className="flex justify-between text-[11px]">
+                <span className="text-[#565C69]">Subtotal</span>
+                <span className="text-[#17191E] font-semibold">₹35,000</span>
+              </div>
+              <div className="flex justify-between text-[11px]">
+                <span className="text-[#565C69]">CGST + SGST</span>
+                <span className="text-[#17191E] font-semibold">₹6,300</span>
+              </div>
+              <div className="flex justify-between text-[12px] border-t border-[#17191E]/15 pt-1">
+                <span className="font-bold text-[#17191E]">Total</span>
+                <span className="font-bold text-[#2F5BE7]">₹41,300</span>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              className="w-12 h-12 rounded-lg border-[1.5px] border-[#17191E] bg-white grid grid-cols-3 gap-0.5 p-1"
+            >
+              {Array.from({ length: 9 }).map((_, i) => (
+                <span
+                  key={i}
+                  className={
+                    i % 2 === 0
+                      ? "bg-[#17191E] rounded-[1px]"
+                      : "bg-[#2F5BE7] rounded-[1px]"
+                  }
+                />
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center justify-between text-[11px] text-[#565C69] font-semibold border-t border-[#17191E]/15 pt-2.5">
+            <span>DIRECT UPI · UTR TRACKED</span>
+            <span className="text-[#17191E] font-bold">GSTR-1 CSV ✓</span>
+          </div>
+        </div>
+      );
+
     case "titan":
       return (
         <div className="w-full h-full bg-[#13161C] p-5 flex flex-col justify-between font-mono text-xs select-none text-white">

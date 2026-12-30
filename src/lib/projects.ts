@@ -1,6 +1,7 @@
 export type ProjectCategory = "Web & Apps" | "Systems & Mobile" | "Tools & 3D";
 
 export type ProjectPreviewType =
+  | "ujrat"
   | "titan"
   | "educard"
   | "ninety5"
@@ -30,6 +31,27 @@ export interface PortfolioProject {
 }
 
 export const projects: PortfolioProject[] = [
+  {
+    id: "ujrat",
+    title: "Ujrat",
+    category: "Web & Apps",
+    year: "2026",
+    role: "Founder & Product Engineer",
+    status: "Live Product",
+    description:
+      "Free workspace for Indian freelancers — digital contracts, GST invoices with automatic CGST/SGST/IGST splits, and direct zero-fee UPI collection with UTR tracking.",
+    highlights: [
+      "GST engine with SAC codes, tax slabs, TDS handling, and GSTR-1 CSV export",
+      "Exact-amount UPI QR codes settling straight to the freelancer's bank account",
+      "Private client portals that gate deliverable releases behind paid milestones",
+    ],
+    tags: ["GST Invoicing", "UPI Payments", "Client Portals", "SaaS"],
+    metricLabel: "Gateway Fee",
+    metricValue: "₹0 UPI",
+    url: "https://ujrat.ninety5.in",
+    preview: "ujrat",
+    featured: true,
+  },
   {
     id: "titan",
     title: "Titan",
